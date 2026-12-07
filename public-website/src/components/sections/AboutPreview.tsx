@@ -37,7 +37,7 @@ export function AboutPreview() {
             </TextReveal>
             <Reveal yOffset={16} delay={0.1}>
               <p className="studio-lead-text mt-4 max-w-2xl text-[var(--muted)]">
-                Web Design Studio operates as an independent digital design studio and
+                TechPartners operates as an independent digital engineering studio and
                 showroom. Every ready-made edition and custom build is crafted personally —
                 prioritizing visual clarity, smooth interaction, and clean maintainable code.
               </p>

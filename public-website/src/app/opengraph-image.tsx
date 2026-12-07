@@ -3,20 +3,23 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Web Design Studio — Digital Architecture & Showroom";
+export const alt = "TechPartners — Digital Architecture & Showroom";
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
 
-const compactLogoPromise = readFile(
-  join(process.cwd(), "public/branding/logo/logo-compact-dark.png"),
-  "base64"
-).then((b64) => `data:image/png;base64,${b64}`);
+async function getCompactLogoDataUrl(): Promise<string> {
+  const b64 = await readFile(
+    join(process.cwd(), "public/branding/logo/logo-compact-dark.png"),
+    "base64"
+  );
+  return `data:image/png;base64,${b64}`;
+}
 
 export default async function OpenGraphImage() {
-  const logoSrc = await compactLogoPromise;
+  const logoSrc = await getCompactLogoDataUrl();
 
   return new ImageResponse(
     (
@@ -35,7 +38,7 @@ export default async function OpenGraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
           <img
             src={logoSrc}
-            alt="Web Design Studio"
+            alt="TechPartners"
             height={68}
             style={{ objectFit: "contain" }}
           />
@@ -55,7 +58,7 @@ export default async function OpenGraphImage() {
               color: "#F5F8FF",
             }}
           >
-            WEB DESIGN STUDIO
+            TECHPARTNERS
           </div>
         </div>
 

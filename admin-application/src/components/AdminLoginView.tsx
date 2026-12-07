@@ -45,7 +45,7 @@ export function AdminLoginView({ onSuccess }: AdminLoginViewProps) {
           </span>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
-              Web Design Studio
+              TechPartners
             </p>
             <h1 className="text-xl font-semibold text-[var(--fg)]">
               Admin Console Sign In

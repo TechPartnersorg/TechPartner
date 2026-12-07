@@ -2,6 +2,9 @@
   "name": "@wds/shared",
   "version": "0.2.0",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "type": "module",
   "exports": {
     ".": {

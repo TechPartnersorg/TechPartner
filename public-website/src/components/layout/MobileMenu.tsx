@@ -149,7 +149,7 @@ export function MobileMenu({
               <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
                 <a
                   href={buildWhatsAppHref(
-                    "Hello Web Design Studio, I'd like to discuss a website project."
+                    "Hello TechPartners, I'd like to discuss a website project."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -161,7 +161,7 @@ export function MobileMenu({
                 </a>
                 <a
                   href={buildMailtoHref({
-                    subject: "Website Inquiry — Web Design Studio",
+                    subject: "Website Inquiry — TechPartners",
                   })}
                   onClick={onClose}
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--foreground)] transition-transform active:scale-95"

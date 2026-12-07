@@ -73,7 +73,7 @@ export async function createAuthoritativeQuotation(
     now.getTime() + catalogCtx.rules.quoteValidityDays * 86_400_000
   ).toISOString();
   const quoteId = randomUUID();
-  const quoteNumber = `WDS-Q-${now.getUTCFullYear()}-${randomUUID().slice(0, 6).toUpperCase()}`;
+  const quoteNumber = `TP-Q-${now.getUTCFullYear()}-${randomUUID().slice(0, 6).toUpperCase()}`;
   const techPrefs = sanitizeStringArray(input.technologyPreferences ?? [], 15, 60);
   const reqSummary = sanitizePlainText(input.requirementsSummary ?? "", 3000);
   const status: QuotationStatus = input.status ?? "submitted";

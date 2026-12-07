@@ -179,8 +179,8 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
             <a
               href={buildWhatsAppHref(
                 matchedWebsite
-                  ? `Hello Web Design Studio, I'm interested in "${matchedWebsite.name}".`
-                  : "Hello Web Design Studio, I'd like to discuss a website project."
+                  ? `Hello TechPartners, I'm interested in "${matchedWebsite.name}".`
+                  : "Hello TechPartners, I'd like to discuss a website project."
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -208,7 +208,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
               href={buildMailtoHref({
                 subject: matchedWebsite
                   ? `Website Inquiry: ${matchedWebsite.name}`
-                  : "New Project Inquiry — Web Design Studio",
+                  : "New Project Inquiry — TechPartners",
                 body: formattedSummary,
               })}
               className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)]"

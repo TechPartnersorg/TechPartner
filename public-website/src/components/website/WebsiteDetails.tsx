@@ -50,9 +50,9 @@ export function WebsiteDetails({
   reviews,
   reviewSummary,
 }: WebsiteDetailsProps) {
-  const whatsappText = `Hello Web Design Studio, I'm interested in "${website.name}" (${website.categoryLabel}).`;
-  const emailSubject = `Inquiry: ${website.name} — Web Design Studio`;
-  const emailBody = `Hello Web Design Studio,\n\nI would like to learn more about "${website.name}" (${formatWebsitePrice(website.price)}).\n\nProject notes:\n`;
+  const whatsappText = `Hello TechPartners, I'm interested in "${website.name}" (${website.categoryLabel}).`;
+  const emailSubject = `Inquiry: ${website.name} — TechPartners`;
+  const emailBody = `Hello TechPartners,\n\nI would like to learn more about "${website.name}" (${formatWebsitePrice(website.price)}).\n\nProject notes:\n`;
 
   const narrativeItems = [
     { label: "Purpose", content: website.purpose },

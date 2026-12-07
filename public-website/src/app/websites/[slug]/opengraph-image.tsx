@@ -13,10 +13,13 @@ export const size = {
 };
 export const contentType = "image/png";
 
-const compactLogoPromise = readFile(
-  join(process.cwd(), "public/branding/logo/logo-compact-dark.png"),
-  "base64"
-).then((b64) => `data:image/png;base64,${b64}`);
+async function getCompactLogoDataUrl(): Promise<string> {
+  const b64 = await readFile(
+    join(process.cwd(), "public/branding/logo/logo-compact-dark.png"),
+    "base64"
+  );
+  return `data:image/png;base64,${b64}`;
+}
 
 export function generateStaticParams() {
   return WEBSITES.map((website) => ({
@@ -31,7 +34,7 @@ export default async function WebsiteOpenGraphImage({
 }) {
   const { slug } = await params;
   const website = getWebsiteBySlug(slug);
-  const logoSrc = await compactLogoPromise;
+  const logoSrc = await getCompactLogoDataUrl();
 
   const title = website?.name ?? studioConfig.name;
   const category = website?.categoryLabel ?? "Digital Showroom";
@@ -121,7 +124,7 @@ export default async function WebsiteOpenGraphImage({
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <img
               src={logoSrc}
-              alt="Web Design Studio"
+              alt="TechPartners"
               height={34}
               style={{ objectFit: "contain" }}
             />

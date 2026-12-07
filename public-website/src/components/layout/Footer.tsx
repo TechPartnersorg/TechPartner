@@ -45,7 +45,7 @@ export function Footer() {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={buildWhatsAppHref(
-                  "Hello Web Design Studio, I'd like to discuss a website."
+                  "Hello TechPartners, I'd like to discuss a website."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -57,7 +57,7 @@ export function Footer() {
 
               <a
                 href={buildMailtoHref({
-                  subject: "Studio Inquiry — Web Design Studio",
+                  subject: "Studio Inquiry — TechPartners",
                 })}
                 className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--background-elevated)] px-4 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--border-accent)]"
               >

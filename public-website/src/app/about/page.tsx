@@ -27,7 +27,7 @@ const PHILOSOPHY_CHAPTERS = [
   {
     number: "01",
     title: "Design Philosophy",
-    body: "Great digital products communicate authority before a visitor reads a single paragraph. Every Web Design Studio release starts from typography hierarchy, calm spatial proportion, and disciplined dark/light color palettes rather than noisy decorative clutter.",
+    body: "Great digital products communicate authority before a visitor reads a single paragraph. Every TechPartners release starts from typography hierarchy, calm spatial proportion, and disciplined dark/light color palettes rather than noisy decorative clutter.",
   },
   {
     number: "02",

@@ -225,11 +225,11 @@ test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
   );
   assert.equal(
     normalizeSiteUrl("not-a-valid-url"),
-    "https://websitedesignstudio.vercel.app"
+    "https://techpartners.vercel.app"
   );
   assert.equal(
     normalizeSiteUrl("javascript:alert(1)"),
-    "https://websitedesignstudio.vercel.app"
+    "https://techpartners.vercel.app"
   );
 
   const mailto = buildMailtoHref({
@@ -256,8 +256,8 @@ test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
   assert.ok(summary.includes("Estimated Development Scope: ₹25,000"));
 });
 
-test("branding assets exist on disk and match Web Design Studio identity", () => {
-  assert.equal(studioConfig.name, "Web Design Studio");
+test("branding assets exist on disk and match TechPartners identity", () => {
+  assert.equal(studioConfig.name, "TechPartners");
 
   const assetPaths = [
     ...Object.values(BRANDING_ASSETS.logo),

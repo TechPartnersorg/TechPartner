@@ -1,4 +1,4 @@
-# Web Design Studio — Architecture & Database Reference
+# TechPartners — Architecture & Database Reference
 
 ## 1. Workspace Structure
 

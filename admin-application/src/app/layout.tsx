@@ -3,10 +3,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "WDS Admin Console",
-    template: "%s | WDS Admin",
+    default: "TechPartners Admin Console",
+    template: "%s | TechPartners Admin",
   },
-  description: "Protected administration portal for Web Design Studio.",
+  description: "Protected administration portal for TechPartners.",
   robots: {
     index: false,
     follow: false,

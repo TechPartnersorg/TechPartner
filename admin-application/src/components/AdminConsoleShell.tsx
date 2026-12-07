@@ -84,7 +84,7 @@ export function AdminConsoleShell({
         <div className="flex items-center justify-between lg:block">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
-              Web Design Studio
+              TechPartners
             </p>
             <h1 className="text-base font-semibold text-[var(--fg)]">
               Admin Console

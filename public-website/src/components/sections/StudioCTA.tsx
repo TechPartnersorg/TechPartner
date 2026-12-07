@@ -110,7 +110,7 @@ export function StudioCTA({
 
               <a
                 href={buildWhatsAppHref(
-                  "Hello Web Design Studio, I'd like to start a custom website project."
+                  "Hello TechPartners, I'd like to start a custom website project."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -122,7 +122,7 @@ export function StudioCTA({
 
               <a
                 href={buildMailtoHref({
-                  subject: "Custom Website Commission — Web Design Studio",
+                  subject: "Custom Website Commission — TechPartners",
                 })}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[rgba(0,168,255,0.25)] bg-transparent px-6 text-sm font-medium text-[#F5F8FF] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00A8FF] hover:bg-[rgba(0,168,255,0.12)] min-[460px]:w-auto"
               >

@@ -85,7 +85,7 @@ export default function ServicesPage() {
           </TextReveal>
           <Reveal yOffset={16} delay={0.12}>
             <p className="studio-lead-text mt-4 max-w-2xl text-[var(--muted)]">
-              Alongside our ready-made editions, Web Design Studio partners directly
+              Alongside our ready-made editions, TechPartners partners directly
               with brands and founders to design, engineer, and maintain bespoke digital
               products.
             </p>

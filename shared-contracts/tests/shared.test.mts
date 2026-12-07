@@ -49,16 +49,31 @@ test("translateSqlForSqlite translates positional placeholders outside string li
   assert.deepEqual(translated.values, ["user@example.com", 1, "user@example.com"]);
 });
 
+import { EMBEDDED_MIGRATIONS } from "../src/server/db/embedded-migrations.ts";
+
 test("Postgres and SQLite initial migrations define identical table sets and reverse cleanly", async () => {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const pgSql = readFileSync(
     path.resolve(here, "../migrations/postgres/001_initial_up.sql"),
     "utf8"
   );
+  const pgDownSql = readFileSync(
+    path.resolve(here, "../migrations/postgres/001_initial_down.sql"),
+    "utf8"
+  );
   const sqliteSql = readFileSync(
     path.resolve(here, "../migrations/sqlite/001_initial_up.sql"),
     "utf8"
   );
+  const sqliteDownSql = readFileSync(
+    path.resolve(here, "../migrations/sqlite/001_initial_down.sql"),
+    "utf8"
+  );
+
+  assert.equal(EMBEDDED_MIGRATIONS.postgres[0].upSql, pgSql);
+  assert.equal(EMBEDDED_MIGRATIONS.postgres[0].downSql, pgDownSql);
+  assert.equal(EMBEDDED_MIGRATIONS.sqlite[0].upSql, sqliteSql);
+  assert.equal(EMBEDDED_MIGRATIONS.sqlite[0].downSql, sqliteDownSql);
 
   const extractTables = (sql: string) =>
     Array.from(sql.matchAll(/CREATE TABLE IF NOT EXISTS (\w+)/g))

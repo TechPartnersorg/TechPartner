@@ -2,6 +2,9 @@
   "name": "web-design-studio-monorepo",
   "version": "0.2.0",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "workspaces": [
     "shared-contracts",
     "public-website",

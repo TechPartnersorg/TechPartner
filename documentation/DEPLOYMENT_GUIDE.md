@@ -25,7 +25,10 @@ npm run db:seed
 ## 2. Deploy Public Website (`www.example.com`) on Vercel
 
 1. Import the GitHub repository into Vercel as **Project 1**.
-2. Set **Root Directory** to `public-website` (enable "Include source files outside of the Root Directory in the Build Step" — default in Vercel workspace setups).
+2. Open **Settings -> Build and Deployment -> Root Directory**:
+   - Set **Root Directory** to `public-website` (do NOT leave it empty / `.` because Next.js and `public/` assets live in the workspace app folder).
+   - Keep **Include source files outside of the Root Directory in the Build Step** enabled so Vercel accesses `shared-contracts/` and root workspace manifests.
+   - `public-website/vercel.json` automatically configures `installCommand` (`cd .. && npm install --include=dev`), `buildCommand` (`cd .. && npm run build:shared && npm run build:public`), and `outputDirectory` (`.next`).
 3. Add Environment Variables to **Project 1**:
    - `DATABASE_URL` = your shared PostgreSQL connection string
    - `AUTH_SESSION_SECRET` = 32+ char random secret (e.g. `openssl rand -hex 32`)
@@ -39,7 +42,10 @@ npm run db:seed
 ## 3. Deploy Separate Admin Application (`admin.example.com`) on Vercel
 
 1. Import the same GitHub repository into Vercel as **Project 2**.
-2. Set **Root Directory** to `admin-application`.
+2. Open **Settings -> Build and Deployment -> Root Directory**:
+   - Set **Root Directory** to `admin-application` (do NOT leave empty / `.`).
+   - Keep **Include source files outside of the Root Directory in the Build Step** enabled.
+   - `admin-application/vercel.json` automatically configures `installCommand` (`cd .. && npm install --include=dev`), `buildCommand` (`cd .. && npm run build:shared && npm run build:admin`), and `outputDirectory` (`.next`).
 3. Add Environment Variables to **Project 2**:
    - `DATABASE_URL` = the exact same PostgreSQL connection string as Project 1
    - `AUTH_SESSION_SECRET` = 32+ char random secret

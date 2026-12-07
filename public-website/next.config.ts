@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   transpilePackages: ["@wds/shared"],
-  serverExternalPackages: ["pg", "node:sqlite"],
+  serverExternalPackages: ["pg"],
   images: {
     formats: ["image/avif", "image/webp"],
     dangerouslyAllowSVG: true,

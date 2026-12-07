@@ -43,15 +43,19 @@ export function toBool(value: unknown): boolean {
 export function findWorkspaceRoot(): string {
   const startDirs = [
     process.cwd(),
-    path.dirname(fileURLToPath(import.meta.url)),
+    path.dirname(/*turbopackIgnore: true*/ fileURLToPath(import.meta.url)),
   ];
   for (const startDir of startDirs) {
     let dir = startDir;
     for (let i = 0; i < 8; i++) {
-      const pkgPath = path.join(dir, "package.json");
+      const pkgPath = path.join(/*turbopackIgnore: true*/ dir, "package.json");
+      const sharedPath = path.join(
+        /*turbopackIgnore: true*/ dir,
+        "shared-contracts"
+      );
       if (
-        existsSync(pkgPath) &&
-        existsSync(path.join(dir, "shared-contracts"))
+        existsSync(/*turbopackIgnore: true*/ pkgPath) &&
+        existsSync(/*turbopackIgnore: true*/ sharedPath)
       ) {
         return dir;
       }
@@ -329,8 +333,16 @@ export function createDatabaseClient(
     return new SqliteClient(envPath);
   }
 
+  if (process.env.VERCEL === "1") {
+    throw new Error(
+      "DATABASE_URL (PostgreSQL) is required when running on Vercel. Configure a shared PostgreSQL DATABASE_URL in both Vercel project settings."
+    );
+  }
+
   const root = findWorkspaceRoot();
-  return new SqliteClient(path.join(root, ".data", "studio.db"));
+  return new SqliteClient(
+    path.join(/*turbopackIgnore: true*/ root, ".data", "studio.db")
+  );
 }
 
 const globalForDb = globalThis as typeof globalThis & {

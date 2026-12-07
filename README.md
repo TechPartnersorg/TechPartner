@@ -1,4 +1,4 @@
-# Web Design Studio
+# TechPartners
 
 Digital showroom, requirement-driven custom web & software configurator, verified customer reviews, privacy-conscious visitor analytics, and a separate administrative console.
 

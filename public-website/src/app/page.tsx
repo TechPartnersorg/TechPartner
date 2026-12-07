@@ -12,7 +12,7 @@ import { StudioValues } from "@/components/sections/StudioValues";
 export const metadata: Metadata = {
   title: `${studioConfig.name} — Premium Website Marketplace & Custom Development`,
   description:
-    "Discover ready-made websites crafted like digital products, or commission bespoke software engineering tailored to your requirements from Web Design Studio.",
+    "Discover ready-made websites crafted like digital products, or commission bespoke software engineering tailored to your requirements from TechPartners.",
   alternates: {
     canonical: "/",
   },

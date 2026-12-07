@@ -1,17 +1,26 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { findWorkspaceRoot, type DatabaseClient } from "./client.ts";
+import {
+  findWorkspaceRoot,
+  type DatabaseClient,
+  type DatabaseDialect,
+} from "./client.ts";
+import {
+  EMBEDDED_MIGRATIONS,
+  type EmbeddedMigration,
+} from "./embedded-migrations.ts";
 
-function getMigrationsDir(dialect: "postgres" | "sqlite"): string {
-  const here = path.dirname(fileURLToPath(import.meta.url));
+function tryGetMigrationsDir(dialect: DatabaseDialect): string | null {
+  const here = path.dirname(/*turbopackIgnore: true*/ fileURLToPath(import.meta.url));
+  const workspaceRoot = findWorkspaceRoot();
   const candidates = [
-    path.resolve(here, "..", "..", "..", "migrations", dialect),
-    path.resolve(findWorkspaceRoot(), "shared-contracts", "migrations", dialect),
-    path.resolve(process.cwd(), "shared-contracts", "migrations", dialect),
-    path.resolve(process.cwd(), "..", "shared-contracts", "migrations", dialect),
+    path.resolve(/*turbopackIgnore: true*/ here, "..", "..", "..", "migrations", dialect),
+    path.resolve(/*turbopackIgnore: true*/ workspaceRoot, "shared-contracts", "migrations", dialect),
+    path.resolve(/*turbopackIgnore: true*/ process.cwd(), "shared-contracts", "migrations", dialect),
+    path.resolve(/*turbopackIgnore: true*/ process.cwd(), "..", "shared-contracts", "migrations", dialect),
     path.resolve(
-      process.cwd(),
+      /*turbopackIgnore: true*/ process.cwd(),
       "node_modules",
       "@wds",
       "shared",
@@ -19,7 +28,7 @@ function getMigrationsDir(dialect: "postgres" | "sqlite"): string {
       dialect
     ),
     path.resolve(
-      process.cwd(),
+      /*turbopackIgnore: true*/ process.cwd(),
       "..",
       "node_modules",
       "@wds",
@@ -30,21 +39,50 @@ function getMigrationsDir(dialect: "postgres" | "sqlite"): string {
   ];
 
   for (const candidate of candidates) {
-    if (existsSync(candidate)) {
+    if (existsSync(/*turbopackIgnore: true*/ candidate)) {
       return candidate;
     }
   }
 
-  throw new Error(
-    `Could not locate SQL migrations directory for dialect "${dialect}". Checked: ${candidates.join(", ")}`
-  );
+  return null;
+}
+
+function loadMigrationsForDialect(dialect: DatabaseDialect): EmbeddedMigration[] {
+  const migrationsDir = tryGetMigrationsDir(dialect);
+  if (!migrationsDir) {
+    return EMBEDDED_MIGRATIONS[dialect];
+  }
+
+  try {
+    const files = readdirSync(/*turbopackIgnore: true*/ migrationsDir)
+      .filter((f) => f.endsWith("_up.sql"))
+      .sort();
+
+    if (files.length === 0) {
+      return EMBEDDED_MIGRATIONS[dialect];
+    }
+
+    return files.map((file) => {
+      const version = file.replace(/_up\.sql$/, "");
+      const upPath = path.join(/*turbopackIgnore: true*/ migrationsDir, file);
+      const downPath = path.join(
+        /*turbopackIgnore: true*/ migrationsDir,
+        `${version}_down.sql`
+      );
+      const upSql = readFileSync(/*turbopackIgnore: true*/ upPath, "utf8");
+      const downSql = existsSync(/*turbopackIgnore: true*/ downPath)
+        ? readFileSync(/*turbopackIgnore: true*/ downPath, "utf8")
+        : EMBEDDED_MIGRATIONS[dialect].find((m) => m.version === version)
+            ?.downSql ?? "";
+      return { version, upSql, downSql };
+    });
+  } catch {
+    return EMBEDDED_MIGRATIONS[dialect];
+  }
 }
 
 export async function migrateUp(db: DatabaseClient): Promise<string[]> {
-  const migrationsDir = getMigrationsDir(db.dialect);
-  const files = readdirSync(migrationsDir)
-    .filter((f) => f.endsWith("_up.sql"))
-    .sort();
+  const migrations = loadMigrationsForDialect(db.dialect);
 
   await db.execScript(
     `CREATE TABLE IF NOT EXISTS _schema_migrations (
@@ -59,27 +97,25 @@ export async function migrateUp(db: DatabaseClient): Promise<string[]> {
   const applied = new Set(appliedRows.map((row) => row.version));
 
   const newlyApplied: string[] = [];
-  for (const file of files) {
-    const version = file.replace(/_up\.sql$/, "");
-    if (applied.has(version)) continue;
+  for (const migration of migrations) {
+    if (applied.has(migration.version)) continue;
 
-    const sql = readFileSync(path.join(migrationsDir, file), "utf8");
     await db.transaction(async (tx) => {
       if (tx.dialect === "postgres") {
         await tx.query("SELECT pg_advisory_xact_lock(72819401)");
       }
       const alreadyApplied = await tx.queryOne<{ version: string }>(
         "SELECT version FROM _schema_migrations WHERE version = $1",
-        [version]
+        [migration.version]
       );
       if (alreadyApplied) return;
 
-      await tx.execScript(sql);
+      await tx.execScript(migration.upSql);
       await tx.execute(
         "INSERT INTO _schema_migrations (version, applied_at) VALUES ($1, $2)",
-        [version, new Date().toISOString()]
+        [migration.version, new Date().toISOString()]
       );
-      newlyApplied.push(version);
+      newlyApplied.push(migration.version);
     });
   }
 
@@ -90,7 +126,8 @@ export async function migrateDown(
   db: DatabaseClient,
   targetVersion?: string
 ): Promise<string[]> {
-  const migrationsDir = getMigrationsDir(db.dialect);
+  const migrations = loadMigrationsForDialect(db.dialect);
+  const byVersion = new Map(migrations.map((m) => [m.version, m]));
   const appliedRows = await db.query<{ version: string }>(
     "SELECT version FROM _schema_migrations ORDER BY version DESC"
   );
@@ -101,10 +138,14 @@ export async function migrateDown(
     if (targetVersion && version !== targetVersion) {
       continue;
     }
-    const downPath = path.join(migrationsDir, `${version}_down.sql`);
-    const sql = readFileSync(downPath, "utf8");
+    const migration = byVersion.get(version);
+    if (!migration?.downSql) {
+      throw new Error(
+        `Missing rollback SQL for migration "${version}" (${db.dialect}).`
+      );
+    }
     await db.transaction(async (tx) => {
-      await tx.execScript(sql);
+      await tx.execScript(migration.downSql);
       await tx.execute("DELETE FROM _schema_migrations WHERE version = $1", [
         version,
       ]);

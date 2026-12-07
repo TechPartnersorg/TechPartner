@@ -20,7 +20,7 @@ export type StudioConfig = {
   };
 };
 
-const DEFAULT_SITE_URL = "https://websitedesignstudio.vercel.app";
+const DEFAULT_SITE_URL = "https://techpartners.vercel.app";
 
 export function normalizeSiteUrl(
   rawUrl: string | undefined,
@@ -42,7 +42,7 @@ export function normalizeSiteUrl(
 
 const rawEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
-  "hello@websitedesignstudio.example";
+  "hello@techpartners.example";
 const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(
   /\D/g,
   ""
@@ -56,8 +56,8 @@ const rawEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
  * or update the fallback constants below when customizing your deployment.
  */
 export const studioConfig: StudioConfig = {
-  name: "Web Design Studio",
-  shortName: "WDS",
+  name: "TechPartners",
+  shortName: "TP",
   tagline: "Futuristic Digital Showroom & Bespoke Web Architecture",
   description:
     "A digital design studio offering ready-made websites and bespoke full-stack development — selecting the right frontend, backend, mobile, and database stack around your project requirements.",
@@ -75,7 +75,7 @@ export const studioConfig: StudioConfig = {
   },
   legal: {
     // TODO: Replace with your registered studio or sole proprietor legal name and jurisdiction
-    ownerEntity: "Web Design Studio (Owner Entity Placeholder)",
+    ownerEntity: "TechPartners (Owner Entity Placeholder)",
     jurisdiction: "Your Applicable Jurisdiction",
     lastUpdated: "December 2026",
   },

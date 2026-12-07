@@ -11,7 +11,7 @@ const adminSecurityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ["@wds/shared"],
-  serverExternalPackages: ["pg", "node:sqlite"],
+  serverExternalPackages: ["pg"],
   images: {
     unoptimized: true,
   },

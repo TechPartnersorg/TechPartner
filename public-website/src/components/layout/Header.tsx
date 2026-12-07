@@ -45,7 +45,7 @@ export function Header() {
           {/* Brand Lockup on Left */}
           <Link
             href="/"
-            aria-label="Web Design Studio home"
+            aria-label="TechPartners home"
             className="group inline-flex min-w-0 items-center justify-self-start py-0.5 transition-opacity hover:opacity-95 focus-visible:outline-none"
           >
             <BrandLogo variant="lockup" size="md" priority />

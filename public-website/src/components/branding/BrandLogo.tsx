@@ -27,15 +27,15 @@ export function BrandLogo({
       <span className={`inline-flex items-center ${className}`}>
         <Image
           src={BRANDING_ASSETS.logo.primaryDark}
-          alt="Web Design Studio"
-          width={637}
-          height={318}
+          alt="TechPartners"
+          width={688}
+          height={324}
           priority={priority}
           className="hidden h-auto w-44 object-contain dark:block sm:w-52"
         />
         <Image
           src={BRANDING_ASSETS.logo.primaryLight}
-          alt="Web Design Studio"
+          alt="TechPartners"
           width={688}
           height={324}
           priority={priority}
@@ -50,7 +50,7 @@ export function BrandLogo({
       <span className={`inline-flex shrink-0 items-center ${className}`}>
         <Image
           src={BRANDING_ASSETS.icons.dark}
-          alt="Web Design Studio icon"
+          alt="TechPartners icon"
           width={512}
           height={512}
           priority={priority}
@@ -58,7 +58,7 @@ export function BrandLogo({
         />
         <Image
           src={BRANDING_ASSETS.icons.light}
-          alt="Web Design Studio icon"
+          alt="TechPartners icon"
           width={512}
           height={512}
           priority={priority}
@@ -72,17 +72,17 @@ export function BrandLogo({
     <span className="relative inline-flex shrink-0 items-center">
       <Image
         src={BRANDING_ASSETS.logo.compactDark}
-        alt="Web Design Studio W mark"
+        alt="TechPartners mark"
         width={610}
-        height={260}
+        height={231}
         priority={priority}
         className={`hidden object-contain dark:block ${COMPACT_HEIGHT[size]}`}
       />
       <Image
         src={BRANDING_ASSETS.logo.compactLight}
-        alt="Web Design Studio W mark"
-        width={550}
-        height={250}
+        alt="TechPartners mark"
+        width={610}
+        height={224}
         priority={priority}
         className={`block object-contain dark:hidden ${COMPACT_HEIGHT[size]}`}
       />
@@ -99,7 +99,7 @@ export function BrandLogo({
       <span aria-hidden="true" className="studio-vertical-glow h-6 shrink-0 sm:h-8" />
       <span className="flex min-w-0 flex-col">
         <span className="truncate font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--foreground)] min-[375px]:text-xs min-[375px]:tracking-[0.11em] sm:text-sm sm:tracking-[0.14em]">
-          Web Design Studio
+          TechPartners
         </span>
         {showSubtext && (
           <span className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--muted)] sm:block">
