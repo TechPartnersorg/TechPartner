@@ -42,8 +42,8 @@ export function normalizeSiteUrl(
 
 const rawEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
-  "hello@techpartners.example";
-const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(
+  "techpartners.support@gmail.com";
+const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917092264160").replace(
   /\D/g,
   ""
 );
@@ -94,6 +94,21 @@ export function buildMailtoHref(options?: {
   }
   const query = queryParts.join("&");
   return `mailto:${studioConfig.contact.email}${query ? `?${query}` : ""}`;
+}
+
+export function formatWhatsAppDisplay(
+  digits = studioConfig.contact.whatsappNumber
+): string {
+  const clean = digits.replace(/\D/g, "");
+  const local =
+    clean.length === 12 && clean.startsWith("91") ? clean.slice(2) : clean;
+  if (local.length === 10) {
+    const grouped = `${local.slice(0, 4)} ${local.slice(4, 6)} ${local.slice(6)}`;
+    return clean.startsWith("91") && clean.length === 12
+      ? `+91 ${grouped}`
+      : grouped;
+  }
+  return clean;
 }
 
 export function buildWhatsAppHref(message?: string): string {

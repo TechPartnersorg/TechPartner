@@ -104,9 +104,9 @@ export function WebsiteDetails({
 
             <Reveal direction="right" delay={0.1} className="lg:col-span-4">
               <GsapInteractiveCard
-                tiltStrength={3.5}
+                tiltStrength={2.5}
                 liftY={-4}
-                className="flex flex-col items-start gap-4 rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--border-accent)] sm:p-6"
+                className="flex flex-col items-start gap-4 rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] sm:p-6"
               >
                 <div className="relative z-20 w-full">
                   <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
@@ -174,8 +174,8 @@ export function WebsiteDetails({
           {narrativeItems.map((item) => (
             <GsapInteractiveCard
               key={item.label}
-              tiltStrength={4}
-              liftY={-5}
+              tiltStrength={2.5}
+              liftY={-4}
               className="group h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-colors hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)] sm:p-7"
             >
               <div className="relative z-20">
@@ -196,7 +196,7 @@ export function WebsiteDetails({
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <Reveal direction="left" className="lg:col-span-7">
             <GsapInteractiveCard
-              tiltStrength={3}
+              tiltStrength={2.5}
               liftY={-4}
               className="h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors hover:border-[var(--border-accent)] sm:rounded-[1.75rem] sm:p-8 lg:p-9"
             >
@@ -260,7 +260,7 @@ export function WebsiteDetails({
 
           <Reveal direction="right" delay={0.08} className="lg:col-span-5">
             <GsapInteractiveCard
-              tiltStrength={3}
+              tiltStrength={2.5}
               liftY={-4}
               className="flex h-full flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors hover:border-[var(--border-accent)] sm:rounded-[1.75rem] sm:p-8 lg:p-9"
             >

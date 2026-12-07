@@ -338,9 +338,9 @@ export function StudioPricingCatalog({
             {TECHNOLOGY_DOMAINS.map((domain) => (
               <GsapInteractiveCard
                 key={domain.id}
-                tiltStrength={3.5}
+                tiltStrength={2.5}
                 liftY={-4}
-                className="flex h-full flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 sm:p-6"
+                className="group flex h-full flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)] sm:p-6"
               >
                 <div className="relative z-20">
                   <h3 className="text-base font-semibold text-[var(--foreground)]">
@@ -393,12 +393,12 @@ export function StudioPricingCatalog({
             {DEVELOPMENT_MODELS.map((model) => (
               <GsapInteractiveCard
                 key={model.id}
-                tiltStrength={4}
-                liftY={-5}
-                className={`group flex flex-col justify-between rounded-[1.5rem] border p-6 transition-colors sm:rounded-[1.75rem] sm:p-8 ${
+                tiltStrength={2.5}
+                liftY={-4}
+                className={`group flex flex-col justify-between rounded-[1.5rem] border p-6 transition-colors duration-300 hover:shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-8 ${
                   model.highlighted
                     ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
-                    : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)]"
+                    : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
                 }`}
               >
                 <div className="relative z-20">
@@ -754,12 +754,12 @@ export function StudioPricingCatalog({
                         type="button"
                         disabled={isUnavailable}
                         onClick={() => toggleFeature(feat.slug)}
-                        className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-colors ${
+                        className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] ${
                           isIncluded
                             ? "border-[var(--border-accent)] bg-[var(--accent-soft)]/25"
                             : isSelected
                               ? "border-[var(--border-accent)] bg-[var(--accent-soft)]/45"
-                              : "border-[var(--border)] bg-[var(--surface)]/65 hover:border-[var(--border-strong)]"
+                              : "border-[var(--border)] bg-[var(--surface)]/65 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -990,10 +990,10 @@ export function StudioPricingCatalog({
                     key={category.slug}
                     type="button"
                     onClick={() => setSelectedSlug(category.slug)}
-                    className={`w-full rounded-2xl border p-4 text-left transition-colors ${
+                    className={`w-full rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] ${
                       isSelected
                         ? "border-[var(--border-accent)] bg-[var(--accent-soft)]/45"
-                        : "border-[var(--border)] bg-[var(--background-elevated)]"
+                        : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -1144,17 +1144,17 @@ export function StudioPricingCatalog({
               <GsapInteractiveCard
                 key={plan.id}
                 as="article"
-                tiltStrength={4}
-                liftY={-5}
-                className={`group flex h-full flex-col justify-between rounded-[1.5rem] border p-6 transition-colors sm:rounded-[1.75rem] ${
+                tiltStrength={2.5}
+                liftY={-4}
+                className={`group flex h-full flex-col justify-between rounded-[1.5rem] border p-6 transition-colors duration-300 hover:shadow-[var(--shadow-card)] sm:rounded-[1.75rem] ${
                   plan.highlighted
                     ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
-                    : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)]"
+                    : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
                 }`}
               >
                 <div className="relative z-20">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-[var(--foreground)]">
+                    <h3 className="text-lg font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)]">
                       {plan.name}
                     </h3>
                     {plan.highlighted && <Badge variant="accent">Recommended</Badge>}

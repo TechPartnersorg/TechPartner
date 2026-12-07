@@ -6,6 +6,7 @@ import { BRANDING_ASSETS } from "@/config/branding";
 import {
   buildMailtoHref,
   buildWhatsAppHref,
+  formatWhatsAppDisplay,
   normalizeSiteUrl,
   studioConfig,
 } from "@/config/studio";
@@ -241,6 +242,10 @@ test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
 
   const wa = buildWhatsAppHref("Test inquiry");
   assert.ok(wa.includes("text=Test%20inquiry"));
+  assert.equal(formatWhatsAppDisplay("917092264160"), "+91 7092 26 4160");
+  assert.equal(formatWhatsAppDisplay("7092264160"), "7092 26 4160");
+  assert.equal(studioConfig.contact.email, "techpartners.support@gmail.com");
+  assert.equal(studioConfig.contact.whatsappNumber, "917092264160");
 
   const summary = formatInquirySummary({
     name: "Priya",

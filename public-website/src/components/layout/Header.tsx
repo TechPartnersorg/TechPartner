@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowRight, Search } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowRight, Search, X } from "lucide-react";
 import { GsapScrollProgress } from "@/components/animations/GsapScrollProgress";
 import { BrandLogo } from "@/components/branding/BrandLogo";
 import { MobileMenu, type NavItem } from "@/components/layout/MobileMenu";
@@ -20,6 +20,11 @@ const NAV_ITEMS: NavItem[] = [
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -32,9 +37,50 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!searchOpen) return;
+
+    const raf = window.requestAnimationFrame(() => {
+      searchInputRef.current?.focus({ preventScroll: true });
+    });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSearchOpen(false);
+      }
+    };
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setSearchOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [searchOpen]);
+
+  const handleHeaderSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = searchQuery.trim();
+    setSearchOpen(false);
+    setMobileOpen(false);
+    router.push(trimmed ? `/websites?q=${encodeURIComponent(trimmed)}` : "/websites");
+  };
+
   return (
     <>
       <header
+        ref={headerRef}
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           scrolled
             ? "studio-glass border-b border-[var(--border-strong)] py-2 shadow-[0_12px_36px_-18px_var(--glow-neon)]"
@@ -86,14 +132,21 @@ export function Header() {
 
           {/* Desktop Right: Search Icon, Theme Control, Glowing Get Started */}
           <div className="hidden items-center gap-2.5 justify-self-end lg:flex">
-            <Link
-              href="/websites#catalog-search"
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-expanded={searchOpen}
+              aria-controls="header-website-search"
               aria-label="Search websites"
               title="Search websites"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)]"
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border bg-[var(--surface)] transition-colors ${
+                searchOpen
+                  ? "border-[var(--border-accent)] text-[var(--accent-strong)]"
+                  : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)]"
+              }`}
             >
               <Search className="h-4 w-4" strokeWidth={1.85} />
-            </Link>
+            </button>
             <ThemeToggle idPrefix="desktop" compact />
             <StudioButton href="/contact" variant="neon" size="sm" className="min-h-10 px-5">
               <span>Get Started</span>
@@ -103,13 +156,20 @@ export function Header() {
 
           {/* Mobile & Tablet Controls */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-            <Link
-              href="/websites#catalog-search"
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-expanded={searchOpen}
+              aria-controls="header-website-search"
               aria-label="Search websites"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)]"
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border bg-[var(--surface)] transition-colors ${
+                searchOpen
+                  ? "border-[var(--border-accent)] text-[var(--accent-strong)]"
+                  : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)]"
+              }`}
             >
               <Search className="h-4 w-4" strokeWidth={1.85} />
-            </Link>
+            </button>
             <ThemeToggle idPrefix="mobile-header" compact />
             <button
               type="button"
@@ -127,6 +187,56 @@ export function Header() {
           </div>
         </div>
         <GsapScrollProgress />
+
+        {searchOpen && (
+          <div
+            id="header-website-search"
+            className="absolute inset-x-0 top-full border-b border-[var(--border-strong)] bg-[var(--background)]/96 backdrop-blur-xl shadow-[0_18px_40px_-20px_var(--glow-neon)]"
+          >
+            <form
+              onSubmit={handleHeaderSearchSubmit}
+              className="studio-container flex items-center gap-2.5 py-3"
+              role="search"
+              aria-label="Quick search websites"
+            >
+              <div className="relative flex flex-1 items-center">
+                <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[var(--accent-strong)]" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search websites, categories, features, or tech..."
+                  className="h-11 w-full rounded-full border border-[var(--border-strong)] bg-[var(--background-elevated)] pl-10 pr-9 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search query"
+                    className="absolute right-3 inline-flex h-6 w-6 items-center justify-center rounded-full text-[var(--muted)] hover:text-[var(--foreground)]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+              <button
+                type="submit"
+                className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-accent)] bg-[var(--accent)] px-5 text-xs font-semibold text-[var(--accent-foreground)] transition-opacity hover:opacity-90"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search bar"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </form>
+          </div>
+        )}
       </header>
 
       <MobileMenu

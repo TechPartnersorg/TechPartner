@@ -34,21 +34,21 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
     const arrowEl = card.querySelector<HTMLElement>("[data-gsap-arrow]");
     gsap.set(card, { transformPerspective: 1050 });
 
-    const liftY = gsap.quickTo(card, "y", { duration: 0.34, ease: "power3.out" });
-    const scaleTo = gsap.quickTo(card, "scale", { duration: 0.34, ease: "power3.out" });
-    const rotX = gsap.quickTo(card, "rotateX", { duration: 0.42, ease: "power3.out" });
-    const rotY = gsap.quickTo(card, "rotateY", { duration: 0.42, ease: "power3.out" });
-    const glowOpacity = gsap.quickTo(glow, "opacity", { duration: 0.25, ease: "power2.out" });
+    const liftY = gsap.quickTo(card, "y", { duration: 0.35, ease: "power2.out" });
+    const scaleTo = gsap.quickTo(card, "scale", { duration: 0.35, ease: "power2.out" });
+    const rotX = gsap.quickTo(card, "rotateX", { duration: 0.42, ease: "power2.out" });
+    const rotY = gsap.quickTo(card, "rotateY", { duration: 0.42, ease: "power2.out" });
+    const glowOpacity = gsap.quickTo(glow, "opacity", { duration: 0.28, ease: "power2.out" });
 
     const onPointerEnter = () => {
-      liftY(-6);
-      scaleTo(1.014);
+      liftY(-4);
+      scaleTo(1.008);
       glowOpacity(1);
       if (arrowEl) {
         gsap.to(arrowEl, {
-          x: 3,
-          y: -3,
-          duration: 0.3,
+          x: 2.5,
+          y: -2.5,
+          duration: 0.28,
           ease: "power2.out",
           overwrite: "auto",
         });
@@ -61,8 +61,8 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
       const relX = (e.clientX - rect.left) / rect.width;
       const relY = (e.clientY - rect.top) / rect.height;
 
-      rotX((0.5 - relY) * 5.5);
-      rotY((relX - 0.5) * 6);
+      rotX((0.5 - relY) * 5);
+      rotY((relX - 0.5) * 5);
       glow.style.setProperty("--card-mx", `${e.clientX - rect.left}px`);
       glow.style.setProperty("--card-my", `${e.clientY - rect.top}px`);
     };

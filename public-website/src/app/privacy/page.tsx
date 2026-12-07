@@ -42,7 +42,7 @@ export default function PrivacyPage() {
               2. Local Preferences &amp; Privacy-Conscious Analytics
             </h2>
             <p className="mt-2.5 text-[var(--muted)]">
-              Your theme selection (System, Light, or Dark) is stored in browser{" "}
+              Your theme selection (Light or Dark) is stored in browser{" "}
               <code>localStorage</code>. First-party page and project view analytics use
               ephemeral session identifiers and daily rotating hashed signatures rather
               than cross-site advertising cookies or persistent fingerprinting.

@@ -126,7 +126,9 @@ export default function ServicesPage() {
               key={service.id}
               as="article"
               id={service.slug}
-              className="group flex h-full scroll-mt-24 flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] sm:rounded-[1.75rem] sm:p-7"
+              tiltStrength={2.5}
+              liftY={-4}
+              className="group flex h-full scroll-mt-24 flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] sm:rounded-[1.75rem] sm:p-7"
             >
               <div className="relative z-20">
                 <div className="flex items-center justify-between gap-2">
@@ -220,9 +222,9 @@ export default function ServicesPage() {
             {PROCESS_STEPS.map((item) => (
               <GsapInteractiveCard
                 key={item.step}
-                tiltStrength={4}
-                liftY={-5}
-                className="group h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)]"
+                tiltStrength={2.5}
+                liftY={-4}
+                className="group h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)]"
               >
                 <div className="relative z-20">
                   <span

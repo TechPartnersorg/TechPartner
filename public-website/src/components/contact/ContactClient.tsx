@@ -14,6 +14,7 @@ import { OPTIONAL_STACK_SUGGESTIONS } from "@wds/shared";
 import {
   buildMailtoHref,
   buildWhatsAppHref,
+  formatWhatsAppDisplay,
   studioConfig,
 } from "@/config/studio";
 import {
@@ -194,7 +195,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
                   <span className="block text-sm font-semibold">WhatsApp Direct</span>
                   <span className="block truncate text-xs opacity-80">
                     {studioConfig.contact.hasConfiguredWhatsapp
-                      ? "Instant studio chat"
+                      ? `${formatWhatsAppDisplay()} · Instant studio chat`
                       : "Opens WhatsApp inquiry composer"}
                   </span>
                 </div>

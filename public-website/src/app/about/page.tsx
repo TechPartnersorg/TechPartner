@@ -83,9 +83,9 @@ export default function AboutPage() {
             <GsapInteractiveCard
               key={chapter.number}
               as="article"
-              tiltStrength={4}
-              liftY={-5}
-              className="group h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-9"
+              tiltStrength={2.5}
+              liftY={-4}
+              className="group h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-9"
             >
               <div className="relative z-20">
                 <span

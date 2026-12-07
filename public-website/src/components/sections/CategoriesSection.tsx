@@ -42,8 +42,8 @@ export function CategoriesSection() {
               key={category.slug}
               href={`/websites?category=${category.slug}`}
               className="group flex h-full flex-col justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)]"
-              tiltStrength={5}
-              liftY={-5}
+              tiltStrength={2.5}
+              liftY={-4}
             >
               <div className="relative z-20">
                 <div className="flex items-center justify-between gap-2">

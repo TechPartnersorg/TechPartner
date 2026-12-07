@@ -85,12 +85,10 @@ const THEME_INIT_SCRIPT = `
   try {
     var key = 'wds-theme';
     var stored = localStorage.getItem(key);
-    var pref = (stored === 'light' || stored === 'dark' || stored === 'system') ? stored : 'dark';
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var resolved = pref === 'system' ? (systemDark ? 'dark' : 'light') : pref;
+    var pref = (stored === 'light' || stored === 'dark') ? stored : 'dark';
     var root = document.documentElement;
     root.classList.remove('light', 'dark');
-    root.classList.add(resolved);
+    root.classList.add(pref);
     root.dataset.themePreference = pref;
   } catch (e) {}
 })();

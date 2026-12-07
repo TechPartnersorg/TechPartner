@@ -38,12 +38,12 @@ export function PackageOptionCards({
         return (
           <GsapInteractiveCard
             key={pkg.id}
-            tiltStrength={4.5}
-            liftY={-5}
-            className={`group flex flex-col justify-between rounded-[1.5rem] border p-6 transition-colors sm:rounded-[1.75rem] sm:p-7 ${
+            tiltStrength={2.5}
+            liftY={-4}
+            className={`group flex flex-col justify-between rounded-[1.5rem] border p-6 transition-all duration-300 hover:shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-7 ${
               isEmphasized
                 ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
-                : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)]"
+                : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
             }`}
           >
             <div className="relative z-20">

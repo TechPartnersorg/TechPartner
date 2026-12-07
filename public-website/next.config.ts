@@ -21,6 +21,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   transpilePackages: ["@wds/shared"],

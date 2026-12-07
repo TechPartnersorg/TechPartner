@@ -51,7 +51,15 @@ npm run db:seed
    - `AUTH_SESSION_SECRET` = 32+ char random secret
 4. Attach custom domain `admin.example.com` (DNS `CNAME` record pointing `admin` -> `cname.vercel-dns.com`).
 
-## 4. Verification Checklist
+## 4. Troubleshooting `[NEXT_NO_ROUTES_MANIFEST]` on Vercel
+
+If Vercel fails with:
+
+`Error: [NEXT_NO_ROUTES_MANIFEST] The file "/vercel/path0/.next/routes-manifest.json" couldn't be found.`
+
+that means **Root Directory** in Vercel Project Settings is still blank (pointing to repository root `/vercel/path0` instead of `public-website` or `admin-application`). Set **Settings -> General / Build and Deployment -> Root Directory** to `public-website` for the public site (or `admin-application` for the admin console), ensure **Include files outside the Root Directory** is enabled, and redeploy.
+
+## 5. Verification Checklist
 
 1. Visit `https://www.example.com/api/health` -> verify `{ "ok": true, "dialect": "postgres" }`.
 2. Visit `https://admin.example.com` -> confirm login screen loads and `robots.txt` returns `Disallow: /`.

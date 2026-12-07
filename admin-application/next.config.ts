@@ -10,6 +10,7 @@ const adminSecurityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   transpilePackages: ["@wds/shared"],
   serverExternalPackages: ["pg"],
   images: {

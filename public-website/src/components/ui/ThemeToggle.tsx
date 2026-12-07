@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import type { ThemePreference } from "@/types/studio";
@@ -11,9 +11,8 @@ const THEME_OPTIONS: {
   label: string;
   Icon: typeof Sun;
 }[] = [
-  { value: "system", label: "System theme", Icon: Monitor },
-  { value: "light", label: "Light theme", Icon: Sun },
   { value: "dark", label: "Dark theme", Icon: Moon },
+  { value: "light", label: "Light theme", Icon: Sun },
 ];
 
 type ThemeToggleProps = {
@@ -36,18 +35,16 @@ export function ThemeToggle({
   }, []);
 
   if (compact) {
-    const activePref = mounted ? theme : "dark";
-    const nextPref: ThemePreference =
-      activePref === "dark" ? "light" : activePref === "light" ? "system" : "dark";
-    const CurrentIcon =
-      activePref === "light" ? Sun : activePref === "dark" ? Moon : Monitor;
+    const activePref: ThemePreference = mounted ? theme : "dark";
+    const nextPref: ThemePreference = activePref === "dark" ? "light" : "dark";
+    const CurrentIcon = activePref === "light" ? Sun : Moon;
 
     return (
       <button
         type="button"
         onClick={() => setTheme(nextPref)}
         aria-label={`Theme: ${activePref}. Switch to ${nextPref} theme`}
-        title={`Theme: ${activePref} (tap to cycle)`}
+        title={`Theme: ${activePref} (switch to ${nextPref})`}
         className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]/90 text-[var(--foreground)] transition-colors hover:border-[var(--border-accent)]"
       >
         <CurrentIcon className="h-4 w-4" strokeWidth={1.8} />

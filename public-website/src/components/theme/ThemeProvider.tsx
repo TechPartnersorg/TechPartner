@@ -7,7 +7,6 @@ import {
   useEffect,
   useMemo,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { MotionConfig } from "motion/react";
 import type { ResolvedTheme, ThemePreference } from "@/types/studio";
@@ -22,23 +21,11 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function getSystemTheme(): ResolvedTheme {
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function subscribeSystemTheme(callback: () => void): () => void {
-  if (typeof window === "undefined") return () => {};
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
 function readStoredPreference(): ThemePreference {
   if (typeof window === "undefined") return "dark";
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === "light" || raw === "dark" || raw === "system") {
+    if (raw === "light" || raw === "dark") {
       return raw;
     }
   } catch {
@@ -49,13 +36,7 @@ function readStoredPreference(): ThemePreference {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemePreference>(() => readStoredPreference());
-  const systemTheme = useSyncExternalStore(
-    subscribeSystemTheme,
-    getSystemTheme,
-    (): ResolvedTheme => "dark"
-  );
-
-  const resolvedTheme: ResolvedTheme = theme === "system" ? systemTheme : theme;
+  const resolvedTheme: ResolvedTheme = theme;
 
   useEffect(() => {
     const root = document.documentElement;

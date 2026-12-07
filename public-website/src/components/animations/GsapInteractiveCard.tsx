@@ -23,10 +23,10 @@ export function GsapInteractiveCard({
   href,
   as = "div",
   id,
-  tiltStrength = 5,
-  liftY = -6,
-  glowRadius = 280,
-  glowOpacity = 0.16,
+  tiltStrength = 2.5,
+  liftY = -4,
+  glowRadius = 260,
+  glowOpacity = 0.11,
 }: GsapInteractiveCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
@@ -44,31 +44,31 @@ export function GsapInteractiveCard({
 
     gsap.set(el, { transformPerspective: 1000 });
 
-    const rotX = gsap.quickTo(el, "rotateX", { duration: 0.4, ease: "power3.out" });
-    const rotY = gsap.quickTo(el, "rotateY", { duration: 0.4, ease: "power3.out" });
-    const moveY = gsap.quickTo(el, "y", { duration: 0.34, ease: "power3.out" });
-    const scaleTo = gsap.quickTo(el, "scale", { duration: 0.34, ease: "power3.out" });
-    const glowOp = gsap.quickTo(glow, "opacity", { duration: 0.24, ease: "power2.out" });
+    const rotX = gsap.quickTo(el, "rotateX", { duration: 0.42, ease: "power2.out" });
+    const rotY = gsap.quickTo(el, "rotateY", { duration: 0.42, ease: "power2.out" });
+    const moveY = gsap.quickTo(el, "y", { duration: 0.35, ease: "power2.out" });
+    const scaleTo = gsap.quickTo(el, "scale", { duration: 0.35, ease: "power2.out" });
+    const glowOp = gsap.quickTo(glow, "opacity", { duration: 0.28, ease: "power2.out" });
 
     const onPointerEnter = () => {
       moveY(liftY);
-      scaleTo(1.015);
+      scaleTo(1.008);
       glowOp(1);
 
       if (icons.length > 0) {
         gsap.to(icons, {
-          scale: 1.12,
-          rotate: -5,
-          duration: 0.36,
-          ease: "back.out(2.2)",
+          scale: 1.06,
+          rotate: -2,
+          duration: 0.3,
+          ease: "power2.out",
           overwrite: "auto",
         });
       }
       if (arrows.length > 0) {
         gsap.to(arrows, {
-          x: 3,
-          y: -3,
-          duration: 0.3,
+          x: 2.5,
+          y: -2.5,
+          duration: 0.28,
           ease: "power2.out",
           overwrite: "auto",
         });

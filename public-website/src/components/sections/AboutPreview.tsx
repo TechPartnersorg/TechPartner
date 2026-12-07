@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/Badge";
 const STUDIO_ETHOS = [
   "Direct collaboration from visual architecture through live launch",
   "Modular TypeScript codebases built cleanly for future expansion",
-  "Intentional light, dark, and system-aware visual design tokens",
+  "Intentional dark and light visual design tokens",
   "Optimized for Vercel edge delivery and custom infrastructure",
 ];
 
@@ -58,10 +58,10 @@ export function AboutPreview() {
               {STUDIO_ETHOS.map((item) => (
                 <GsapInteractiveCard
                   key={item}
-                  tiltStrength={3.5}
+                  tiltStrength={2.5}
                   liftY={-3}
                   glowRadius={220}
-                  className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/70 p-4 text-sm text-[var(--foreground-secondary)] transition-colors hover:border-[var(--border-accent)]"
+                  className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/70 p-4 text-sm text-[var(--foreground-secondary)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)]"
                 >
                   <span
                     data-gsap-icon

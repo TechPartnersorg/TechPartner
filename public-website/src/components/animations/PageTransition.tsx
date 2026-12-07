@@ -1,13 +1,34 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 
 export function PageTransition({ children }: { children: ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const previousPathnameRef = useRef<string | null>(null);
   const pathname = usePathname();
+
+  useLayoutEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const isInitialLoad = previousPathnameRef.current === null;
+    const isRouteChange = previousPathnameRef.current !== pathname;
+    previousPathnameRef.current = pathname;
+
+    if (pathname === "/" && "scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    if (!window.location.hash && ((isInitialLoad && pathname === "/") || isRouteChange)) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      const raf = window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+  }, [pathname]);
 
   useEffect(() => {
     const el = containerRef.current;

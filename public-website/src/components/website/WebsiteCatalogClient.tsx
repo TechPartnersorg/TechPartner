@@ -54,12 +54,16 @@ export function WebsiteCatalogClient({
     }
   }, [urlQuery]);
 
-  // Focus search input when arriving via header search icon (#catalog-search)
+  // Focus search input cleanly when requested without jarring scroll jumps
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#catalog-search") {
-      searchInputRef.current?.focus();
+    if (
+      typeof window !== "undefined" &&
+      (window.location.hash === "#catalog-search" ||
+        searchParams.get("search") === "1")
+    ) {
+      searchInputRef.current?.focus({ preventScroll: true });
     }
-  }, []);
+  }, [searchParams]);
 
   useEffect(() => {
     const el = heroRef.current;
