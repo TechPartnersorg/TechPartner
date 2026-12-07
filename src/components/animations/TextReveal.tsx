@@ -106,12 +106,10 @@ function renderSplitWords(
     }
 
     if (typeof element.type === "string" && element.props?.children) {
-      const Tag = element.type;
-      const { children, ...restProps } = element.props;
-      return (
-        <Tag key={keyPrefix} {...restProps}>
-          {renderSplitWords(children, `${keyPrefix}-tag`, inheritedClass)}
-        </Tag>
+      return cloneElement(
+        element,
+        { key: keyPrefix },
+        renderSplitWords(element.props.children, `${keyPrefix}-tag`, inheritedClass)
       );
     }
 
