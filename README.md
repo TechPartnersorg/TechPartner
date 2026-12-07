@@ -1,46 +1,29 @@
 # TechPartners
 
-Digital showroom, requirement-driven custom web & software configurator, verified customer reviews, privacy-conscious visitor analytics, and a separate administrative console.
+Futuristic digital showroom, website marketplace, requirement-driven custom web & software configurator, and dynamic server-validated pricing engine built with Next.js 16.
 
-## Monorepo Architecture
+## Local Development
 
-```text
-/
-├── public-website/      # Public Next.js 16 showroom (www.example.com)
-├── admin-application/   # Separate Admin Next.js 16 console (admin.example.com)
-├── shared-contracts/    # Shared types, pricing engine, validation, DB migrations & repositories
-└── documentation/       # Architecture, pricing, review/analytics comparison & deployment guides
-```
-
-## Quick Local Development
-
-1. Install workspace dependencies:
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-2. Initialize database schema & seed catalog (automatically uses shared `.data/studio.db` locally if `DATABASE_URL` is unset, or PostgreSQL when `DATABASE_URL=postgresql://...` is set):
+2. Copy environment variables if needed (`.env.example` -> `.env.local`):
 
 ```bash
-npm run db:migrate
-npm run db:seed
+NEXT_PUBLIC_CONTACT_EMAIL=techpartners.support@gmail.com
+NEXT_PUBLIC_WHATSAPP_NUMBER=917092264160
 ```
 
-3. Provision an initial Super Admin account for the Admin Console:
+3. Start the development server (`http://localhost:3000`):
 
 ```bash
-node shared-contracts/src/server/cli/create-admin.mts admin@studio.local "Studio Admin" "StrongAdminPass123"
+npm run dev
 ```
 
-4. Run the public website (`http://localhost:3000`) and separate admin console (`http://localhost:3001`):
-
-```bash
-npm run dev:public
-npm run dev:admin
-```
-
-5. Run all checks across all workspaces:
+4. Run verification checks:
 
 ```bash
 npm test
@@ -48,9 +31,6 @@ npm run lint
 npm run build
 ```
 
-## Documentation
+## Vercel Deployment
 
-- [Architecture & Database](documentation/ARCHITECTURE_AND_DATABASE.md)
-- [Pricing & Maintenance Plans](documentation/PRICING_AND_MAINTENANCE.md)
-- [Reviews & Analytics Provider Comparison & Setup](documentation/REVIEWS_AND_ANALYTICS_SETUP.md)
-- [Vercel Subdomain & PostgreSQL Deployment Guide](documentation/DEPLOYMENT_GUIDE.md)
+Import the repository directly into Vercel with the default root directory (`.`). Vercel auto-detects Next.js, installs dependencies, runs `next build`, and serves routes and static assets cleanly.

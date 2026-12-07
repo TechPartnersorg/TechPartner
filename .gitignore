@@ -1,8 +1,5 @@
 # dependencies
 /node_modules
-/public-website/node_modules
-/admin-application/node_modules
-/shared-contracts/node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -11,17 +8,10 @@
 /coverage
 
 # next.js
+/.next/
 **/.next/
-**/out/
-**/build/
-
-# local database & runtime files
-/.data/
-/public-website/.data/
-/admin-application/.data/
-*.db
-*.db-shm
-*.db-wal
+/out/
+/build/
 
 # misc
 .DS_Store
@@ -36,13 +26,10 @@ yarn-error.log*
 # env files (keep example templates tracked)
 .env*
 !.env.example
-!public-website/.env.example
-!admin-application/.env.example
 
 # vercel
 .vercel
-**/.vercel
 
 # typescript
-**/*.tsbuildinfo
-**/next-env.d.ts
+*.tsbuildinfo
+next-env.d.ts

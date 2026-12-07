@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#242424"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="84" y="84" fill="#FFFFFF" font-size="18" font-weight="700" letter-spacing="4">AURELIA DINING</text>
+    <text x="620" y="84" fill="#D9D9D9" font-size="16" font-weight="500">Menus</text><text x="755" y="84" fill="#D9D9D9" font-size="16" font-weight="500">Tasting</text><text x="890" y="84" fill="#D9D9D9" font-size="16" font-weight="500">Cellar</text><text x="1025" y="84" fill="#D9D9D9" font-size="16" font-weight="500">Private Dining</text>
+    <rect x="1310" y="54" width="206" height="46" rx="23" fill="#D9D9D9"/>
+    <text x="1413" y="83" text-anchor="middle" fill="#242424" font-size="14" font-weight="700">Reserve a Table</text>
+    <line x1="84" y1="120" x2="1516" y2="120" stroke="#9FA3A7" stroke-opacity="0.35"/>
+
+    <text x="84" y="255" fill="#D9D9D9" font-size="14" font-weight="700" letter-spacing="3.5">MICHELIN TWO-STAR GASTRONOMY</text>
+    <text x="84" y="340" fill="#FFFFFF" font-family="Georgia, serif" font-size="66" font-weight="500">An Intimate Study in</text>
+    <text x="84" y="420" fill="#FFFFFF" font-family="Georgia, serif" font-size="66" font-weight="500">Seasonal Fire &amp; Craft</text>
+    <text x="84" y="485" fill="#D9D9D9" font-size="21">Nine-course tasting menu, curated cellar pairings, and p</text>
+    <text x="84" y="516" fill="#D9D9D9" font-size="21">rivate dining salon.</text>
+
+    <rect x="84" y="576" width="250" height="56" rx="28" fill="#D9D9D9"/>
+    <text x="209" y="610" text-anchor="middle" fill="#242424" font-size="16" font-weight="700">Reserve a Table</text>
+    <rect x="352" y="576" width="200" height="56" rx="28" fill="none" stroke="#9FA3A7" stroke-opacity="0.6"/>
+    <text x="452" y="610" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="500">View Details</text>
+
+    <rect x="880" y="176" width="636" height="594" rx="28" fill="#474B4F" stroke="#9FA3A7" stroke-opacity="0.4"/>
+    
+      <rect x="912" y="208" width="572" height="360" rx="18" fill="#242424"/>
+      <circle cx="1198" cy="388" r="122.4" fill="#474B4F" stroke="#D9D9D9" stroke-width="1.5" stroke-opacity="0.7"/>
+      <circle cx="1198" cy="388" r="82.8" fill="#242424" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.35"/>
+      <circle cx="1198" cy="388" r="32.4" fill="#FFFFFF" fill-opacity="0.9"/>
+    
+
+    
+      <rect x="912" y="596" width="276" height="142" rx="16" fill="#242424" stroke="#9FA3A7" stroke-opacity="0.35"/>
+      <text x="934" y="632" fill="#D9D9D9" font-size="12" font-weight="700" letter-spacing="2">COURSE IV</text>
+      <text x="934" y="668" fill="#FFFFFF" font-size="18" font-weight="600">Dry-Aged Duck &amp; Fig</text>
+      <text x="934" y="700" fill="#D9D9D9" font-size="14">Sommelier Pairing</text>
+    
+      <rect x="1208" y="596" width="276" height="142" rx="16" fill="#242424" stroke="#9FA3A7" stroke-opacity="0.35"/>
+      <text x="1230" y="632" fill="#D9D9D9" font-size="12" font-weight="700" letter-spacing="2">COURSE VII</text>
+      <text x="1230" y="668" fill="#FFFFFF" font-size="18" font-weight="600">Charred Turbot &amp; Herb</text>
+      <text x="1230" y="700" fill="#D9D9D9" font-size="14">Chef's Hearth</text>
+    
+
+    <line x1="84" y1="828" x2="1516" y2="828" stroke="#9FA3A7" stroke-opacity="0.3"/>
+    <text x="84" y="862" fill="#D9D9D9" font-size="14">AURELIA DINING · Desktop Edition (1600 × 900)</text>
+    <text x="1516" y="862" text-anchor="end" fill="#D9D9D9" font-size="14">TechPartners</text>
+  </g>
+</svg>
