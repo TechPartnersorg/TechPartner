@@ -1,30 +1,23 @@
 {
-  "name": "website-design-studio",
-  "version": "0.1.0",
+  "name": "web-design-studio-monorepo",
+  "version": "0.2.0",
   "private": true,
+  "workspaces": [
+    "shared-contracts",
+    "public-website",
+    "admin-application"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test": "node --import ./tests/register-paths.mjs --test tests/*.test.mts"
-  },
-  "dependencies": {
-    "gsap": "^3.15.1",
-    "lucide-react": "^1.87.0",
-    "motion": "^14.14.0",
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "dev": "npm --workspace=@wds/public-website run dev",
+    "dev:public": "npm --workspace=@wds/public-website run dev",
+    "dev:admin": "npm --workspace=@wds/admin-application run dev",
+    "build:shared": "npm --workspace=@wds/shared run typecheck",
+    "build:public": "npm --workspace=@wds/public-website run build",
+    "build:admin": "npm --workspace=@wds/admin-application run build",
+    "build": "npm run build:shared && npm run build:public && npm run build:admin",
+    "lint": "npm --workspace=@wds/public-website run lint && npm --workspace=@wds/admin-application run lint",
+    "test": "npm --workspace=@wds/shared run test && npm --workspace=@wds/public-website run test && npm --workspace=@wds/admin-application run test",
+    "db:migrate": "npm --workspace=@wds/shared run db:migrate",
+    "db:seed": "npm --workspace=@wds/shared run db:seed"
   }
 }

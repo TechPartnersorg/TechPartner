@@ -1,64 +1,56 @@
-# Website Design Studio
+# Web Design Studio
 
-A digital showroom and custom web development studio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Motion**, **[GSAP](https://github.com/greensock/GSAP.git)** (`gsap` + `ScrollTrigger`), **Three.js / React Three Fiber**, and **Lucide React**.
+Digital showroom, requirement-driven custom web & software configurator, verified customer reviews, privacy-conscious visitor analytics, and a separate administrative console.
 
-## Architecture Overview
-
-This application acts as the central **Website Design Studio** marketplace and custom development storefront. Ready-made website products live in their own independent GitHub repositories and Vercel deployments; this storefront stores only public product metadata, multi-viewport showcase previews, package options, and optional `demoUrl` links.
+## Monorepo Architecture
 
 ```text
-Standalone Website Repository (GitHub)
-        ↓
-Independent Vercel Production URL
-        ↓
-Website Design Studio (`src/data/websites.ts` → `demoUrl`)
+/
+├── public-website/      # Public Next.js 16 showroom (www.example.com)
+├── admin-application/   # Separate Admin Next.js 16 console (admin.example.com)
+├── shared-contracts/    # Shared types, pricing engine, validation, DB migrations & repositories
+└── documentation/       # Architecture, pricing, review/analytics comparison & deployment guides
 ```
 
-No private repository URLs, source files, API secrets, user accounts, or payment gateways are exposed in this public showroom.
+## Quick Local Development
 
----
-
-## Quick Configuration
-
-1. Copy `.env.example` to `.env.local` for local development (or set these variables in **Vercel Project Settings → Environment Variables**):
-
-```env
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-NEXT_PUBLIC_CONTACT_EMAIL=studio@yourdomain.com
-NEXT_PUBLIC_WHATSAPP_NUMBER=14155550199
-NEXT_PUBLIC_CONTACT_ENDPOINT=
-```
-
-2. Update studio legal entity and fallback configuration in [`src/config/studio.ts`](src/config/studio.ts).
-
-3. Add or update ready-made website listings in [`src/data/websites.ts`](src/data/websites.ts):
-   - Place preview imagery in `public/images/websites/`
-   - Populate `demoUrl` with your live Vercel deployment URL to automatically activate the **Live Preview** button (omitted automatically when `demoUrl` is unset)
-   - Customize per-website `packages` and `features`
-
-4. Customize service categories in [`src/data/services.ts`](src/data/services.ts) and industry categories in [`src/data/categories.ts`](src/data/categories.ts).
-
----
-
-## Local Development & Production Build
+1. Install workspace dependencies:
 
 ```bash
 npm install
-npm run dev
 ```
 
-Verify type-checking, linting, and production output before deploying:
+2. Initialize database schema & seed catalog (automatically uses shared `.data/studio.db` locally if `DATABASE_URL` is unset, or PostgreSQL when `DATABASE_URL=postgresql://...` is set):
 
 ```bash
-npm run lint
-npm run build
-npm run start
+npm run db:migrate
+npm run db:seed
 ```
 
----
+3. Provision an initial Super Admin account for the Admin Console:
 
-## Vercel & Custom Hosting Deployment
+```bash
+node shared-contracts/src/server/cli/create-admin.mts admin@studio.local "Studio Admin" "StrongAdminPass123"
+```
 
-- **Vercel**: Push this repository to GitHub and import it in Vercel. Dynamic routes (`/websites/[slug]`), `sitemap.xml`, `robots.txt`, and `opengraph-image` build cleanly with Next.js App Router so browser refreshes work across all routes without 404 errors.
-- **Custom Infrastructure**: Run `npm run build && npm run start` behind Node.js / reverse proxy with the same `NEXT_PUBLIC_*` environment variables.
-"# WebDesignStudio" 
+4. Run the public website (`http://localhost:3000`) and separate admin console (`http://localhost:3001`):
+
+```bash
+npm run dev:public
+npm run dev:admin
+```
+
+5. Run all checks across all workspaces:
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+## Documentation
+
+- [Architecture & Database](documentation/ARCHITECTURE_AND_DATABASE.md)
+- [Pricing & Maintenance Plans](documentation/PRICING_AND_MAINTENANCE.md)
+- [Reviews & Analytics Provider Comparison & Setup](documentation/REVIEWS_AND_ANALYTICS_SETUP.md)
+- [Vercel Subdomain & PostgreSQL Deployment Guide](documentation/DEPLOYMENT_GUIDE.md)
