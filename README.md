@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website Design Studio
 
-## Getting Started
+A digital showroom and custom web development studio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Motion**, **GSAP**, **Three.js / React Three Fiber**, and **Lucide React**.
 
-First, run the development server:
+## Architecture Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+This application acts as the central **Website Design Studio** marketplace and custom development storefront. Ready-made website products live in their own independent GitHub repositories and Vercel deployments; this storefront stores only public product metadata, multi-viewport showcase previews, package options, and optional `demoUrl` links.
+
+```text
+Standalone Website Repository (GitHub)
+        ↓
+Independent Vercel Production URL
+        ↓
+Website Design Studio (`src/data/websites.ts` → `demoUrl`)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No private repository URLs, source files, API secrets, user accounts, or payment gateways are exposed in this public showroom.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quick Configuration
 
-## Learn More
+1. Copy `.env.example` to `.env.local` for local development (or set these variables in **Vercel Project Settings → Environment Variables**):
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+NEXT_PUBLIC_CONTACT_EMAIL=studio@yourdomain.com
+NEXT_PUBLIC_WHATSAPP_NUMBER=14155550199
+NEXT_PUBLIC_CONTACT_ENDPOINT=
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Update studio legal entity and fallback configuration in [`src/config/studio.ts`](src/config/studio.ts).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Add or update ready-made website listings in [`src/data/websites.ts`](src/data/websites.ts):
+   - Place preview imagery in `public/images/websites/`
+   - Populate `demoUrl` with your live Vercel deployment URL to automatically activate the **Live Preview** button (omitted automatically when `demoUrl` is unset)
+   - Customize per-website `packages` and `features`
 
-## Deploy on Vercel
+4. Customize service categories in [`src/data/services.ts`](src/data/services.ts) and industry categories in [`src/data/categories.ts`](src/data/categories.ts).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Local Development & Production Build
+
+```bash
+npm install
+npm run dev
+```
+
+Verify type-checking, linting, and production output before deploying:
+
+```bash
+npm run lint
+npm run build
+npm run start
+```
+
+---
+
+## Vercel & Custom Hosting Deployment
+
+- **Vercel**: Push this repository to GitHub and import it in Vercel. Dynamic routes (`/websites/[slug]`), `sitemap.xml`, `robots.txt`, and `opengraph-image` build cleanly with Next.js App Router so browser refreshes work across all routes without 404 errors.
+- **Custom Infrastructure**: Run `npm run build && npm run start` behind Node.js / reverse proxy with the same `NEXT_PUBLIC_*` environment variables.
+"# WebDesignStudio" 
