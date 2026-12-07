@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Check,
@@ -15,78 +15,43 @@ import {
   buildWhatsAppHref,
   studioConfig,
 } from "@/config/studio";
-import { WEBSITES } from "@/data/websites";
 import {
+  BUDGET_OPTIONS,
   formatInquirySummary,
+  PROJECT_TYPES,
+  resolveInquiryContext,
   submitStudioInquiry,
   type ContactSubmissionResult,
+  type ResolvedInquiryContext,
 } from "@/lib/contact";
 import type { ContactFormValues } from "@/types/studio";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
 
-const PROJECT_TYPES = [
-  "Ready-Made Website Edition",
-  "Custom Website Development",
-  "Website Design (UI/UX)",
-  "E-commerce Storefront",
-  "3D / Interactive Website",
-  "API Integration & Web App",
-  "Ongoing Maintenance & Support",
-];
-
-const BUDGET_OPTIONS = [
-  "Under $500",
-  "$500 – $1,200",
-  "$1,200 – $3,000",
-  "$3,000+",
-  "Let's discuss scope",
-];
-
 export function ContactClient() {
   const searchParams = useSearchParams();
-  const initialWebsiteSlug = searchParams.get("website") || "";
-  const initialPackage = searchParams.get("package") || "";
-  const initialProjectType = searchParams.get("projectType") || "";
+  const searchKey = searchParams.toString();
 
-  const matchedWebsite = WEBSITES.find((w) => w.slug === initialWebsiteSlug);
+  const context = useMemo(
+    () =>
+      resolveInquiryContext({
+        website: searchParams.get("website") || undefined,
+        category: searchParams.get("category") || undefined,
+        packageName: searchParams.get("package") || undefined,
+        projectType: searchParams.get("projectType") || undefined,
+        addons: searchParams.get("addons") || undefined,
+        pages: searchParams.get("pages") || undefined,
+      }),
+    [searchParams]
+  );
 
-  const [values, setValues] = useState<ContactFormValues>({
-    name: "",
-    email: "",
-    projectType:
-      initialProjectType ||
-      (matchedWebsite ? "Ready-Made Website Edition" : PROJECT_TYPES[1]),
-    budget: BUDGET_OPTIONS[1],
-    websiteSlug: matchedWebsite ? matchedWebsite.name : initialWebsiteSlug,
-    packageName: initialPackage,
-    message: matchedWebsite
-      ? `Hello, I'm interested in "${matchedWebsite.name}"${
-          initialPackage ? ` (${initialPackage})` : ""
-        }. Please share next steps.`
-      : "",
-  });
+  return <ContactForm key={searchKey} context={context} />;
+}
 
-  useEffect(() => {
-    if (!initialWebsiteSlug && !initialProjectType && !initialPackage) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setValues((prev) => ({
-      ...prev,
-      projectType:
-        initialProjectType ||
-        (matchedWebsite ? "Ready-Made Website Edition" : prev.projectType),
-      websiteSlug: matchedWebsite ? matchedWebsite.name : initialWebsiteSlug,
-      packageName: initialPackage || prev.packageName,
-      message:
-        prev.message ||
-        (matchedWebsite
-          ? `Hello, I'm interested in "${matchedWebsite.name}"${
-              initialPackage ? ` (${initialPackage})` : ""
-            }. Please share next steps.`
-          : ""),
-    }));
-  }, [initialPackage, initialProjectType, initialWebsiteSlug, matchedWebsite]);
+function ContactForm({ context }: { context: ResolvedInquiryContext }) {
+  const { matchedWebsite, matchedCategory, initialValues } = context;
 
+  const [values, setValues] = useState<ContactFormValues>(initialValues);
   const [error, setError] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<ContactSubmissionResult | null>(null);
@@ -108,7 +73,9 @@ export function ContactClient() {
       return;
     }
     if (values.message.trim().length < 10) {
-      setError("Please share a brief overview of your website goals (at least 10 characters).");
+      setError(
+        "Please share a brief overview of your website goals (at least 10 characters)."
+      );
       return;
     }
 
@@ -127,6 +94,12 @@ export function ContactClient() {
       // Clipboard fallback unsupported
     }
   };
+
+  const projectTypeOptions: string[] = PROJECT_TYPES.includes(
+    values.projectType as (typeof PROJECT_TYPES)[number]
+  )
+    ? [...PROJECT_TYPES]
+    : [values.projectType, ...PROJECT_TYPES];
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
@@ -189,7 +162,9 @@ export function ContactClient() {
                     Email Studio
                   </span>
                   <span className="block truncate text-xs text-[var(--muted)]">
-                    {studioConfig.contact.email}
+                    {studioConfig.contact.hasConfiguredEmail
+                      ? studioConfig.contact.email
+                      : "Opens email composer (configure NEXT_PUBLIC_CONTACT_EMAIL)"}
                   </span>
                 </div>
               </div>
@@ -227,12 +202,15 @@ export function ContactClient() {
             </p>
           </div>
 
-          {matchedWebsite && (
+          {(matchedWebsite || matchedCategory) && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-soft)] px-4 py-3 text-xs">
               <span>
-                Selected Edition:{" "}
-                <strong className="text-[var(--foreground)]">{matchedWebsite.name}</strong>
+                {matchedWebsite ? "Selected Edition: " : "Selected Category: "}
+                <strong className="text-[var(--foreground)]">
+                  {matchedWebsite ? matchedWebsite.name : matchedCategory?.name}
+                </strong>
                 {values.packageName ? ` · ${values.packageName}` : ""}
+                {values.estimatedTotal ? ` · Est. ${values.estimatedTotal}` : ""}
               </span>
             </div>
           )}
@@ -289,7 +267,7 @@ export function ContactClient() {
                 onChange={(e) => setValues({ ...values, projectType: e.target.value })}
                 className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
               >
-                {PROJECT_TYPES.map((type) => (
+                {projectTypeOptions.map((type) => (
                   <option key={type} value={type}>
                     {type}
                   </option>

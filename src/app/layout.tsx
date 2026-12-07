@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: studioConfig.siteUrl,
     siteName: studioConfig.name,
     title: `${studioConfig.name} — ${studioConfig.tagline}`,

@@ -35,20 +35,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${website.name} | ${studioConfig.name}`,
       description: website.shortDescription,
       url: `${studioConfig.siteUrl}/websites/${website.slug}`,
-      images: [
-        {
-          url: website.image,
-          width: 1600,
-          height: 900,
-          alt: `${website.name} preview`,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${website.name} | ${studioConfig.name}`,
       description: website.shortDescription,
-      images: [website.image],
     },
   };
 }

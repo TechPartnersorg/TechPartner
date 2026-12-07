@@ -34,7 +34,7 @@ export function FeaturedWebsites() {
         <div className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-2 lg:gap-7">
           {featured.map((website, idx) => (
             <Reveal key={website.id} delay={idx * 0.06}>
-              <WebsiteCard website={website} featuredLayout />
+              <WebsiteCard website={website} />
             </Reveal>
           ))}
         </div>

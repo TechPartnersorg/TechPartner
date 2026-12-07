@@ -1,6 +1,9 @@
 import { WEBSITE_CATEGORIES } from "@/data/categories";
 import { WEBSITES } from "@/data/websites";
+import { formatINR, getPricingTierForPrice } from "@/lib/format";
 import type { CategorySlug, PricingTier, Website } from "@/types/studio";
+
+export { formatINR, getPricingTierForPrice };
 
 export type CatalogSortOption = "featured" | "newest" | "price-asc" | "price-desc";
 
@@ -14,8 +17,7 @@ export type CatalogFilterState = {
 
 export function formatWebsitePrice(price: number | null): string {
   if (price === null) return "Contact for pricing";
-  if (price === 0) return "Free Showcase";
-  return `$${price.toLocaleString("en-US")}`;
+  return formatINR(price);
 }
 
 export function getAllTechnologies(): string[] {

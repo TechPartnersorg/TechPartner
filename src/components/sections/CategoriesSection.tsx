@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { WEBSITE_CATEGORIES } from "@/data/categories";
-import { getCategoryCounts } from "@/lib/catalog";
+import { formatINR, getCategoryCounts } from "@/lib/catalog";
 import { Reveal } from "@/components/animations/Reveal";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { StudioButton } from "@/components/ui/Button";
@@ -9,7 +9,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function CategoriesSection() {
   const counts = getCategoryCounts();
-  const highlightedCategories = WEBSITE_CATEGORIES.filter((cat) => cat.featured);
 
   return (
     <section className="studio-container studio-section-y">
@@ -19,24 +18,24 @@ export function CategoriesSection() {
           <>
             Curated across{" "}
             <span className="font-serif italic font-medium text-[var(--accent-strong)]">
-              key disciplines.
+              19 disciplines.
             </span>
           </>
         }
-        description="Explore ready-made architectures by sector, or commission any of our 19 supported industries tailored specifically for your brand."
+        description="Explore all 19 supported website categories with transparent INR starting prices across Basic, Professional, and Premium packages."
         action={
-          <StudioButton href="/websites" variant="secondary" size="md">
-            <span>Open Marketplace Filter</span>
+          <StudioButton href="/services#category-pricing" variant="secondary" size="md">
+            <span>Compare All Packages</span>
             <ArrowUpRight className="h-4 w-4" />
           </StudioButton>
         }
       />
 
       <div className="mt-10 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 sm:mt-12 xl:grid-cols-5">
-        {highlightedCategories.map((category, idx) => {
+        {WEBSITE_CATEGORIES.map((category, idx) => {
           const count = counts[category.slug] || 0;
           return (
-            <Reveal key={category.slug} delay={idx * 0.03}>
+            <Reveal key={category.slug} delay={idx * 0.02}>
               <Link
                 href={`/websites?category=${category.slug}`}
                 className="group flex h-full flex-col justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)]"
@@ -46,8 +45,8 @@ export function CategoriesSection() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--accent-strong)] transition-colors group-hover:border-[var(--border-accent)] group-hover:bg-[var(--accent-soft)]">
                       <CategoryIcon name={category.iconName} className="h-4 w-4" />
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--muted)]">
-                      {count > 0 ? `${count} edition${count > 1 ? "s" : ""}` : "Custom"}
+                    <span className="font-mono text-[11px] font-semibold text-[var(--accent-strong)]">
+                      From {formatINR(category.pricing.basic)}
                     </span>
                   </div>
                   <h3 className="mt-4 text-base font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)]">
@@ -58,10 +57,15 @@ export function CategoriesSection() {
                   </p>
                 </div>
 
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[var(--foreground-secondary)] transition-colors group-hover:text-[var(--accent-strong)]">
-                  <span>Explore</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--foreground-secondary)] transition-colors group-hover:text-[var(--accent-strong)]">
+                    <span>Explore</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                  <span className="font-mono text-[10px] text-[var(--muted)]">
+                    {count > 0 ? `${count} edition${count > 1 ? "s" : ""}` : "3 packages"}
+                  </span>
+                </div>
               </Link>
             </Reveal>
           );

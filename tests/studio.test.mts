@@ -1,0 +1,208 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  buildMailtoHref,
+  buildWhatsAppHref,
+  normalizeSiteUrl,
+} from "@/config/studio";
+import { CATEGORY_MAP, WEBSITE_CATEGORIES } from "@/data/categories";
+import {
+  ADDITIONAL_SERVICES,
+  DEVELOPMENT_MODELS,
+  MAINTENANCE_PLANS,
+} from "@/data/services";
+import { WEBSITES } from "@/data/websites";
+import {
+  filterAndSortWebsites,
+  formatINR,
+  formatWebsitePrice,
+  getPricingTierForPrice,
+} from "@/lib/catalog";
+import { formatInquirySummary, resolveInquiryContext } from "@/lib/contact";
+import type { CategorySlug } from "@/types/studio";
+
+const EXPECTED_CATEGORY_PRICING: Record<
+  CategorySlug,
+  [number, number, number]
+> = {
+  business: [12000, 25000, 45000],
+  corporate: [20000, 45000, 85000],
+  portfolio: [8000, 18000, 35000],
+  agency: [15000, 35000, 65000],
+  ecommerce: [30000, 65000, 150000],
+  restaurant: [12000, 25000, 50000],
+  hotel: [25000, 55000, 120000],
+  "real-estate": [25000, 60000, 150000],
+  saas: [30000, 75000, 200000],
+  startup: [12000, 30000, 65000],
+  education: [20000, 45000, 100000],
+  healthcare: [15000, 35000, 75000],
+  finance: [25000, 60000, 150000],
+  "landing-page": [5000, 12000, 25000],
+  event: [10000, 25000, 55000],
+  personal: [5000, 12000, 25000],
+  "blog-magazine": [12000, 30000, 70000],
+  creative: [25000, 60000, 150000],
+  other: [15000, 40000, 100000],
+};
+
+test("formatINR and formatWebsitePrice use Indian numbering and ₹", () => {
+  assert.equal(formatINR(999), "₹999");
+  assert.equal(formatINR(4999), "₹4,999");
+  assert.equal(formatINR(12000), "₹12,000");
+  assert.equal(formatINR(150000), "₹1,50,000");
+  assert.equal(formatINR(200000), "₹2,00,000");
+  assert.equal(formatWebsitePrice(null), "Contact for pricing");
+  assert.equal(formatWebsitePrice(25000), "₹25,000");
+});
+
+test("getPricingTierForPrice maps INR ranges consistently", () => {
+  assert.equal(getPricingTierForPrice(null), "custom");
+  assert.equal(getPricingTierForPrice(5000), "under-15k");
+  assert.equal(getPricingTierForPrice(14999), "under-15k");
+  assert.equal(getPricingTierForPrice(15000), "15k-25k");
+  assert.equal(getPricingTierForPrice(25000), "15k-25k");
+  assert.equal(getPricingTierForPrice(30000), "above-25k");
+});
+
+test("all 19 categories and 57 package prices match specification", () => {
+  assert.equal(WEBSITE_CATEGORIES.length, 19);
+
+  for (const category of WEBSITE_CATEGORIES) {
+    const expected = EXPECTED_CATEGORY_PRICING[category.slug];
+    assert.ok(expected, `Missing expected pricing for ${category.slug}`);
+    assert.equal(category.packages.length, 3);
+    assert.ok(category.services.length >= 3);
+
+    assert.equal(category.pricing.basic, expected[0]);
+    assert.equal(category.pricing.professional, expected[1]);
+    assert.equal(category.pricing.premium, expected[2]);
+
+    assert.equal(category.packages[0].price, expected[0]);
+    assert.equal(category.packages[1].price, expected[1]);
+    assert.equal(category.packages[2].price, expected[2]);
+
+    assert.equal(category.packages[0].priceLabel, formatINR(expected[0]));
+    assert.equal(category.packages[1].priceLabel, formatINR(expected[1]));
+    assert.equal(category.packages[2].priceLabel, formatINR(expected[2]));
+  }
+});
+
+test("websites catalog derives pricing from central category definitions", () => {
+  assert.equal(WEBSITES.length, 10);
+  for (const site of WEBSITES) {
+    const cat = CATEGORY_MAP[site.category];
+    assert.equal(site.price, cat.pricing.basic);
+    assert.equal(site.pricingTier, getPricingTierForPrice(site.price));
+    assert.equal(site.packages.length, 3);
+    assert.equal(site.packages[0].price, cat.pricing.basic);
+    assert.equal(site.packages[1].price, cat.pricing.professional);
+    assert.equal(site.packages[2].price, cat.pricing.premium);
+  }
+});
+
+test("add-ons, maintenance plans, and development models match INR specs", () => {
+  assert.equal(DEVELOPMENT_MODELS.length, 2);
+  assert.equal(DEVELOPMENT_MODELS[0].startingPrice, 4999);
+  assert.equal(DEVELOPMENT_MODELS[1].startingPrice, 25000);
+
+  assert.equal(ADDITIONAL_SERVICES.length, 15);
+  const contentWriting = ADDITIONAL_SERVICES.find(
+    (item) => item.id === "content-writing"
+  );
+  assert.equal(contentWriting?.startingPrice, 500);
+  assert.equal(contentWriting?.unit, "per page");
+
+  assert.equal(MAINTENANCE_PLANS.length, 4);
+  assert.deepEqual(
+    MAINTENANCE_PLANS.map((plan) => plan.monthlyPrice),
+    [999, 2499, 4999, 9999]
+  );
+  assert.equal(MAINTENANCE_PLANS[3].priceLabel, "₹9,999+");
+});
+
+test("filterAndSortWebsites filters and sorts accurately", () => {
+  const saasResults = filterAndSortWebsites(WEBSITES, {
+    query: "saas",
+    category: "all",
+    technology: "all",
+    pricing: "all",
+    sort: "featured",
+  });
+  assert.equal(saasResults.length, 1);
+  assert.equal(saasResults[0].slug, "vespera-cloud");
+
+  const priceAsc = filterAndSortWebsites(WEBSITES, {
+    query: "",
+    category: "all",
+    technology: "all",
+    pricing: "all",
+    sort: "price-asc",
+  });
+  assert.equal(priceAsc[0].price, 5000);
+  assert.equal(priceAsc[priceAsc.length - 1].price, 30000);
+});
+
+test("resolveInquiryContext validates inputs and prevents arbitrary query spoofing", () => {
+  const validContext = resolveInquiryContext({
+    category: "business",
+    packageName: "Professional",
+    addons: "ai-chatbot,content-writing,non-existent-addon",
+    pages: "4",
+  });
+  assert.equal(validContext.initialValues.categorySlug, "Business");
+  assert.equal(validContext.initialValues.packageName, "Professional");
+  // Business Professional (25,000) + AI Chatbot (5,000) + 4 pages * 500 (2,000) = 32,000
+  assert.equal(validContext.initialValues.estimatedTotal, "₹32,000");
+  assert.equal(validContext.initialValues.budget, "₹15,000 – ₹45,000");
+
+  const spoofedContext = resolveInquiryContext({
+    website: "fake-injected-website",
+    category: "non-existent",
+    packageName: "Custom Free Hack",
+    projectType: "Malicious Type",
+  });
+  assert.equal(spoofedContext.initialValues.websiteSlug, "");
+  assert.equal(spoofedContext.initialValues.categorySlug, "");
+  assert.equal(spoofedContext.initialValues.packageName, "");
+  assert.equal(spoofedContext.initialValues.projectType, "Custom Website Development");
+  assert.equal(spoofedContext.initialValues.message, "");
+});
+
+test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
+  assert.equal(
+    normalizeSiteUrl("https://studio.example.com/"),
+    "https://studio.example.com"
+  );
+  assert.equal(
+    normalizeSiteUrl("not-a-valid-url"),
+    "https://websitedesignstudio.vercel.app"
+  );
+  assert.equal(
+    normalizeSiteUrl("javascript:alert(1)"),
+    "https://websitedesignstudio.vercel.app"
+  );
+
+  const mailto = buildMailtoHref({
+    subject: "Hello World",
+    body: "Line one\nLine two",
+  });
+  assert.ok(mailto.includes("subject=Hello%20World"));
+  assert.ok(!mailto.includes("+"));
+
+  const wa = buildWhatsAppHref("Test inquiry");
+  assert.ok(wa.includes("text=Test%20inquiry"));
+
+  const summary = formatInquirySummary({
+    name: "Priya",
+    email: "priya@example.com",
+    projectType: "Custom Website Development",
+    budget: "₹15,000 – ₹45,000",
+    categorySlug: "Business",
+    packageName: "Professional",
+    estimatedTotal: "₹25,000",
+    message: "Need a corporate site.",
+  });
+  assert.ok(summary.includes("Selected Category: Business"));
+  assert.ok(summary.includes("Estimated Development Scope: ₹25,000"));
+});

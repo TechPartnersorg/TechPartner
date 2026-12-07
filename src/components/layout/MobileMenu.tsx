@@ -31,13 +31,19 @@ export function MobileMenu({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const handleBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) onClose();
+    };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
+    desktopQuery.addEventListener("change", handleBreakpoint);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      desktopQuery.removeEventListener("change", handleBreakpoint);
     };
   }, [open, onClose]);
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Check } from "lucide-react";
 import { STUDIO_SERVICES } from "@/data/services";
 import { Reveal } from "@/components/animations/Reveal";
+import { StudioPricingCatalog } from "@/components/services/StudioPricingCatalog";
 import { StudioCTA } from "@/components/sections/StudioCTA";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
@@ -146,6 +147,8 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+
+      <StudioPricingCatalog />
 
       {/* Studio Process */}
       <section className="border-t border-[var(--border)] bg-[var(--surface)]/45">

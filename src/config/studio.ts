@@ -20,9 +20,34 @@ export type StudioConfig = {
   };
 };
 
-const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hello@websitedesignstudio.example";
-const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
-const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://websitedesignstudio.vercel.app").replace(/\/+$/, "");
+const DEFAULT_SITE_URL = "https://websitedesignstudio.vercel.app";
+
+export function normalizeSiteUrl(
+  rawUrl: string | undefined,
+  fallback = DEFAULT_SITE_URL
+): string {
+  const candidate = rawUrl?.trim();
+  if (!candidate) return fallback;
+
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return fallback;
+    }
+    return parsed.origin + parsed.pathname.replace(/\/+$/, "");
+  } catch {
+    return fallback;
+  }
+}
+
+const rawEmail =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
+  "hello@websitedesignstudio.example";
+const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(
+  /\D/g,
+  ""
+);
+const rawSiteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 const rawEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
 
 /**
@@ -40,10 +65,12 @@ export const studioConfig: StudioConfig = {
   contact: {
     email: rawEmail,
     whatsappNumber: rawWhatsapp,
-    hasConfiguredEmail: !rawEmail.endsWith(".example") && !rawEmail.includes("yourdomain.com"),
+    hasConfiguredEmail:
+      !rawEmail.endsWith(".example") && !rawEmail.includes("yourdomain.com"),
     hasConfiguredWhatsapp: rawWhatsapp.length >= 7,
     responseWindow: "Within 24 hours",
-    availabilityNote: "Accepting direct ready-made licenses and custom studio commissions",
+    availabilityNote:
+      "Accepting direct ready-made licenses and custom studio commissions",
     endpoint: rawEndpoint,
   },
   legal: {
@@ -54,11 +81,18 @@ export const studioConfig: StudioConfig = {
   },
 };
 
-export function buildMailtoHref(options?: { subject?: string; body?: string }): string {
-  const params = new URLSearchParams();
-  if (options?.subject) params.set("subject", options.subject);
-  if (options?.body) params.set("body", options.body);
-  const query = params.toString();
+export function buildMailtoHref(options?: {
+  subject?: string;
+  body?: string;
+}): string {
+  const queryParts: string[] = [];
+  if (options?.subject) {
+    queryParts.push(`subject=${encodeURIComponent(options.subject)}`);
+  }
+  if (options?.body) {
+    queryParts.push(`body=${encodeURIComponent(options.body)}`);
+  }
+  const query = queryParts.join("&");
   return `mailto:${studioConfig.contact.email}${query ? `?${query}` : ""}`;
 }
 

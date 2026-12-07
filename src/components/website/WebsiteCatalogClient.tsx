@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Search, X } from "lucide-react";
 import { getCategoryBySlug } from "@/data/categories";
 import { WEBSITES } from "@/data/websites";
 import {
@@ -12,10 +13,13 @@ import {
   getCategoryCounts,
 } from "@/lib/catalog";
 import type { CategorySlug, PricingTier } from "@/types/studio";
+import { Badge } from "@/components/ui/Badge";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { PackageOptionCards } from "@/components/website/PackageOptionCards";
 import { WebsiteFilters } from "@/components/website/WebsiteFilters";
 import { WebsiteGrid } from "@/components/website/WebsiteGrid";
 
-const VALID_PRICING = new Set(["free", "under-500", "premium", "custom"]);
+const VALID_PRICING = new Set(["under-15k", "15k-25k", "above-25k", "custom"]);
 const VALID_SORT = new Set(["featured", "newest", "price-asc", "price-desc"]);
 
 export function WebsiteCatalogClient() {
@@ -85,22 +89,133 @@ export function WebsiteCatalogClient() {
     filters.pricing !== "all" ||
     filters.sort !== "featured";
 
-  return (
-    <div className="space-y-10">
-      <WebsiteFilters
-        filters={filters}
-        technologies={technologies}
-        categoryCounts={categoryCounts}
-        totalResults={filteredWebsites.length}
-        onChange={updateFilters}
-        onReset={resetFilters}
-      />
+  const selectedCategory = useMemo(
+    () => (filters.category !== "all" ? getCategoryBySlug(filters.category) : undefined),
+    [filters.category]
+  );
 
-      <WebsiteGrid
-        websites={filteredWebsites}
-        onResetFilters={resetFilters}
-        hasActiveFilters={hasActiveFilters}
-      />
-    </div>
+  return (
+    <>
+      {/* Compact Marketplace Hero with Integrated Search */}
+      <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]/35">
+        <div
+          aria-hidden="true"
+          className="studio-grid-bg pointer-events-none absolute inset-0 opacity-25"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[var(--glow-platinum)] opacity-45 blur-3xl"
+        />
+
+        <div className="studio-container relative py-8 sm:py-10 lg:py-12">
+          <div className="mx-auto max-w-3xl text-center">
+            <Badge variant="accent">Digital Showroom Catalog</Badge>
+            <h1 className="studio-page-title mt-4 font-semibold text-[var(--foreground)]">
+              Ready-made websites built for{" "}
+              <span className="font-serif italic font-medium text-[var(--accent-strong)]">
+                immediate polish.
+              </span>
+            </h1>
+            <p className="studio-lead-text mx-auto mt-3 max-w-2xl text-[var(--muted)]">
+              Explore curated Next.js editions by industry, stack, or package tier —
+              ready for custom branding or immediate launch.
+            </p>
+
+            {/* Hero Search Bar */}
+            <div className="mx-auto mt-6 max-w-2xl">
+              <div className="relative flex items-center">
+                <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[var(--muted)]" />
+                <input
+                  type="search"
+                  value={filters.query}
+                  onChange={(e) =>
+                    updateFilters({ ...filters, query: e.target.value })
+                  }
+                  placeholder="Search websites, industries, or tech stack..."
+                  aria-label="Search websites"
+                  className="h-12 w-full rounded-full border border-[var(--border-strong)] bg-[var(--background-elevated)] pl-11 pr-28 text-base text-[var(--foreground)] shadow-[var(--shadow-card)] placeholder:text-[var(--muted)] transition-colors focus:border-[var(--accent)] focus:outline-none sm:h-13 sm:text-sm"
+                />
+
+                <div className="absolute right-2 flex items-center gap-1.5">
+                  {filters.query && (
+                    <button
+                      type="button"
+                      onClick={() => updateFilters({ ...filters, query: "" })}
+                      aria-label="Clear search query"
+                      className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                  <span className="hidden rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--muted)] sm:inline-flex">
+                    {filteredWebsites.length}{" "}
+                    {filteredWebsites.length === 1 ? "result" : "results"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Marketplace Catalog Workspace */}
+      <section className="studio-container py-7 sm:py-10 lg:py-12">
+        <div className="space-y-8">
+          <WebsiteFilters
+            filters={filters}
+            technologies={technologies}
+            categoryCounts={categoryCounts}
+            totalResults={filteredWebsites.length}
+            onChange={updateFilters}
+            onReset={resetFilters}
+          />
+
+          {selectedCategory && (
+            <section className="space-y-6 rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface)]/35 p-5 sm:rounded-[1.75rem] sm:p-7 lg:p-8">
+              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                      <CategoryIcon name={selectedCategory.iconName} className="h-4 w-4" />
+                    </span>
+                    <Badge variant="accent">{selectedCategory.name} Packages</Badge>
+                  </div>
+                  <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                    {selectedCategory.name} Website Development Packages
+                  </h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                    {selectedCategory.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 lg:max-w-md lg:justify-end">
+                  {selectedCategory.services.map((service) => (
+                    <span
+                      key={service}
+                      className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--foreground-secondary)]"
+                    >
+                      {service}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <PackageOptionCards
+                packages={selectedCategory.packages}
+                buildInquiryHref={(pkg) =>
+                  `/contact?category=${selectedCategory.slug}&package=${encodeURIComponent(pkg.name)}`
+                }
+              />
+            </section>
+          )}
+
+          <WebsiteGrid
+            websites={filteredWebsites}
+            onResetFilters={resetFilters}
+            hasActiveFilters={hasActiveFilters}
+          />
+        </div>
+      </section>
+    </>
   );
 }

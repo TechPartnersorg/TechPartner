@@ -22,15 +22,20 @@ export type CategorySlug =
   | "creative"
   | "other";
 
+export type PackageTier = "basic" | "professional" | "premium";
+
 export type WebsiteCategory = {
   slug: CategorySlug;
   name: string;
   description: string;
   iconName: string;
   featured?: boolean;
+  services: string[];
+  pricing: Record<PackageTier, number>;
+  packages: PackageOption[];
 };
 
-export type PricingTier = "free" | "under-500" | "premium" | "custom";
+export type PricingTier = "under-15k" | "15k-25k" | "above-25k" | "custom";
 
 export type PackageOption = {
   id: string;
@@ -105,13 +110,46 @@ export type ServiceCategory = {
   iconName: string;
 };
 
+export type AddonService = {
+  id: string;
+  name: string;
+  startingPrice: number;
+  unit?: string;
+  description: string;
+};
+
+export type MaintenancePlan = {
+  id: string;
+  name: string;
+  monthlyPrice: number;
+  priceLabel: string;
+  highlighted?: boolean;
+  description: string;
+  includes: string[];
+};
+
+export type DevelopmentModel = {
+  id: "ready-made" | "custom";
+  name: string;
+  badge: string;
+  startingPrice: number;
+  priceLabel: string;
+  summary: string;
+  highlights: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  highlighted?: boolean;
+};
+
 export type ContactFormValues = {
   name: string;
   email: string;
   projectType: string;
   budget: string;
+  categorySlug?: string;
   websiteSlug?: string;
   packageName?: string;
+  estimatedTotal?: string;
   message: string;
 };
 

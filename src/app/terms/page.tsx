@@ -42,11 +42,11 @@ export default function TermsPage() {
               2. Licensing &amp; Source Code Ownership
             </h2>
             <p className="mt-2.5 text-[var(--muted)]">
-              Depending on the agreed package (Website Only, Website + Source Code, Turnkey
-              Deployment, or Custom Commission), usage rights and repository handoff terms
-              are explicitly stated in your project agreement. Redistribution or resale of
-              unmodified studio editions as competing templates is prohibited unless
-              expressly granted in writing.
+              Depending on the agreed package (Basic, Professional, Premium /
+              Enterprise, Ready-Made Customization, or Custom Commission), usage rights
+              and repository handoff terms are explicitly stated in your project
+              agreement. Redistribution or resale of unmodified studio editions as
+              competing templates is prohibited unless expressly granted in writing.
             </p>
           </section>
 

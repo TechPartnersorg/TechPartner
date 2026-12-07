@@ -36,18 +36,18 @@ export function Header() {
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           scrolled
-            ? "studio-glass border-b border-[var(--border)] py-2.5 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.35)]"
-            : "border-b border-transparent bg-[var(--background)]/85 py-3.5 backdrop-blur-md"
+            ? "studio-glass border-b border-[var(--border)] py-2 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.35)]"
+            : "border-b border-[var(--border)]/60 bg-[var(--background)]/90 py-2.5 backdrop-blur-md"
         }`}
       >
-        <div className="studio-container flex items-center justify-between gap-2.5 sm:gap-4">
+        <div className="studio-container flex items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
           {/* Studio Brand Mark */}
           <Link
             href="/"
-            className="group inline-flex min-w-0 items-center gap-2.5 py-0.5 focus-visible:outline-none sm:gap-3"
+            className="group inline-flex min-w-0 items-center gap-2.5 justify-self-start py-0.5 focus-visible:outline-none sm:gap-3"
           >
-            <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-accent)] bg-[var(--surface)] transition-transform duration-300 group-hover:scale-105">
-              <span className="font-serif text-lg font-semibold tracking-wider text-[var(--accent-strong)]">
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-accent)] bg-[var(--surface)] transition-transform duration-300 group-hover:scale-105">
+              <span className="font-serif text-base font-semibold tracking-wider text-[var(--accent-strong)]">
                 W
               </span>
               <span
@@ -66,7 +66,10 @@ export function Header() {
           </Link>
 
           {/* Desktop Center Navigation */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 justify-self-center rounded-full border border-[var(--border)] bg-[var(--surface)]/70 p-1 backdrop-blur-md lg:flex"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -77,30 +80,24 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative inline-flex min-h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? "text-[var(--foreground)]"
+                      ? "bg-[var(--background-elevated)] text-[var(--foreground)] shadow-sm"
                       : "text-[var(--muted)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-4 bottom-2 h-[1.5px] rounded-full bg-[var(--accent)]"
-                    />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* Desktop Right Controls */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2.5 justify-self-end lg:flex">
             <ThemeToggle idPrefix="desktop" />
-            <StudioButton href="/contact" variant="primary" size="md">
+            <StudioButton href="/contact" variant="primary" size="sm" className="min-h-10 px-4">
               <span>Contact Me</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </StudioButton>
           </div>
 

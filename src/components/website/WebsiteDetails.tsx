@@ -13,6 +13,7 @@ import type { Website } from "@/types/studio";
 import { Reveal } from "@/components/animations/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
+import { PackageOptionCards } from "@/components/website/PackageOptionCards";
 import { TechnologyBadge } from "@/components/website/TechnologyBadge";
 import { WebsiteCard } from "@/components/website/WebsiteCard";
 import { WebsitePreview } from "@/components/website/WebsitePreview";
@@ -220,72 +221,12 @@ export function WebsiteDetails({ website, relatedWebsites }: WebsiteDetailsProps
             </h2>
           </div>
 
-          <div
-            className={`grid gap-6 ${
-              website.packages.length === 1
-                ? "max-w-2xl"
-                : website.packages.length === 2
-                  ? "md:grid-cols-2"
-                  : "md:grid-cols-2 xl:grid-cols-3"
-            }`}
-          >
-            {website.packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`flex flex-col justify-between rounded-[1.5rem] border p-6 transition-shadow sm:rounded-[1.75rem] sm:p-7 ${
-                  pkg.highlighted
-                    ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
-                    : "border-[var(--border)] bg-[var(--background-elevated)]"
-                }`}
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-[var(--foreground)]">
-                      {pkg.name}
-                    </h3>
-                    {pkg.badge && <Badge variant="accent">{pkg.badge}</Badge>}
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-4">
-                    <span className="text-2xl font-semibold text-[var(--foreground)]">
-                      {pkg.priceLabel}
-                    </span>
-                    <span className="font-mono text-xs text-[var(--muted)]">
-                      {pkg.deliveryEstimate}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-                    {pkg.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5">
-                    {pkg.includes.map((line) => (
-                      <li
-                        key={line}
-                        className="flex items-start gap-2.5 text-sm text-[var(--foreground-secondary)]"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-strong)]" />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-7">
-                  <StudioButton
-                    href={`/contact?website=${website.slug}&package=${encodeURIComponent(pkg.name)}`}
-                    variant={pkg.highlighted ? "accent" : "outline"}
-                    size="lg"
-                    className="w-full"
-                  >
-                    <span>Select &amp; Inquire</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </StudioButton>
-                </div>
-              </div>
-            ))}
-          </div>
+          <PackageOptionCards
+            packages={website.packages}
+            buildInquiryHref={(pkg) =>
+              `/contact?website=${website.slug}&category=${website.category}&package=${encodeURIComponent(pkg.name)}`
+            }
+          />
         </Reveal>
       </section>
 
