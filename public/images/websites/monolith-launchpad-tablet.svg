@@ -1,0 +1,42 @@
+<svg viewBox="0 0 1024 1280" width="1024" height="1280" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1280" fill="#FFFFFF"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="64" y="82" fill="#242424" font-size="17" font-weight="700" letter-spacing="3.5">MONOLITH EDITION</text>
+    <text x="640" y="82" fill="#474B4F" font-size="15">Overview</text><text x="750" y="82" fill="#474B4F" font-size="15">Stack</text><text x="860" y="82" fill="#474B4F" font-size="15">FAQ</text>
+    <line x1="64" y1="116" x2="960" y2="116" stroke="#9FA3A7" stroke-opacity="0.35"/>
+
+    <text x="64" y="198" fill="#474B4F" font-size="13" font-weight="700" letter-spacing="3">OPEN SHOWCASE LANDING EDITION</text>
+    <text x="64" y="274" fill="#242424" font-family="Georgia, serif" font-size="56" font-weight="500">Focused Clarity</text>
+    <text x="64" y="344" fill="#242424" font-family="Georgia, serif" font-size="56" font-weight="500">Without Visual Noise</text>
+    <text x="64" y="405" fill="#474B4F" font-size="20">A lightweight, production-structured landing starter built wit</text>
+
+    <rect x="64" y="452" width="248" height="54" rx="27" fill="#242424"/>
+    <text x="188" y="485" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">View Architecture</text>
+
+    <rect x="64" y="556" width="896" height="608" rx="28" fill="#D9D9D9" stroke="#9FA3A7" stroke-opacity="0.4"/>
+    
+      <rect x="98" y="592" width="828" height="360" rx="18" fill="#D9D9D9"/>
+      <rect x="230.48" y="649.6" width="563.0400000000001" height="244.8" rx="14" fill="#FFFFFF" stroke="#474B4F" stroke-opacity="0.35"/>
+      <rect x="296.72" y="692.8" width="231.84000000000003" height="12" rx="6" fill="#242424"/>
+      <rect x="296.72" y="743.2" width="397.44" height="8" rx="4" fill="#9FA3A7"/>
+      <rect x="296.72" y="779.2" width="298.08" height="8" rx="4" fill="#D9D9D9"/>
+      <rect x="296.72" y="822.4" width="198.72" height="24" rx="12" fill="#474B4F"/>
+    
+
+    
+      <rect x="98" y="978" width="404" height="154" rx="18" fill="#FFFFFF" stroke="#9FA3A7" stroke-opacity="0.35"/>
+      <text x="126" y="1020" fill="#474B4F" font-size="12" font-weight="700" letter-spacing="2">SECTION 01</text>
+      <text x="126" y="1058" fill="#242424" font-size="20" font-weight="600">Crisp Editorial Hero</text>
+      <text x="126" y="1094" fill="#474B4F" font-size="15">Type-Safe Layout</text>
+    
+      <rect x="522" y="978" width="404" height="154" rx="18" fill="#FFFFFF" stroke="#9FA3A7" stroke-opacity="0.35"/>
+      <text x="550" y="1020" fill="#474B4F" font-size="12" font-weight="700" letter-spacing="2">SECTION 02</text>
+      <text x="550" y="1058" fill="#242424" font-size="20" font-weight="600">Modular Feature Grid</text>
+      <text x="550" y="1094" fill="#474B4F" font-size="15">Zero Bloat</text>
+    
+
+    <line x1="64" y1="1208" x2="960" y2="1208" stroke="#9FA3A7" stroke-opacity="0.3"/>
+    <text x="64" y="1242" fill="#474B4F" font-size="14">Tablet Responsive Layout (1024 × 1280)</text>
+    <text x="960" y="1242" text-anchor="end" fill="#474B4F" font-size="14">MONOLITH EDITION</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 1024 1280" width="1024" height="1280" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1280" fill="#FFFFFF"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="64" y="82" fill="#242424" font-size="17" font-weight="700" letter-spacing="3.5">NORI SANCTUARY</text>
+    <text x="640" y="82" fill="#474B4F" font-size="15">Suites</text><text x="750" y="82" fill="#474B4F" font-size="15">Onsen</text><text x="860" y="82" fill="#474B4F" font-size="15">Dining</text>
+    <line x1="64" y1="116" x2="960" y2="116" stroke="#9FA3A7" stroke-opacity="0.35"/>
+
+    <text x="64" y="198" fill="#474B4F" font-size="13" font-weight="700" letter-spacing="3">KYOTO TIMBER &amp; ONSEN RETREAT</text>
+    <text x="64" y="274" fill="#242424" font-family="Georgia, serif" font-size="56" font-weight="500">Twelve Suites Carved</text>
+    <text x="64" y="344" fill="#242424" font-family="Georgia, serif" font-size="56" font-weight="500">in Stone &amp; Stillness</text>
+    <text x="64" y="405" fill="#474B4F" font-size="20">Private mineral baths, courtyard pavilions, and unhurried seas</text>
+
+    <rect x="64" y="452" width="248" height="54" rx="27" fill="#474B4F"/>
+    <text x="188" y="485" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">Explore Suites</text>
+
+    <rect x="64" y="556" width="896" height="608" rx="28" fill="#D9D9D9" stroke="#9FA3A7" stroke-opacity="0.4"/>
+    
+      <rect x="98" y="592" width="828" height="360" rx="18" fill="#D9D9D9"/>
+      <path d="M 247.04 898 L 247.04 757.6 A 264.96 136.8 0 0 1 776.9599999999999 757.6 L 776.9599999999999 898 Z" fill="#242424"/>
+      <circle cx="512" cy="764.8" r="64.8" fill="#9FA3A7"/>
+      <rect x="305" y="851.2" width="414" height="46.800000000000004" fill="#FFFFFF"/>
+    
+
+    
+      <rect x="98" y="978" width="404" height="154" rx="18" fill="#FFFFFF" stroke="#9FA3A7" stroke-opacity="0.35"/>
+      <text x="126" y="1020" fill="#474B4F" font-size="12" font-weight="700" letter-spacing="2">SUITE 03</text>
+      <text x="126" y="1058" fill="#242424" font-size="20" font-weight="600">Hinoki Courtyard Villa</text>
+      <text x="126" y="1094" fill="#474B4F" font-size="15">Private Mineral Bath</text>
+    
+      <rect x="522" y="978" width="404" height="154" rx="18" fill="#FFFFFF" stroke="#9FA3A7" stroke-opacity="0.35"/>
+      <text x="550" y="1020" fill="#474B4F" font-size="12" font-weight="700" letter-spacing="2">SANCTUARY</text>
+      <text x="550" y="1058" fill="#242424" font-size="20" font-weight="600">Morning Tea Pavilion</text>
+      <text x="550" y="1094" fill="#474B4F" font-size="15">Garden Terrace</text>
+    
+
+    <line x1="64" y1="1208" x2="960" y2="1208" stroke="#9FA3A7" stroke-opacity="0.3"/>
+    <text x="64" y="1242" fill="#474B4F" font-size="14">Tablet Responsive Layout (1024 × 1280)</text>
+    <text x="960" y="1242" text-anchor="end" fill="#474B4F" font-size="14">NORI SANCTUARY</text>
+  </g>
+</svg>

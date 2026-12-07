@@ -1,0 +1,71 @@
+export type StudioConfig = {
+  name: string;
+  shortName: string;
+  tagline: string;
+  description: string;
+  siteUrl: string;
+  contact: {
+    email: string;
+    whatsappNumber: string;
+    hasConfiguredEmail: boolean;
+    hasConfiguredWhatsapp: boolean;
+    responseWindow: string;
+    availabilityNote: string;
+    endpoint: string;
+  };
+  legal: {
+    ownerEntity: string;
+    jurisdiction: string;
+    lastUpdated: string;
+  };
+};
+
+const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hello@websitedesignstudio.example";
+const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://websitedesignstudio.vercel.app").replace(/\/+$/, "");
+const rawEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
+
+/**
+ * Central studio configuration.
+ * Replace placeholder defaults via `.env.local` / Vercel environment variables
+ * or update the fallback constants below when customizing your deployment.
+ */
+export const studioConfig: StudioConfig = {
+  name: "Website Design Studio",
+  shortName: "WDS",
+  tagline: "Luxury Digital Showroom & Bespoke Web Architecture",
+  description:
+    "A curated digital design studio offering production-ready websites and custom web engineering built with Next.js, React, Motion, and Three.js.",
+  siteUrl: rawSiteUrl,
+  contact: {
+    email: rawEmail,
+    whatsappNumber: rawWhatsapp,
+    hasConfiguredEmail: !rawEmail.endsWith(".example") && !rawEmail.includes("yourdomain.com"),
+    hasConfiguredWhatsapp: rawWhatsapp.length >= 7,
+    responseWindow: "Within 24 hours",
+    availabilityNote: "Accepting direct ready-made licenses and custom studio commissions",
+    endpoint: rawEndpoint,
+  },
+  legal: {
+    // TODO: Replace with your registered studio or sole proprietor legal name and jurisdiction
+    ownerEntity: "Website Design Studio (Owner Entity Placeholder)",
+    jurisdiction: "Your Applicable Jurisdiction",
+    lastUpdated: "December 2026",
+  },
+};
+
+export function buildMailtoHref(options?: { subject?: string; body?: string }): string {
+  const params = new URLSearchParams();
+  if (options?.subject) params.set("subject", options.subject);
+  if (options?.body) params.set("body", options.body);
+  const query = params.toString();
+  return `mailto:${studioConfig.contact.email}${query ? `?${query}` : ""}`;
+}
+
+export function buildWhatsAppHref(message?: string): string {
+  const encodedText = message ? encodeURIComponent(message) : "";
+  if (studioConfig.contact.whatsappNumber) {
+    return `https://wa.me/${studioConfig.contact.whatsappNumber}${encodedText ? `?text=${encodedText}` : ""}`;
+  }
+  return `https://api.whatsapp.com/send${encodedText ? `?text=${encodedText}` : ""}`;
+}
