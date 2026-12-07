@@ -10,6 +10,12 @@ import {
 } from "@/data/services";
 import { formatINR } from "@/lib/format";
 import type { CategorySlug, PackageOption, PackageTier } from "@/types/studio";
+import { AnimatedINR } from "@/components/animations/AnimatedINR";
+import { GsapGlowLine } from "@/components/animations/GsapGlowLine";
+import { GsapInteractiveCard } from "@/components/animations/GsapInteractiveCard";
+import { GsapStaggerGrid } from "@/components/animations/GsapStaggerGrid";
+import { Reveal } from "@/components/animations/Reveal";
+import { TextReveal } from "@/components/animations/TextReveal";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
@@ -91,36 +97,45 @@ export function StudioPricingCatalog() {
       {/* Ready-Made vs Custom Development */}
       <section
         id="development-models"
-        className="border-t border-[var(--border)] bg-[var(--surface)]/35"
+        className="relative border-t border-[var(--border)] bg-[var(--surface)]/35"
       >
+        <GsapGlowLine className="absolute left-0 right-0 top-0" />
         <div className="studio-container studio-section-y">
           <div className="max-w-2xl">
-            <Badge variant="outline">Engagement Models</Badge>
-            <h2 className="studio-section-title mt-4 font-semibold text-[var(--foreground)]">
-              Ready-made customization or{" "}
-              <span className="font-serif italic font-medium text-[var(--accent-strong)]">
-                custom engineering.
-              </span>
-            </h2>
-            <p className="studio-lead-text mt-3 text-[var(--muted)]">
-              Choose between rapid adaptation of an existing studio edition or fully
-              custom website architecture engineered from scratch.
-            </p>
+            <Reveal direction="scale" yOffset={12}>
+              <Badge variant="outline">Engagement Models</Badge>
+            </Reveal>
+            <TextReveal delay={0.04}>
+              <h2 className="studio-section-title mt-4 font-semibold text-[var(--foreground)]">
+                Ready-made customization or{" "}
+                <span className="font-semibold metallic-accent-text">
+                  custom engineering.
+                </span>
+              </h2>
+            </TextReveal>
+            <Reveal yOffset={14} delay={0.1}>
+              <p className="studio-lead-text mt-3 text-[var(--muted)]">
+                Choose between rapid adaptation of an existing studio edition or fully
+                custom website architecture engineered from scratch.
+              </p>
+            </Reveal>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <GsapStaggerGrid className="mt-10 grid gap-6 md:grid-cols-2" stagger={0.08}>
             {DEVELOPMENT_MODELS.map((model) => (
-              <div
+              <GsapInteractiveCard
                 key={model.id}
-                className={`flex flex-col justify-between rounded-[1.5rem] border p-6 sm:rounded-[1.75rem] sm:p-8 ${
+                tiltStrength={4}
+                liftY={-5}
+                className={`group flex flex-col justify-between rounded-[1.5rem] border p-6 transition-colors sm:rounded-[1.75rem] sm:p-8 ${
                   model.highlighted
                     ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
-                    : "border-[var(--border)] bg-[var(--background-elevated)]"
+                    : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)]"
                 }`}
               >
-                <div>
+                <div className="relative z-20">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+                    <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)]">
                       {model.name}
                     </h3>
                     <Badge variant={model.highlighted ? "accent" : "default"}>
@@ -149,7 +164,7 @@ export function StudioPricingCatalog() {
                   </ul>
                 </div>
 
-                <div className="mt-7">
+                <div className="relative z-20 mt-7">
                   <StudioButton
                     href={model.ctaHref}
                     variant={model.highlighted ? "accent" : "outline"}
@@ -157,31 +172,40 @@ export function StudioPricingCatalog() {
                     className="w-full sm:w-auto"
                   >
                     <span>{model.ctaLabel}</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <span data-gsap-arrow className="inline-flex">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
                   </StudioButton>
                 </div>
-              </div>
+              </GsapInteractiveCard>
             ))}
-          </div>
+          </GsapStaggerGrid>
         </div>
       </section>
 
       {/* Category-Wise Packages, Add-ons & Interactive Estimate */}
-      <section id="category-pricing" className="border-t border-[var(--border)]">
+      <section id="category-pricing" className="relative border-t border-[var(--border)]">
+        <GsapGlowLine className="absolute left-0 right-0 top-0" />
         <div className="studio-container studio-section-y space-y-10">
           <div className="max-w-3xl">
-            <Badge variant="accent">Category-Wise Pricing</Badge>
-            <h2 className="studio-section-title mt-4 font-semibold text-[var(--foreground)]">
-              19 industries,{" "}
-              <span className="font-serif italic font-medium text-[var(--accent-strong)]">
-                three tailored packages.
-              </span>
-            </h2>
-            <p className="studio-lead-text mt-3 text-[var(--muted)]">
-              Select any website category below to inspect category-specific services,
-              compare Basic, Professional, and Premium / Enterprise packages, or add
-              optional features to estimate your one-time project cost.
-            </p>
+            <Reveal direction="scale" yOffset={12}>
+              <Badge variant="accent">Category-Wise Pricing</Badge>
+            </Reveal>
+            <TextReveal delay={0.04}>
+              <h2 className="studio-section-title mt-4 font-semibold text-[var(--foreground)]">
+                19 industries,{" "}
+                <span className="font-semibold metallic-accent-text">
+                  three tailored packages.
+                </span>
+              </h2>
+            </TextReveal>
+            <Reveal yOffset={14} delay={0.1}>
+              <p className="studio-lead-text mt-3 text-[var(--muted)]">
+                Select any website category below to inspect category-specific services,
+                compare Basic, Professional, and Premium / Enterprise packages, or add
+                optional features to estimate your one-time project cost.
+              </p>
+            </Reveal>
           </div>
 
           {/* 19 Category Selector Pills */}
@@ -294,7 +318,10 @@ export function StudioPricingCatalog() {
               )}
             </div>
 
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <GsapStaggerGrid
+              className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
+              stagger={0.04}
+            >
               {ADDITIONAL_SERVICES.map((addon) => {
                 const isSelected = selectedAddonIds.includes(addon.id);
                 const priceDisplay = addon.unit
@@ -302,9 +329,12 @@ export function StudioPricingCatalog() {
                   : formatINR(addon.startingPrice);
 
                 return (
-                  <div
+                  <GsapInteractiveCard
                     key={addon.id}
-                    className={`flex flex-col justify-between rounded-2xl border p-4 transition-all ${
+                    tiltStrength={3.5}
+                    liftY={-3}
+                    glowRadius={220}
+                    className={`flex flex-col justify-between rounded-2xl border p-4 transition-colors ${
                       isSelected
                         ? "border-[var(--border-accent)] bg-[var(--accent-soft)]/45"
                         : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-strong)]"
@@ -314,7 +344,7 @@ export function StudioPricingCatalog() {
                       type="button"
                       onClick={() => toggleAddon(addon.id)}
                       aria-pressed={isSelected}
-                      className="flex w-full items-start justify-between gap-3 text-left"
+                      className="relative z-20 flex w-full items-start justify-between gap-3 text-left"
                     >
                       <div className="min-w-0">
                         <span className="block text-sm font-semibold text-[var(--foreground)]">
@@ -342,7 +372,7 @@ export function StudioPricingCatalog() {
                     </button>
 
                     {addon.id === "content-writing" && isSelected && (
-                      <div className="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
+                      <div className="relative z-20 mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
                         <span className="text-[var(--muted)]">Pages needed:</span>
                         <div className="flex items-center gap-2">
                           <button
@@ -371,10 +401,10 @@ export function StudioPricingCatalog() {
                         </div>
                       </div>
                     )}
-                  </div>
+                  </GsapInteractiveCard>
                 );
               })}
-            </div>
+            </GsapStaggerGrid>
           </div>
 
           {/* Instant One-Time Project Estimate Summary */}
@@ -385,7 +415,7 @@ export function StudioPricingCatalog() {
               </span>
               <div className="flex flex-wrap items-baseline gap-3">
                 <p className="text-3xl font-semibold tracking-tight text-[var(--foreground)]">
-                  {formatINR(totalOneTimeEstimate)}
+                  <AnimatedINR value={totalOneTimeEstimate} />
                 </p>
                 <span className="text-xs text-[var(--muted)]">
                   {selectedCategory.name} · {selectedPackage.name} (
@@ -535,36 +565,49 @@ export function StudioPricingCatalog() {
       {/* Monthly Maintenance Plans (Separate Recurring Plans) */}
       <section
         id="maintenance-plans"
-        className="border-t border-[var(--border)]"
+        className="relative border-t border-[var(--border)]"
       >
+        <GsapGlowLine className="absolute left-0 right-0 top-0" />
         <div className="studio-container studio-section-y">
           <div className="max-w-2xl">
-            <Badge variant="outline">Recurring Monthly Maintenance</Badge>
-            <h2 className="studio-section-title mt-4 font-semibold text-[var(--foreground)]">
-              Ongoing care plans,{" "}
-              <span className="font-serif italic font-medium text-[var(--accent-strong)]">
-                billed monthly.
-              </span>
-            </h2>
-            <p className="studio-lead-text mt-3 text-[var(--muted)]">
-              Keep your production website secure, fast, and continuously updated.
-              Maintenance retainers are separate from one-time website development costs.
-            </p>
+            <Reveal direction="scale" yOffset={12}>
+              <Badge variant="outline">Recurring Monthly Maintenance</Badge>
+            </Reveal>
+            <TextReveal delay={0.04}>
+              <h2 className="studio-section-title mt-4 font-semibold text-[var(--foreground)]">
+                Ongoing care plans,{" "}
+                <span className="font-semibold metallic-accent-text">
+                  billed monthly.
+                </span>
+              </h2>
+            </TextReveal>
+            <Reveal yOffset={14} delay={0.1}>
+              <p className="studio-lead-text mt-3 text-[var(--muted)]">
+                Keep your production website secure, fast, and continuously updated.
+                Maintenance retainers are separate from one-time website development costs.
+              </p>
+            </Reveal>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <GsapStaggerGrid
+            className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
+            stagger={0.06}
+          >
             {MAINTENANCE_PLANS.map((plan) => (
-              <article
+              <GsapInteractiveCard
                 key={plan.id}
-                className={`flex h-full flex-col justify-between rounded-[1.5rem] border p-6 sm:rounded-[1.75rem] ${
+                as="article"
+                tiltStrength={4}
+                liftY={-5}
+                className={`group flex h-full flex-col justify-between rounded-[1.5rem] border p-6 transition-colors sm:rounded-[1.75rem] ${
                   plan.highlighted
                     ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
-                    : "border-[var(--border)] bg-[var(--background-elevated)]"
+                    : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)]"
                 }`}
               >
-                <div>
+                <div className="relative z-20">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-[var(--foreground)]">
+                    <h3 className="text-lg font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)]">
                       {plan.name}
                     </h3>
                     {plan.highlighted && <Badge variant="accent">Recommended</Badge>}
@@ -602,14 +645,16 @@ export function StudioPricingCatalog() {
                   )}&package=${encodeURIComponent(plan.name)}`}
                   variant={plan.highlighted ? "accent" : "outline"}
                   size="md"
-                  className="mt-6 w-full"
+                  className="relative z-20 mt-6 w-full"
                 >
                   <span>Choose {plan.name}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span data-gsap-arrow className="inline-flex">
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
                 </StudioButton>
-              </article>
+              </GsapInteractiveCard>
             ))}
-          </div>
+          </GsapStaggerGrid>
         </div>
       </section>
     </>

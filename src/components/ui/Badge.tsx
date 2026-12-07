@@ -12,11 +12,11 @@ const variantClasses: Record<BadgeVariant, string> = {
   default:
     "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)]",
   accent:
-    "border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]",
+    "border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-[0_0_14px_-6px_var(--glow-neon)]",
   outline:
     "border-[var(--border-strong)] bg-transparent text-[var(--muted)]",
   charcoal:
-    "border-transparent bg-[var(--primary)] text-[var(--primary-foreground)]",
+    "border-[var(--border-strong)] bg-[var(--background-secondary)]/90 text-[var(--foreground)]",
 };
 
 export function Badge({ children, variant = "default", className = "" }: BadgeProps) {

@@ -35,7 +35,7 @@ function subscribeSystemTheme(callback: () => void): () => void {
 }
 
 function readStoredPreference(): ThemePreference {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "dark";
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === "light" || raw === "dark" || raw === "system") {
@@ -44,7 +44,7 @@ function readStoredPreference(): ThemePreference {
   } catch {
     // Ignore storage access errors in restricted environments
   }
-  return "system";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

@@ -8,7 +8,8 @@ import {
   MonitorSmartphone,
   SlidersHorizontal,
 } from "lucide-react";
-import { motion } from "motion/react";
+import { GsapInteractiveCard } from "@/components/animations/GsapInteractiveCard";
+import { GsapStaggerGrid } from "@/components/animations/GsapStaggerGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const STUDIO_PILLARS = [
@@ -58,7 +59,7 @@ export function StudioValues() {
         title={
           <>
             Every website treated like a{" "}
-            <span className="font-serif italic font-medium text-[var(--accent-strong)]">
+            <span className="font-semibold metallic-accent-text">
               flagship product.
             </span>
           </>
@@ -66,32 +67,30 @@ export function StudioValues() {
         description="Whether you license a ready-made edition or commission a custom build, the engineering and visual discipline remain identical."
       />
 
-      <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 xl:grid-cols-3">
-        {STUDIO_PILLARS.map(({ title, description, Icon }, idx) => (
-          <motion.div
+      <GsapStaggerGrid
+        className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 xl:grid-cols-3"
+        stagger={0.06}
+      >
+        {STUDIO_PILLARS.map(({ title, description, Icon }) => (
+          <GsapInteractiveCard
             key={title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.55,
-              delay: idx * 0.05,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="group rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-all duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)] sm:p-7"
+            className="group h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)] sm:p-7"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)] transition-transform duration-300 group-hover:scale-105">
+            <div
+              data-gsap-icon
+              className="relative z-20 flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]"
+            >
               <Icon className="h-5 w-5" strokeWidth={1.75} />
             </div>
-            <h3 className="mt-5 text-lg font-semibold tracking-tight text-[var(--foreground)]">
+            <h3 className="relative z-20 mt-5 text-lg font-semibold tracking-tight text-[var(--foreground)] transition-colors duration-200 group-hover:text-[var(--accent-strong)]">
               {title}
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            <p className="relative z-20 mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
               {description}
             </p>
-          </motion.div>
+          </GsapInteractiveCard>
         ))}
-      </div>
+      </GsapStaggerGrid>
     </section>
   );
 }

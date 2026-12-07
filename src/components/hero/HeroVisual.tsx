@@ -1,24 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Layers } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { getFeaturedWebsites } from "@/lib/catalog";
+import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import { BrandLogo } from "@/components/branding/BrandLogo";
 
 const PALETTE_SWATCHES = [
-  { name: "Charcoal", hex: "#242424" },
-  { name: "Graphite", hex: "#474B4F" },
-  { name: "Smoke", hex: "#9FA3A7" },
-  { name: "Platinum", hex: "#D9D9D9" },
-  { name: "White", hex: "#FFFFFF" },
+  { name: "Void Navy", hex: "#030712" },
+  { name: "Deep Slate", hex: "#0A1222" },
+  { name: "Electric Blue", hex: "#00A8FF" },
+  { name: "Cyan Glow", hex: "#00E5FF" },
+  { name: "Chrome White", hex: "#F5F8FF" },
 ];
 
 export function HeroVisual() {
   const featured = getFeaturedWebsites();
   const [activeIndex, setActiveIndex] = useState(0);
   const currentSite = featured[activeIndex] ?? featured[0];
+  const cardRef = useRef<HTMLDivElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    const spot = spotRef.current;
+    if (
+      !card ||
+      !spot ||
+      prefersReducedMotion() ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
+
+    const { gsap } = getGsap();
+    const rotX = gsap.quickTo(card, "rotateX", { duration: 0.45, ease: "power3.out" });
+    const rotY = gsap.quickTo(card, "rotateY", { duration: 0.45, ease: "power3.out" });
+    const spotOpacity = gsap.quickTo(spot, "opacity", { duration: 0.3, ease: "power2.out" });
+
+    gsap.set(card, { transformPerspective: 1100 });
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = card.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      const relY = (e.clientY - rect.top) / rect.height;
+
+      rotX((0.5 - relY) * 5);
+      rotY((relX - 0.5) * 5.5);
+      spot.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+      spot.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+      spotOpacity(1);
+    };
+
+    const onPointerLeave = () => {
+      rotX(0);
+      rotY(0);
+      spotOpacity(0);
+    };
+
+    card.addEventListener("pointermove", onPointerMove);
+    card.addEventListener("pointerleave", onPointerLeave);
+
+    return () => {
+      card.removeEventListener("pointermove", onPointerMove);
+      card.removeEventListener("pointerleave", onPointerLeave);
+      gsap.set(card, { clearProps: "transform" });
+    };
+  }, []);
 
   if (!currentSite) {
     return null;
@@ -26,22 +77,32 @@ export function HeroVisual() {
 
   return (
     <div
-      className="relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-gradient-to-br from-[var(--surface)] via-[var(--background-elevated)] to-[var(--surface-secondary)] p-4 shadow-[var(--shadow-elevated)] sm:rounded-[2rem] sm:p-6 lg:p-7"
+      ref={cardRef}
+      className="relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[var(--border-strong)] bg-gradient-to-br from-[var(--background-secondary)] via-[var(--background-elevated)] to-[var(--surface-secondary)] p-4 shadow-[var(--shadow-elevated)] will-change-transform sm:rounded-[1.85rem] sm:p-6 lg:p-7"
       aria-label="Interactive website showroom preview"
     >
+      {/* Interactive Cyan Pointer Spotlight */}
+      <div
+        ref={spotRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity"
+        style={{
+          background:
+            "radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(0, 229, 255, 0.14), transparent 70%)",
+        }}
+      />
+
       {/* Top Showroom Chrome Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--background-elevated)] text-[var(--foreground)]">
-            <Layers className="h-3 w-3" />
-          </span>
+      <div className="relative flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BrandLogo variant="compact" size="sm" />
           <span className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
             Digital Showroom
           </span>
         </div>
 
-        {/* Studio Palette Indicator */}
-        <div className="flex shrink-0 items-center gap-1.5" aria-label="Studio monochrome palette">
+        {/* Brand Lighting Palette Swatches */}
+        <div className="flex shrink-0 items-center gap-1.5" aria-label="Studio futuristic palette">
           {PALETTE_SWATCHES.map((swatch) => (
             <span
               key={swatch.hex}
@@ -55,10 +116,9 @@ export function HeroVisual() {
 
       {/* Layered Browser Stage */}
       <div className="relative mt-4 sm:mt-5">
-        {/* Back architectural offset frame (subtle inside padding on small screens) */}
         <div
           aria-hidden="true"
-          className="hidden sm:block sm:absolute sm:-right-1.5 sm:-top-1.5 sm:bottom-2 sm:left-2 sm:rounded-[1.35rem] sm:border sm:border-[var(--border-strong)]/45 sm:bg-[var(--surface-secondary)]/50"
+          className="hidden sm:block sm:absolute sm:-right-1.5 sm:-top-1.5 sm:bottom-2 sm:left-2 sm:rounded-[1.35rem] sm:border sm:border-[var(--border)] sm:bg-[var(--surface-secondary)]/55"
         />
 
         <div className="relative overflow-hidden rounded-[1.1rem] border border-[var(--border-strong)] bg-[var(--background)] shadow-2xl sm:rounded-[1.25rem]">
@@ -66,8 +126,8 @@ export function HeroVisual() {
           <div className="flex min-h-10 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4">
             <div className="hidden items-center gap-1.5 min-[380px]:flex" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-[var(--muted-subtle)]" />
-              <span className="h-2 w-2 rounded-full bg-[var(--muted-subtle)]" />
-              <span className="h-2 w-2 rounded-full bg-[var(--foreground)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--accent-secondary)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--accent-strong)] shadow-[0_0_8px_var(--glow-cyan)]" />
             </div>
 
             <span className="min-w-0 flex-1 truncate font-mono text-[10px] tracking-[0.06em] text-[var(--muted)] min-[380px]:text-center">
@@ -76,7 +136,7 @@ export function HeroVisual() {
 
             <Link
               href={`/websites/${currentSite.slug}`}
-              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-[11px] font-semibold text-[var(--foreground)] hover:underline"
+              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-[11px] font-semibold text-[var(--accent-strong)] hover:underline"
             >
               <span>Inspect</span>
               <ArrowUpRight className="h-3 w-3" />
@@ -112,7 +172,7 @@ export function HeroVisual() {
       </div>
 
       {/* Interactive Edition Switcher Tabs */}
-      <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-5 xl:grid-cols-4">
+      <div className="relative mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-5 xl:grid-cols-4">
         {featured.map((site, idx) => {
           const isSelected = idx === activeIndex;
           return (
@@ -122,11 +182,11 @@ export function HeroVisual() {
               onClick={() => setActiveIndex(idx)}
               className={`group relative flex min-h-12 flex-col items-start justify-center rounded-xl border px-3 py-2 text-left transition-all ${
                 isSelected
-                  ? "border-[var(--border-accent)] bg-[var(--background-elevated)] shadow-sm"
+                  ? "border-[var(--border-accent)] bg-[var(--background-elevated)] shadow-[0_0_18px_-6px_var(--glow-neon)]"
                   : "border-[var(--border)] bg-[var(--surface)]/70 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="font-mono text-[10px] text-[var(--muted)]">
+              <span className="font-mono text-[10px] text-[var(--accent-strong)]">
                 0{idx + 1} · {site.categoryLabel}
               </span>
               <span className="mt-0.5 w-full truncate text-xs font-semibold text-[var(--foreground)]">

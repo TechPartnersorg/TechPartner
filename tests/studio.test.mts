@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
+import { BRANDING_ASSETS } from "@/config/branding";
 import {
   buildMailtoHref,
   buildWhatsAppHref,
   normalizeSiteUrl,
+  studioConfig,
 } from "@/config/studio";
 import { CATEGORY_MAP, WEBSITE_CATEGORIES } from "@/data/categories";
 import {
@@ -205,4 +209,19 @@ test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
   });
   assert.ok(summary.includes("Selected Category: Business"));
   assert.ok(summary.includes("Estimated Development Scope: ₹25,000"));
+});
+
+test("branding assets exist on disk and match Web Design Studio identity", () => {
+  assert.equal(studioConfig.name, "Web Design Studio");
+
+  const assetPaths = [
+    ...Object.values(BRANDING_ASSETS.logo),
+    ...Object.values(BRANDING_ASSETS.icons),
+    ...Object.values(BRANDING_ASSETS.metadata),
+  ];
+
+  for (const relUrl of assetPaths) {
+    const filePath = path.join(process.cwd(), "public", relUrl.replace(/^\//, ""));
+    assert.ok(existsSync(filePath), `Missing branding asset: ${filePath}`);
+  }
 });

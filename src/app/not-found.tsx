@@ -27,7 +27,7 @@ export default function NotFound() {
           <Badge variant="outline">404 Error</Badge>
         </div>
 
-        <h1 className="mt-5 font-serif text-6xl font-medium tracking-tight text-[var(--foreground)] sm:text-7xl">
+        <h1 className="mt-5 font-display text-6xl font-bold tracking-tight metallic-accent-text sm:text-7xl">
           404
         </h1>
         <p className="mt-3 text-xl font-medium text-[var(--foreground)]">

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { getFeaturedWebsites } from "@/lib/catalog";
-import { Reveal } from "@/components/animations/Reveal";
+import { GsapStaggerGrid } from "@/components/animations/GsapStaggerGrid";
 import { StudioButton } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WebsiteCard } from "@/components/website/WebsiteCard";
@@ -16,7 +16,7 @@ export function FeaturedWebsites() {
           title={
             <>
               Featured{" "}
-              <span className="font-serif italic font-medium text-[var(--accent-strong)]">
+              <span className="font-semibold metallic-accent-text">
                 Ready-Made
               </span>{" "}
               Websites
@@ -31,13 +31,14 @@ export function FeaturedWebsites() {
           }
         />
 
-        <div className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-2 lg:gap-7">
-          {featured.map((website, idx) => (
-            <Reveal key={website.id} delay={idx * 0.06}>
-              <WebsiteCard website={website} />
-            </Reveal>
+        <GsapStaggerGrid
+          className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-2 lg:gap-7"
+          stagger={0.08}
+        >
+          {featured.map((website) => (
+            <WebsiteCard key={website.id} website={website} />
           ))}
-        </div>
+        </GsapStaggerGrid>
       </div>
     </section>
   );

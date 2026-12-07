@@ -36,9 +36,9 @@ export function ThemeToggle({
   }, []);
 
   if (compact) {
-    const activePref = mounted ? theme : "system";
+    const activePref = mounted ? theme : "dark";
     const nextPref: ThemePreference =
-      activePref === "system" ? "light" : activePref === "light" ? "dark" : "system";
+      activePref === "dark" ? "light" : activePref === "light" ? "system" : "dark";
     const CurrentIcon =
       activePref === "light" ? Sun : activePref === "dark" ? Moon : Monitor;
 
@@ -64,7 +64,7 @@ export function ThemeToggle({
       }`}
     >
       {THEME_OPTIONS.map(({ value, label, Icon }) => {
-        const isActive = mounted ? theme === value : value === "system";
+        const isActive = mounted ? theme === value : value === "dark";
         return (
           <button
             key={value}

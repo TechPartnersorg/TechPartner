@@ -559,7 +559,7 @@ export const WEBSITES: Website[] = [
     category: "landing-page",
     categoryLabel: "Landing Page",
     shortDescription:
-      "A conversion-focused landing page edition demonstrating Website Design Studio's typography standards, responsiveness, and clean Next.js code structure.",
+      "A conversion-focused landing page edition demonstrating Web Design Studio's typography standards, responsiveness, and clean Next.js code structure.",
     description:
       "Monolith is our focused landing-page architecture created for founders and campaigns that need crisp storytelling, lead capture forms, A/B experimentation readiness, and rapid production launch.",
     purpose:

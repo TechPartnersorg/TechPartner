@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
-import { studioConfig } from "@/config/studio";
+import { ArrowRight, Search } from "lucide-react";
+import { GsapScrollProgress } from "@/components/animations/GsapScrollProgress";
+import { BrandLogo } from "@/components/branding/BrandLogo";
 import { MobileMenu, type NavItem } from "@/components/layout/MobileMenu";
 import { StudioButton } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -24,7 +25,7 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -36,39 +37,24 @@ export function Header() {
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           scrolled
-            ? "studio-glass border-b border-[var(--border)] py-2 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.35)]"
-            : "border-b border-[var(--border)]/60 bg-[var(--background)]/90 py-2.5 backdrop-blur-md"
+            ? "studio-glass border-b border-[var(--border-strong)] py-2 shadow-[0_12px_36px_-18px_var(--glow-neon)]"
+            : "border-b border-[var(--border)] bg-[var(--background)]/92 py-2.5 backdrop-blur-md shadow-[0_8px_28px_-18px_var(--glow-neon)]"
         }`}
       >
-        <div className="studio-container flex items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
-          {/* Studio Brand Mark */}
+        <div className="studio-container flex items-center justify-between gap-2.5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
+          {/* Brand Lockup on Left */}
           <Link
             href="/"
-            className="group inline-flex min-w-0 items-center gap-2.5 justify-self-start py-0.5 focus-visible:outline-none sm:gap-3"
+            aria-label="Web Design Studio home"
+            className="group inline-flex min-w-0 items-center justify-self-start py-0.5 transition-opacity hover:opacity-95 focus-visible:outline-none"
           >
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-accent)] bg-[var(--surface)] transition-transform duration-300 group-hover:scale-105">
-              <span className="font-serif text-base font-semibold tracking-wider text-[var(--accent-strong)]">
-                W
-              </span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-[var(--accent-soft)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              />
-            </span>
-            <div className="flex min-w-0 flex-col">
-              <span className="truncate text-[13px] font-semibold tracking-tight text-[var(--foreground)] min-[375px]:text-sm sm:text-[15px]">
-                {studioConfig.name}
-              </span>
-              <span className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--muted)] sm:block">
-                Digital Showroom
-              </span>
-            </div>
+            <BrandLogo variant="lockup" size="md" priority />
           </Link>
 
-          {/* Desktop Center Navigation */}
+          {/* Horizontal Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 justify-self-center rounded-full border border-[var(--border)] bg-[var(--surface)]/70 p-1 backdrop-blur-md lg:flex"
+            className="hidden items-center gap-1 justify-self-center lg:flex"
           >
             {NAV_ITEMS.map((item) => {
               const isActive =
@@ -80,44 +66,59 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative inline-flex min-h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                     isActive
-                      ? "bg-[var(--background-elevated)] text-[var(--foreground)] shadow-sm"
-                      : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                      ? "bg-[var(--accent-soft)]/55 text-[var(--accent-strong)]"
+                      : "text-[var(--foreground-secondary)] hover:bg-[var(--surface)]/80 hover:text-[var(--foreground)]"
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3.5 bottom-1 h-[2px] rounded-full bg-[var(--accent-strong)] shadow-[0_0_10px_var(--glow-cyan)]"
+                    />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Desktop Right Controls */}
+          {/* Desktop Right: Search Icon, Theme Control, Glowing Get Started */}
           <div className="hidden items-center gap-2.5 justify-self-end lg:flex">
-            <ThemeToggle idPrefix="desktop" />
-            <StudioButton href="/contact" variant="primary" size="sm" className="min-h-10 px-4">
-              <span>Contact Me</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <Link
+              href="/websites"
+              aria-label="Search websites"
+              title="Search websites"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)]"
+            >
+              <Search className="h-4 w-4" strokeWidth={1.85} />
+            </Link>
+            <ThemeToggle idPrefix="desktop" compact />
+            <StudioButton href="/contact" variant="neon" size="sm" className="min-h-10 px-5">
+              <span>Get Started</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[var(--accent-strong)] transition-transform duration-300 group-hover:translate-x-0.5" />
             </StudioButton>
           </div>
 
-          {/* Mobile & Tablet Navigation Controls */}
-          <div className="flex shrink-0 items-center gap-2 lg:hidden">
-            <div className="sm:hidden">
-              <ThemeToggle idPrefix="compact-mobile" compact />
-            </div>
-            <div className="hidden sm:block">
-              <ThemeToggle idPrefix="tablet-header" />
-            </div>
-
+          {/* Mobile & Tablet Controls */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+            <Link
+              href="/websites"
+              aria-label="Search websites"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-strong)]"
+            >
+              <Search className="h-4 w-4" strokeWidth={1.85} />
+            </Link>
+            <ThemeToggle idPrefix="mobile-header" compact />
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-label="Open studio navigation"
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-xs font-medium uppercase tracking-[0.12em] text-[var(--foreground)] transition-colors hover:border-[var(--accent)] sm:px-4"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-medium uppercase tracking-[0.12em] text-[var(--foreground)] transition-colors hover:border-[var(--accent)] sm:px-4"
             >
-              <span>Menu</span>
+              <span className="hidden sm:inline">Menu</span>
               <span className="flex flex-col gap-1" aria-hidden="true">
                 <span className="h-[1.5px] w-4 rounded-full bg-[var(--accent-strong)]" />
                 <span className="ml-auto h-[1.5px] w-2.5 rounded-full bg-[var(--foreground)]" />
@@ -125,6 +126,7 @@ export function Header() {
             </button>
           </div>
         </div>
+        <GsapScrollProgress />
       </header>
 
       <MobileMenu

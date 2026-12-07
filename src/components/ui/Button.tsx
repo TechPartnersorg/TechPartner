@@ -1,7 +1,11 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
+"use client";
 
-type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "ghost";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import type { ReactNode, RefObject } from "react";
+import { getGsap, isFinePointerDevice, prefersReducedMotion } from "@/lib/gsap";
+
+type ButtonVariant = "primary" | "accent" | "neon" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 type BaseProps = {
@@ -29,13 +33,15 @@ export type StudioButtonProps = LinkButtonProps | ActionButtonProps;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--primary)] text-[var(--primary-foreground)] border border-transparent hover:bg-[var(--primary-hover)] shadow-[0_12px_30px_-12px_var(--glow-charcoal)]",
+    "bg-[var(--primary)] text-[var(--primary-foreground)] border border-transparent hover:bg-[var(--primary-hover)] shadow-[0_0_24px_-6px_var(--glow-neon)] hover:shadow-[0_0_32px_-4px_var(--glow-cyan)]",
   accent:
-    "bg-[var(--accent)] text-[var(--accent-foreground)] border border-[var(--border-accent)] hover:bg-[var(--accent-hover)] shadow-[0_12px_32px_-10px_var(--glow-platinum)]",
+    "bg-[var(--accent)] text-[var(--accent-foreground)] border border-[var(--border-accent)] hover:bg-[var(--accent-hover)] shadow-[0_0_24px_-6px_var(--glow-neon)] hover:shadow-[0_0_32px_-4px_var(--glow-cyan)]",
+  neon:
+    "bg-[var(--background-secondary)] text-[var(--foreground)] border border-[var(--accent)] hover:border-[var(--accent-strong)] hover:bg-[var(--surface-secondary)] shadow-[0_0_20px_-4px_var(--glow-neon)] hover:shadow-[0_0_28px_-2px_var(--glow-cyan)]",
   secondary:
     "bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-secondary)]",
   outline:
-    "bg-transparent text-[var(--foreground)] border border-[var(--border-strong)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]",
+    "bg-transparent text-[var(--foreground)] border border-[var(--border-strong)] hover:border-[var(--border-accent)] hover:bg-[var(--accent-soft)]",
   ghost:
     "bg-transparent text-[var(--foreground)] border border-transparent hover:bg-[var(--surface)]",
 };
@@ -55,12 +61,72 @@ export function StudioButton(props: StudioButtonProps) {
     ariaLabel,
   } = props;
 
-  const baseClass = `group relative inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const btnRef = useRef<HTMLElement>(null);
+  const sheenRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = btnRef.current;
+    const sheen = sheenRef.current;
+    if (!el || !sheen || prefersReducedMotion() || !isFinePointerDevice()) {
+      return;
+    }
+
+    const { gsap } = getGsap();
+    const xTo = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" });
+    const scaleTo = gsap.quickTo(el, "scale", { duration: 0.3, ease: "power2.out" });
+
+    const onPointerEnter = () => {
+      scaleTo(1.03);
+      gsap.fromTo(
+        sheen,
+        { xPercent: -135, opacity: 0.75 },
+        { xPercent: 235, opacity: 0, duration: 0.62, ease: "power2.out", overwrite: "auto" }
+      );
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const offsetX = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+      const offsetY = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+      xTo(offsetX);
+      yTo(offsetY);
+    };
+
+    const onPointerLeave = () => {
+      xTo(0);
+      yTo(0);
+      scaleTo(1);
+    };
+
+    el.addEventListener("pointerenter", onPointerEnter);
+    el.addEventListener("pointermove", onPointerMove);
+    el.addEventListener("pointerleave", onPointerLeave);
+
+    return () => {
+      el.removeEventListener("pointerenter", onPointerEnter);
+      el.removeEventListener("pointermove", onPointerMove);
+      el.removeEventListener("pointerleave", onPointerLeave);
+      gsap.set(el, { clearProps: "transform" });
+    };
+  }, []);
+
+  const baseClass = `group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium whitespace-nowrap transition-colors duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+
+  const sheenOverlay = (
+    <span
+      ref={sheenRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0"
+    />
+  );
 
   if (typeof props.href === "string") {
     if (props.external) {
       return (
         <a
+          ref={btnRef as RefObject<HTMLAnchorElement>}
           href={props.href}
           target="_blank"
           rel="noopener noreferrer"
@@ -68,6 +134,7 @@ export function StudioButton(props: StudioButtonProps) {
           onClick={props.onClick}
           className={baseClass}
         >
+          {sheenOverlay}
           {children}
         </a>
       );
@@ -76,11 +143,13 @@ export function StudioButton(props: StudioButtonProps) {
     if (props.href.startsWith("mailto:") || props.href.startsWith("tel:")) {
       return (
         <a
+          ref={btnRef as RefObject<HTMLAnchorElement>}
           href={props.href}
           aria-label={ariaLabel}
           onClick={props.onClick}
           className={baseClass}
         >
+          {sheenOverlay}
           {children}
         </a>
       );
@@ -88,11 +157,13 @@ export function StudioButton(props: StudioButtonProps) {
 
     return (
       <Link
+        ref={btnRef as RefObject<HTMLAnchorElement>}
         href={props.href}
         aria-label={ariaLabel}
         onClick={props.onClick}
         className={baseClass}
       >
+        {sheenOverlay}
         {children}
       </Link>
     );
@@ -100,12 +171,14 @@ export function StudioButton(props: StudioButtonProps) {
 
   return (
     <button
+      ref={btnRef as RefObject<HTMLButtonElement>}
       type={props.type ?? "button"}
       disabled={props.disabled}
       onClick={props.onClick}
       aria-label={ariaLabel}
       className={baseClass}
     >
+      {sheenOverlay}
       {children}
     </button>
   );

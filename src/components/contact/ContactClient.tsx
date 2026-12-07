@@ -25,6 +25,9 @@ import {
   type ResolvedInquiryContext,
 } from "@/lib/contact";
 import type { ContactFormValues } from "@/types/studio";
+import { GsapGlowLine } from "@/components/animations/GsapGlowLine";
+import { Reveal } from "@/components/animations/Reveal";
+import { TextReveal } from "@/components/animations/TextReveal";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
 
@@ -104,12 +107,17 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* Left Direct Channels Column */}
-      <div className="space-y-6 lg:col-span-5">
-        <div className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-7">
-          <Badge variant="accent">Direct Communication</Badge>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-            Reach the studio directly
-          </h2>
+      <Reveal direction="left" className="space-y-6 lg:col-span-5">
+        <div className="relative overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-7">
+          <GsapGlowLine className="absolute left-0 right-0 top-0" />
+          <Reveal direction="scale" yOffset={10}>
+            <Badge variant="accent">Direct Communication</Badge>
+          </Reveal>
+          <TextReveal delay={0.04}>
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+              Reach the studio directly
+            </h2>
+          </TextReveal>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
             No account portals or ticket queues. Message directly via WhatsApp or email
             to discuss ready-made editions, customization, or custom builds.
@@ -119,15 +127,15 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
             <a
               href={buildWhatsAppHref(
                 matchedWebsite
-                  ? `Hello Website Design Studio, I'm interested in "${matchedWebsite.name}".`
-                  : "Hello Website Design Studio, I'd like to discuss a website project."
+                  ? `Hello Web Design Studio, I'm interested in "${matchedWebsite.name}".`
+                  : "Hello Web Design Studio, I'd like to discuss a website project."
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-soft)] p-4 transition-all hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]"
+              className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-soft)] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] hover:shadow-[0_0_24px_-6px_var(--glow-neon)]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-foreground)]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-foreground)] transition-transform duration-300 group-hover:scale-110">
                   <MessageCircle className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -148,13 +156,13 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
               href={buildMailtoHref({
                 subject: matchedWebsite
                   ? `Website Inquiry: ${matchedWebsite.name}`
-                  : "New Project Inquiry — Website Design Studio",
+                  : "New Project Inquiry — Web Design Studio",
                 body: formattedSummary,
               })}
-              className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-accent)]"
+              className="group flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)]"
             >
               <div className="flex min-w-0 items-center gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background-elevated)] text-[var(--accent-strong)]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background-elevated)] text-[var(--accent-strong)] transition-transform duration-300 group-hover:scale-110">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
@@ -184,19 +192,22 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Right Structured Project Inquiry Form */}
-      <div className="lg:col-span-7">
+      <Reveal direction="right" delay={0.08} className="lg:col-span-7">
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="space-y-5 rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-8 lg:p-9"
+          className="relative space-y-5 overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-8 lg:p-9"
         >
+          <GsapGlowLine className="absolute left-0 right-0 top-0" />
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-              Project Inquiry Brief
-            </h2>
+            <TextReveal delay={0.04}>
+              <h2 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                Project Inquiry Brief
+              </h2>
+            </TextReveal>
             <p className="mt-1.5 text-sm text-[var(--muted)]">
               Share your goals below to prepare a structured brief for direct studio review.
             </p>
@@ -230,7 +241,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
                 value={values.name}
                 onChange={(e) => setValues({ ...values, name: e.target.value })}
                 placeholder="Alex Rivera"
-                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] placeholder:text-[var(--muted)]/70 focus:border-[var(--accent)] focus:outline-none sm:text-sm"
+                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] placeholder:text-[var(--muted)]/70 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -248,7 +259,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
                 value={values.email}
                 onChange={(e) => setValues({ ...values, email: e.target.value })}
                 placeholder="alex@company.com"
-                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] placeholder:text-[var(--muted)]/70 focus:border-[var(--accent)] focus:outline-none sm:text-sm"
+                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] placeholder:text-[var(--muted)]/70 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none sm:text-sm"
               />
             </div>
           </div>
@@ -265,7 +276,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
                 id="contact-type"
                 value={values.projectType}
                 onChange={(e) => setValues({ ...values, projectType: e.target.value })}
-                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
+                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none sm:text-sm"
               >
                 {projectTypeOptions.map((type) => (
                   <option key={type} value={type}>
@@ -286,7 +297,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
                 id="contact-budget"
                 value={values.budget}
                 onChange={(e) => setValues({ ...values, budget: e.target.value })}
-                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
+                className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none sm:text-sm"
               >
                 {BUDGET_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -311,7 +322,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
               value={values.message}
               onChange={(e) => setValues({ ...values, message: e.target.value })}
               placeholder="Share your business, timeline, desired pages, or which ready-made edition caught your eye..."
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-base text-[var(--foreground)] placeholder:text-[var(--muted)]/70 focus:border-[var(--accent)] focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-base text-[var(--foreground)] placeholder:text-[var(--muted)]/70 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -399,7 +410,7 @@ function ContactForm({ context }: { context: ResolvedInquiryContext }) {
             </StudioButton>
           </div>
         </form>
-      </div>
+      </Reveal>
     </div>
   );
 }

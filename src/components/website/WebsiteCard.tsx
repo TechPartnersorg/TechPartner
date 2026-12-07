@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Layers } from "lucide-react";
-import { motion } from "motion/react";
 import { formatWebsitePrice } from "@/lib/catalog";
+import { getGsap, isFinePointerDevice, prefersReducedMotion } from "@/lib/gsap";
 import type { Website } from "@/types/studio";
 import { Badge } from "@/components/ui/Badge";
 import { TechnologyBadge } from "@/components/website/TechnologyBadge";
@@ -16,15 +16,101 @@ type WebsiteCardProps = {
 
 export function WebsiteCard({ website }: WebsiteCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+
   const displayedTech = website.technologies.slice(0, 4);
   const extraTechCount = Math.max(0, website.technologies.length - displayedTech.length);
 
+  useEffect(() => {
+    const card = cardRef.current;
+    const glow = glowRef.current;
+    if (!card || !glow || prefersReducedMotion() || !isFinePointerDevice()) {
+      return;
+    }
+
+    const { gsap } = getGsap();
+    const arrowEl = card.querySelector<HTMLElement>("[data-gsap-arrow]");
+    gsap.set(card, { transformPerspective: 1050 });
+
+    const liftY = gsap.quickTo(card, "y", { duration: 0.34, ease: "power3.out" });
+    const scaleTo = gsap.quickTo(card, "scale", { duration: 0.34, ease: "power3.out" });
+    const rotX = gsap.quickTo(card, "rotateX", { duration: 0.42, ease: "power3.out" });
+    const rotY = gsap.quickTo(card, "rotateY", { duration: 0.42, ease: "power3.out" });
+    const glowOpacity = gsap.quickTo(glow, "opacity", { duration: 0.25, ease: "power2.out" });
+
+    const onPointerEnter = () => {
+      liftY(-6);
+      scaleTo(1.014);
+      glowOpacity(1);
+      if (arrowEl) {
+        gsap.to(arrowEl, {
+          x: 3,
+          y: -3,
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const relX = (e.clientX - rect.left) / rect.width;
+      const relY = (e.clientY - rect.top) / rect.height;
+
+      rotX((0.5 - relY) * 5.5);
+      rotY((relX - 0.5) * 6);
+      glow.style.setProperty("--card-mx", `${e.clientX - rect.left}px`);
+      glow.style.setProperty("--card-my", `${e.clientY - rect.top}px`);
+    };
+
+    const onPointerLeave = () => {
+      liftY(0);
+      scaleTo(1);
+      rotX(0);
+      rotY(0);
+      glowOpacity(0);
+      if (arrowEl) {
+        gsap.to(arrowEl, {
+          x: 0,
+          y: 0,
+          duration: 0.28,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+    };
+
+    card.addEventListener("pointerenter", onPointerEnter);
+    card.addEventListener("pointermove", onPointerMove);
+    card.addEventListener("pointerleave", onPointerLeave);
+
+    return () => {
+      card.removeEventListener("pointerenter", onPointerEnter);
+      card.removeEventListener("pointermove", onPointerMove);
+      card.removeEventListener("pointerleave", onPointerLeave);
+      gsap.set(card, { clearProps: "transform" });
+    };
+  }, []);
+
   return (
-    <motion.article
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] shadow-[var(--shadow-card)] transition-all duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-elevated)] sm:rounded-[1.65rem]"
+    <article
+      ref={cardRef}
+      className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-elevated)] sm:rounded-[1.65rem]"
     >
+      {/* Pointer-tracking Cyan/Electric-Blue Border Spotlight */}
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 opacity-0"
+        style={{
+          background:
+            "radial-gradient(320px circle at var(--card-mx, 50%) var(--card-my, 50%), rgba(0, 229, 255, 0.16), transparent 70%)",
+        }}
+      />
+
       {/* 1. Large Website Preview Image + 2. Category & 3. Featured Labels */}
       <Link
         href={`/websites/${website.slug}`}
@@ -38,7 +124,7 @@ export function WebsiteCard({ website }: WebsiteCardProps) {
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onError={() => setImageFailed(true)}
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--surface)] p-6 text-center">
@@ -54,7 +140,7 @@ export function WebsiteCard({ website }: WebsiteCardProps) {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15 opacity-35 transition-opacity duration-500 group-hover:opacity-60"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030712]/75 via-transparent to-[#030712]/20 opacity-40 transition-opacity duration-500 group-hover:opacity-65"
         />
 
         <div className="absolute left-3.5 right-3.5 top-3.5 flex flex-wrap items-center justify-between gap-2">
@@ -70,7 +156,7 @@ export function WebsiteCard({ website }: WebsiteCardProps) {
       </Link>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className="relative z-20 flex flex-1 flex-col p-5 sm:p-6">
         {/* 4. Website Name */}
         <Link href={`/websites/${website.slug}`} className="block">
           <h3 className="line-clamp-1 text-lg font-semibold tracking-tight text-[var(--foreground)] transition-colors duration-200 group-hover:text-[var(--accent-strong)] sm:text-xl">
@@ -84,7 +170,7 @@ export function WebsiteCard({ website }: WebsiteCardProps) {
         </p>
 
         {/* 6. Starting Price */}
-        <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3.5 py-2.5">
+        <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 px-3.5 py-2.5 transition-colors duration-300 group-hover:border-[var(--border-accent)]">
           <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
             Starting at
           </span>
@@ -111,7 +197,9 @@ export function WebsiteCard({ website }: WebsiteCardProps) {
               className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] px-3.5 py-2 text-xs font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)]"
             >
               <span>View Details</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span data-gsap-arrow className="inline-flex">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
             </Link>
 
             {website.demoUrl ? (
@@ -135,6 +223,6 @@ export function WebsiteCard({ website }: WebsiteCardProps) {
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

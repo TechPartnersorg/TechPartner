@@ -1,5 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import type { PackageOption } from "@/types/studio";
+import { GsapInteractiveCard } from "@/components/animations/GsapInteractiveCard";
+import { GsapStaggerGrid } from "@/components/animations/GsapStaggerGrid";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
 
@@ -24,23 +26,29 @@ export function PackageOptionCards({
         : "md:grid-cols-2 xl:grid-cols-3";
 
   return (
-    <div className={`grid gap-6 ${gridClass}`}>
+    <GsapStaggerGrid
+      className={`grid gap-6 ${gridClass}`}
+      stagger={0.07}
+      refreshKey={packages.map((pkg) => pkg.id).join(",")}
+    >
       {packages.map((pkg) => {
         const isSelected = selectedPackageId ? selectedPackageId === pkg.id : false;
         const isEmphasized = selectedPackageId ? isSelected : Boolean(pkg.highlighted);
 
         return (
-          <div
+          <GsapInteractiveCard
             key={pkg.id}
-            className={`flex flex-col justify-between rounded-[1.5rem] border p-6 transition-all sm:rounded-[1.75rem] sm:p-7 ${
+            tiltStrength={4.5}
+            liftY={-5}
+            className={`group flex flex-col justify-between rounded-[1.5rem] border p-6 transition-colors sm:rounded-[1.75rem] sm:p-7 ${
               isEmphasized
                 ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
-                : "border-[var(--border)] bg-[var(--background-elevated)]"
+                : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)]"
             }`}
           >
-            <div>
+            <div className="relative z-20">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-semibold text-[var(--foreground)]">
+                <h3 className="text-lg font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)]">
                   {pkg.name}
                 </h3>
                 {pkg.badge && <Badge variant="accent">{pkg.badge}</Badge>}
@@ -72,7 +80,7 @@ export function PackageOptionCards({
               </ul>
             </div>
 
-            <div className="mt-7 flex flex-col gap-2.5">
+            <div className="relative z-20 mt-7 flex flex-col gap-2.5">
               {onSelectPackage && (
                 <StudioButton
                   onClick={() => onSelectPackage(pkg)}
@@ -91,12 +99,14 @@ export function PackageOptionCards({
                 className="w-full"
               >
                 <span>Select &amp; Inquire</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <span data-gsap-arrow className="inline-flex">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </StudioButton>
             </div>
-          </div>
+          </GsapInteractiveCard>
         );
       })}
-    </div>
+    </GsapStaggerGrid>
   );
 }

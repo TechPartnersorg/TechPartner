@@ -1,67 +1,119 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
-import { motion } from "motion/react";
+import { getGsap, prefersReducedMotion } from "@/lib/gsap";
+import { GsapGlowLine } from "@/components/animations/GsapGlowLine";
 import { TextReveal } from "@/components/animations/TextReveal";
 import { HeroVisual } from "@/components/hero/HeroVisual";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    const { gsap } = getGsap();
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.from(".hero-stagger", {
+        y: 24,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.08,
+        clearProps: "transform,opacity",
+      }).from(
+        ".hero-visual-entrance",
+        {
+          y: 28,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.88,
+          ease: "expo.out",
+          clearProps: "transform,opacity",
+        },
+        0.12
+      );
+
+      gsap.to(".hero-glow-orb", {
+        y: -18,
+        scale: 1.09,
+        duration: 5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".hero-grid-parallax", {
+        yPercent: 20,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.65,
+        },
+      });
+
+      gsap.to(".hero-visual-parallax", {
+        y: -26,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.75,
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative overflow-hidden border-b border-[var(--border)]">
-      {/* Subtle architectural grid & ambient glow */}
+    <section ref={sectionRef} className="relative overflow-hidden border-b border-[var(--border)]">
+      {/* Subtle architectural grid & ambient electric-blue glow */}
       <div
         aria-hidden="true"
-        className="studio-grid-bg pointer-events-none absolute inset-0 opacity-35"
+        className="hero-grid-parallax studio-grid-bg pointer-events-none absolute inset-0 opacity-35"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[var(--glow-platinum)] opacity-45 blur-3xl"
+        className="hero-glow-orb pointer-events-none absolute -top-32 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[var(--glow-platinum)] opacity-55 blur-3xl"
       />
 
-      <div className="studio-container relative pb-14 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-18 xl:pb-28 xl:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+      <div className="studio-container relative pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14 xl:pb-22 xl:pt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           {/* Left Narrative Column */}
           <div className="lg:col-span-6">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div className="hero-stagger">
               <Badge variant="accent">
                 <Sparkles className="h-3 w-3" />
                 <span>Digital Showroom &amp; Bespoke Engineering</span>
               </Badge>
-            </motion.div>
+            </div>
 
-            <TextReveal delay={0.08}>
+            <TextReveal triggerOnScroll={false} delay={0.1} stagger={0.055}>
               <h1 className="studio-hero-title mt-5 font-semibold text-[var(--foreground)] sm:mt-6">
                 Build Something{" "}
-                <span className="font-serif italic font-medium platinum-shimmer-text">
+                <span className="font-bold metallic-accent-text">
                   Exceptional.
                 </span>
               </h1>
             </TextReveal>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="studio-lead-text mt-5 max-w-xl text-[var(--muted)] sm:mt-6"
-            >
+            <p className="hero-stagger studio-lead-text mt-5 max-w-xl text-[var(--muted)] sm:mt-6">
               A curated showroom of ready-made websites and custom web development —
-              crafted with Next.js, Motion, and architectural restraint for brands,
-              founders, and ambitious ideas.
-            </motion.p>
+              crafted with Next.js, Motion, and GSAP precision for brands, founders, and
+              ambitious ideas.
+            </p>
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 flex flex-col gap-3 min-[460px]:flex-row min-[460px]:flex-wrap min-[460px]:items-center sm:mt-8 sm:gap-3.5"
-            >
+            <div className="hero-stagger mt-7 flex flex-col gap-3 min-[460px]:flex-row min-[460px]:flex-wrap min-[460px]:items-center sm:mt-8 sm:gap-3.5">
               <StudioButton
                 href="/websites"
                 variant="accent"
@@ -90,15 +142,10 @@ export function Hero() {
               >
                 <span>Contact Me</span>
               </StudioButton>
-            </motion.div>
+            </div>
 
             {/* Studio Craft Anchors */}
-            <motion.dl
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 grid grid-cols-1 gap-4 border-t border-[var(--border)] pt-6 min-[420px]:grid-cols-3 sm:mt-10 sm:gap-6 sm:pt-7"
-            >
+            <dl className="hero-stagger mt-9 grid grid-cols-1 gap-4 border-t border-[var(--border)] pt-6 min-[420px]:grid-cols-3 sm:mt-10 sm:gap-6 sm:pt-7">
               <div>
                 <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
                   Architecture
@@ -123,20 +170,19 @@ export function Hero() {
                   Ready or Custom
                 </dd>
               </div>
-            </motion.dl>
+            </dl>
           </div>
 
           {/* Right Interactive Digital Showroom Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
-            <HeroVisual />
-          </motion.div>
+          <div className="hero-visual-parallax lg:col-span-6">
+            <div className="hero-visual-entrance">
+              <HeroVisual />
+            </div>
+          </div>
         </div>
       </div>
+
+      <GsapGlowLine className="relative z-10" />
     </section>
   );
 }

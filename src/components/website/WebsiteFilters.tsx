@@ -249,7 +249,7 @@ export function WebsiteFilters({
               id="tech-filter"
               value={filters.technology}
               onChange={(e) => onChange({ ...filters, technology: e.target.value })}
-              className="h-10 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--foreground)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+              className="h-10 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--foreground)] transition-colors focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
             >
               <option value="all">All Technologies</option>
               {technologies.map((tech) => (
@@ -270,7 +270,7 @@ export function WebsiteFilters({
               onChange={(e) =>
                 onChange({ ...filters, pricing: e.target.value as PricingTier | "all" })
               }
-              className="h-10 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--foreground)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+              className="h-10 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--foreground)] transition-colors focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
             >
               {PRICING_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -290,7 +290,7 @@ export function WebsiteFilters({
               onChange={(e) =>
                 onChange({ ...filters, sort: e.target.value as CatalogSortOption })
               }
-              className="h-10 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--foreground)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+              className="h-10 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--foreground)] transition-colors focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -380,7 +380,7 @@ export function WebsiteFilters({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileDrawerOpen(false)}
-              className="absolute inset-0 bg-black/55 backdrop-blur-md"
+              className="absolute inset-0 bg-[var(--backdrop)] backdrop-blur-md"
             />
 
             <motion.aside
@@ -388,7 +388,7 @@ export function WebsiteFilters({
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 280, damping: 32 }}
-              className="safe-pb relative ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto border-l border-[var(--border)] bg-[var(--background)] px-5 pt-[max(1.25rem,env(safe-area-inset-top))] shadow-2xl"
+              className="safe-pb relative ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto border-l border-[var(--border-strong)] bg-[var(--background)] px-5 pt-[max(1.25rem,env(safe-area-inset-top))] shadow-[0_0_48px_-12px_var(--glow-neon)]"
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
@@ -424,7 +424,7 @@ export function WebsiteFilters({
                       value={filters.query}
                       onChange={(e) => onChange({ ...filters, query: e.target.value })}
                       placeholder="Keywords, industry, stack..."
-                      className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] pl-10 pr-9 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                      className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] pl-10 pr-9 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
                     />
                     {filters.query && (
                       <button
@@ -453,7 +453,7 @@ export function WebsiteFilters({
                     onChange={(e) =>
                       onChange({ ...filters, technology: e.target.value })
                     }
-                    className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
+                    className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
                   >
                     <option value="all">All Technologies</option>
                     {technologies.map((tech) => (
@@ -481,7 +481,7 @@ export function WebsiteFilters({
                         pricing: e.target.value as PricingTier | "all",
                       })
                     }
-                    className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
+                    className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
                   >
                     {PRICING_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -508,7 +508,7 @@ export function WebsiteFilters({
                         sort: e.target.value as CatalogSortOption,
                       })
                     }
-                    className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none"
+                    className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
                   >
                     {SORT_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>

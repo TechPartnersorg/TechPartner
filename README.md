@@ -1,6 +1,6 @@
 # Website Design Studio
 
-A digital showroom and custom web development studio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Motion**, **GSAP**, **Three.js / React Three Fiber**, and **Lucide React**.
+A digital showroom and custom web development studio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Motion**, **[GSAP](https://github.com/greensock/GSAP.git)** (`gsap` + `ScrollTrigger`), **Three.js / React Three Fiber**, and **Lucide React**.
 
 ## Architecture Overview
 

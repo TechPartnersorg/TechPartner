@@ -1,3 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { studioConfig } from "@/config/studio";
 import { WEBSITES } from "@/data/websites";
@@ -9,6 +12,11 @@ export const size = {
   height: 630,
 };
 export const contentType = "image/png";
+
+const compactLogoPromise = readFile(
+  join(process.cwd(), "public/branding/logo/logo-compact-dark.png"),
+  "base64"
+).then((b64) => `data:image/png;base64,${b64}`);
 
 export function generateStaticParams() {
   return WEBSITES.map((website) => ({
@@ -23,6 +31,7 @@ export default async function WebsiteOpenGraphImage({
 }) {
   const { slug } = await params;
   const website = getWebsiteBySlug(slug);
+  const logoSrc = await compactLogoPromise;
 
   const title = website?.name ?? studioConfig.name;
   const category = website?.categoryLabel ?? "Digital Showroom";
@@ -38,8 +47,8 @@ export default async function WebsiteOpenGraphImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#242424",
-          color: "#FFFFFF",
+          background: "linear-gradient(135deg, #030712 0%, #070D1A 55%, #101B30 100%)",
+          color: "#F5F8FF",
           padding: "64px 76px",
         }}
       >
@@ -50,9 +59,9 @@ export default async function WebsiteOpenGraphImage({
               alignItems: "center",
               padding: "8px 18px",
               borderRadius: "999px",
-              border: "1px solid #9FA3A7",
-              backgroundColor: "#474B4F",
-              color: "#FFFFFF",
+              border: "1px solid rgba(0, 229, 255, 0.55)",
+              backgroundColor: "rgba(0, 168, 255, 0.14)",
+              color: "#00E5FF",
               fontSize: 18,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -67,7 +76,7 @@ export default async function WebsiteOpenGraphImage({
                 display: "flex",
                 fontSize: 22,
                 fontWeight: 600,
-                color: "#D9D9D9",
+                color: "#00E5FF",
               }}
             >
               Starting {startingPrice}
@@ -79,8 +88,9 @@ export default async function WebsiteOpenGraphImage({
           <div
             style={{
               fontSize: 60,
-              fontWeight: 600,
+              fontWeight: 700,
               lineHeight: 1.08,
+              color: "#F5F8FF",
             }}
           >
             {title}
@@ -89,7 +99,7 @@ export default async function WebsiteOpenGraphImage({
             style={{
               fontSize: 24,
               lineHeight: 1.45,
-              color: "#D9D9D9",
+              color: "#A6B4C8",
               maxWidth: "960px",
             }}
           >
@@ -102,13 +112,23 @@ export default async function WebsiteOpenGraphImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #474B4F",
+            borderTop: "1px solid rgba(0, 168, 255, 0.25)",
             paddingTop: 22,
             fontSize: 18,
-            color: "#9FA3A7",
+            color: "#A6B4C8",
           }}
         >
-          <div>{studioConfig.name}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <img
+              src={logoSrc}
+              alt="Web Design Studio"
+              height={34}
+              style={{ objectFit: "contain" }}
+            />
+            <span style={{ color: "#F5F8FF", fontWeight: 600 }}>
+              {studioConfig.name}
+            </span>
+          </div>
           <div>Basic · Professional · Premium / Enterprise</div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { SearchX } from "lucide-react";
 import type { Website } from "@/types/studio";
+import { GsapStaggerGrid } from "@/components/animations/GsapStaggerGrid";
 import { StudioButton } from "@/components/ui/Button";
 import { WebsiteCard } from "@/components/website/WebsiteCard";
 
@@ -56,10 +57,14 @@ export function WebsiteGrid({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+    <GsapStaggerGrid
+      className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+      stagger={0.06}
+      refreshKey={websites.map((w) => w.id).join(",")}
+    >
       {websites.map((website) => (
         <WebsiteCard key={website.id} website={website} />
       ))}
-    </div>
+    </GsapStaggerGrid>
   );
 }

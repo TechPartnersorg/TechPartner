@@ -11,7 +11,7 @@ import { StudioValues } from "@/components/sections/StudioValues";
 export const metadata: Metadata = {
   title: `${studioConfig.name} — Premium Website Marketplace & Custom Development`,
   description:
-    "Discover ready-made Next.js websites crafted like digital products, or commission bespoke web design and engineering from Website Design Studio.",
+    "Discover ready-made Next.js websites crafted like digital products, or commission bespoke web design and engineering from Web Design Studio.",
   alternates: {
     canonical: "/",
   },

@@ -56,11 +56,11 @@ const rawEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
  * or update the fallback constants below when customizing your deployment.
  */
 export const studioConfig: StudioConfig = {
-  name: "Website Design Studio",
+  name: "Web Design Studio",
   shortName: "WDS",
-  tagline: "Luxury Digital Showroom & Bespoke Web Architecture",
+  tagline: "Futuristic Digital Showroom & Bespoke Web Architecture",
   description:
-    "A curated digital design studio offering production-ready websites and custom web engineering built with Next.js, React, Motion, and Three.js.",
+    "A futuristic digital design studio offering production-ready websites and custom web engineering built with Next.js, React, and Motion.",
   siteUrl: rawSiteUrl,
   contact: {
     email: rawEmail,
@@ -75,7 +75,7 @@ export const studioConfig: StudioConfig = {
   },
   legal: {
     // TODO: Replace with your registered studio or sole proprietor legal name and jurisdiction
-    ownerEntity: "Website Design Studio (Owner Entity Placeholder)",
+    ownerEntity: "Web Design Studio (Owner Entity Placeholder)",
     jurisdiction: "Your Applicable Jurisdiction",
     lastUpdated: "December 2026",
   },
