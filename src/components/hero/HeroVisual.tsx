@@ -37,9 +37,6 @@ export function HeroVisual() {
     }
 
     const { gsap } = getGsap();
-    const rotX = gsap.quickTo(card, "rotateX", { duration: 0.45, ease: "power3.out" });
-    const rotY = gsap.quickTo(card, "rotateY", { duration: 0.45, ease: "power3.out" });
-    const spotOpacity = gsap.quickTo(spot, "opacity", { duration: 0.3, ease: "power2.out" });
 
     gsap.set(card, { transformPerspective: 1100 });
 
@@ -48,17 +45,37 @@ export function HeroVisual() {
       const relX = (e.clientX - rect.left) / rect.width;
       const relY = (e.clientY - rect.top) / rect.height;
 
-      rotX((0.5 - relY) * 5);
-      rotY((relX - 0.5) * 5.5);
+      gsap.to(card, {
+        rotateX: (0.5 - relY) * 5,
+        rotateY: (relX - 0.5) * 5.5,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
       spot.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
       spot.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
-      spotOpacity(1);
+      gsap.to(spot, {
+        opacity: 1,
+        duration: 0.3,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
     };
 
     const onPointerLeave = () => {
-      rotX(0);
-      rotY(0);
-      spotOpacity(0);
+      gsap.to(card, {
+        rotateX: 0,
+        rotateY: 0,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+      gsap.to(spot, {
+        opacity: 0,
+        duration: 0.3,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
     };
 
     card.addEventListener("pointermove", onPointerMove);

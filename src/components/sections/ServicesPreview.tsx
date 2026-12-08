@@ -38,7 +38,7 @@ export function ServicesPreview() {
           {previewServices.map((service) => (
             <GsapInteractiveCard
               key={service.id}
-              href={`/services#${service.slug}`}
+              href={`/services/${service.slug}`}
               className="group flex h-full flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)] sm:p-7"
             >
               <div className="relative z-20">

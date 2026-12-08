@@ -70,7 +70,7 @@ export const WEBSITES: Website[] = [
     category: "restaurant",
     categoryLabel: "Restaurant",
     shortDescription:
-      "An intimate charcoal-and-platinum gastronomy platform designed for Michelin-caliber dining rooms, tasting menus, and private cellar reservations.",
+      "An intimate charcoal-and-platinum gastronomy platform designed for chef-led fine-dining rooms, tasting menus, and private cellar reservations.",
     description:
       "Aurelia Dining pairs editorial serif typography with moody monochrome framing so guests experience the calm of the dining room before ever opening the doors. Structured around seasonal tasting menus, sommelier pairing highlights, and private dining inquiries.",
     purpose:

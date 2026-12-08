@@ -1,16 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { getFeaturedWebsites } from "@/lib/catalog";
-import { loadFeaturedWebsites } from "@/lib/server-data";
 import { GsapStaggerGrid } from "@/components/animations/GsapStaggerGrid";
 import { StudioButton } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WebsiteCard } from "@/components/website/WebsiteCard";
 
-export async function FeaturedWebsites() {
-  let featured = await loadFeaturedWebsites().catch(() => []);
-  if (featured.length === 0) {
-    featured = getFeaturedWebsites();
-  }
+export function FeaturedWebsites() {
+  const featured = getFeaturedWebsites();
 
   return (
     <section className="border-y border-[var(--border)] bg-[var(--surface)]/45">

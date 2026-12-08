@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { buildMailtoHref, buildWhatsAppHref } from "@/config/studio";
 import { formatWebsitePrice } from "@/lib/catalog";
+import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo-schema";
 import type {
   ConfigurableFeature,
   MaintenancePlanConfig,
@@ -20,6 +21,8 @@ import { GsapInteractiveCard } from "@/components/animations/GsapInteractiveCard
 import { GsapStaggerGrid } from "@/components/animations/GsapStaggerGrid";
 import { Reveal } from "@/components/animations/Reveal";
 import { TextReveal } from "@/components/animations/TextReveal";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
 import { PackageOptionCards } from "@/components/website/PackageOptionCards";
@@ -55,41 +58,51 @@ export function WebsiteDetails({
   ];
 
   const inv = website.technicalInventory;
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Websites", href: "/websites" },
+    { label: website.name, href: `/websites/${website.slug}` },
+  ];
 
   return (
-    <div className="pb-16 sm:pb-20">
+    <div className="pb-10 sm:pb-14">
+      <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
+      <JsonLd data={buildProductJsonLd(website)} />
       {/* Top Hero Header */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]/35">
         <div
           aria-hidden="true"
           className="studio-grid-bg pointer-events-none absolute inset-0 opacity-20"
         />
-        <div className="studio-container relative py-10 sm:py-14 lg:py-16">
-          <Reveal direction="left" yOffset={0}>
-            <Link
-              href="/websites"
-              className="inline-flex min-h-10 items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Website Catalog</span>
-            </Link>
-          </Reveal>
+        <div className="studio-container relative py-6 sm:py-8 lg:py-9">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Breadcrumbs items={breadcrumbs} />
+            <Reveal direction="left" yOffset={0}>
+              <Link
+                href="/websites"
+                className="inline-flex min-h-8 items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Back to Website Catalog</span>
+              </Link>
+            </Reveal>
+          </div>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="mt-4 grid items-stretch gap-5 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <Reveal direction="scale" yOffset={10} className="flex flex-wrap items-center gap-2.5">
+              <Reveal direction="scale" yOffset={10} className="flex flex-wrap items-center gap-2">
                 <Badge variant="charcoal">{website.categoryLabel}</Badge>
                 <Badge variant="accent">{website.availability}</Badge>
               </Reveal>
 
               <TextReveal triggerOnScroll={false} delay={0.05}>
-                <h1 className="studio-page-title mt-5 font-semibold text-[var(--foreground)]">
+                <h1 className="studio-page-title mt-3.5 font-semibold text-[var(--foreground)]">
                   {website.name}
                 </h1>
               </TextReveal>
 
               <Reveal yOffset={14} delay={0.12}>
-                <p className="studio-lead-text mt-4 max-w-2xl text-[var(--muted)]">
+                <p className="studio-lead-text mt-2.5 max-w-2xl text-[var(--muted)]">
                   {website.description}
                 </p>
               </Reveal>
@@ -99,39 +112,39 @@ export function WebsiteDetails({
               <GsapInteractiveCard
                 tiltStrength={2.5}
                 liftY={-4}
-                className="flex flex-col items-start gap-4 rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] sm:p-6"
+                className="flex flex-col items-start gap-3.5 rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-4.5 shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] sm:p-5"
               >
                 <div className="relative z-20 w-full">
                   <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
                     Starting From
                   </span>
-                  <p className="mt-1 text-2xl font-semibold text-[var(--foreground)]">
+                  <p className="mt-0.5 text-2xl font-semibold text-[var(--foreground)]">
                     {formatWebsitePrice(website.price)}
                   </p>
                 </div>
 
-                <div className="relative z-20 flex w-full flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap">
+                <div className="relative z-20 flex w-full flex-col gap-2.5 min-[400px]:flex-row min-[400px]:flex-wrap">
                   {website.demoUrl && (
                     <StudioButton
                       href={website.demoUrl}
                       external
                       variant="accent"
-                      size="lg"
+                      size="md"
                       className="w-full flex-1 min-[400px]:w-auto"
                     >
                       <span>Live Preview</span>
-                      <ExternalLink className="h-4 w-4" />
+                      <ExternalLink className="h-3.5 w-3.5" />
                     </StudioButton>
                   )}
 
                   <StudioButton
                     href={`/contact?website=${website.slug}`}
                     variant={website.demoUrl ? "primary" : "accent"}
-                    size="lg"
+                    size="md"
                     className="w-full flex-1 min-[400px]:w-auto"
                   >
                     <span>Contact Me</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </StudioButton>
                 </div>
               </GsapInteractiveCard>
@@ -142,40 +155,43 @@ export function WebsiteDetails({
       </section>
 
       {/* Visual Multi-Viewport Showcase */}
-      <section className="studio-container py-12 sm:py-16 lg:py-20">
+      <section className="studio-container py-6 sm:py-8">
         <Reveal>
           <WebsitePreview websiteName={website.name} gallery={website.gallery} />
         </Reveal>
       </section>
 
       {/* About This Website */}
-      <section className="studio-container py-8 sm:py-10">
-        <div className="mb-7 sm:mb-8">
+      <section className="studio-container py-6 sm:py-8">
+        <div className="mb-4 sm:mb-5">
           <Reveal direction="scale" yOffset={12}>
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
               Architectural Overview
             </span>
           </Reveal>
           <TextReveal delay={0.04}>
-            <h2 className="studio-section-title mt-2 font-semibold text-[var(--foreground)]">
+            <h2 className="studio-section-title mt-1.5 font-semibold text-[var(--foreground)]">
               About This Website
             </h2>
           </TextReveal>
         </div>
 
-        <GsapStaggerGrid className="grid gap-5 sm:grid-cols-2" stagger={0.07}>
+        <GsapStaggerGrid
+          className="grid items-stretch gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+          stagger={0.07}
+        >
           {narrativeItems.map((item) => (
             <GsapInteractiveCard
               key={item.label}
               tiltStrength={2.5}
               liftY={-4}
-              className="group h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-colors hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)] sm:p-7"
+              className="group h-full rounded-[1.25rem] border border-[var(--border)] bg-[var(--background-elevated)] p-4 transition-colors hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)] sm:p-4.5"
             >
               <div className="relative z-20">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-strong)]">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-strong)]">
                   {item.label}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-[15px]">
+                <p className="mt-2 text-xs leading-relaxed text-[var(--foreground-secondary)] sm:text-[13px]">
                   {item.content}
                 </p>
               </div>
@@ -185,94 +201,94 @@ export function WebsiteDetails({
       </section>
 
       {/* Features, Technology Stack & Capability Inventory */}
-      <section className="studio-container py-10 sm:py-14">
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-          <Reveal direction="left" className="lg:col-span-7">
+      <section className="studio-container py-6 sm:py-8">
+        <div className="grid items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
+          <Reveal direction="left" className="h-full lg:col-span-7">
             <GsapInteractiveCard
               tiltStrength={2.5}
               liftY={-4}
-              className="h-full rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors hover:border-[var(--border-accent)] sm:rounded-[1.75rem] sm:p-8 lg:p-9"
+              className="flex h-full flex-col justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-colors hover:border-[var(--border-accent)] sm:rounded-[1.5rem] sm:p-6"
             >
               <div className="relative z-20">
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
                   Implemented Capability Inventory
                 </span>
                 <TextReveal>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                  <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
                     Key Features &amp; Included Scope
                   </h2>
                 </TextReveal>
 
-                <ul className="mt-6 grid gap-3.5 sm:grid-cols-2">
+                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                   {website.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-[var(--foreground-secondary)]"
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--foreground-secondary)] sm:text-[13px]"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                        <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                        <Check className="h-3 w-3" strokeWidth={2.5} />
                       </span>
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-
-                {inv && (
-                  <dl className="mt-7 grid gap-3 border-t border-[var(--border)] pt-6 text-xs sm:grid-cols-2">
-                    <div>
-                      <dt className="text-[var(--muted)]">Included Pages</dt>
-                      <dd className="font-semibold text-[var(--foreground)]">
-                        {inv.includedPages} pages
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[var(--muted)]">Database</dt>
-                      <dd className="font-semibold text-[var(--foreground)]">
-                        {inv.database}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[var(--muted)]">Authentication / Admin</dt>
-                      <dd className="font-semibold text-[var(--foreground)]">
-                        {inv.authentication ? "Auth Included" : "Optional Upgrade"} ·{" "}
-                        {inv.adminFunctionality ? "Admin Included" : "Optional Upgrade"}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[var(--muted)]">Payments / WhatsApp</dt>
-                      <dd className="font-semibold text-[var(--foreground)]">
-                        {inv.paymentIntegration ? "Payments Included" : "Optional Upgrade"} ·{" "}
-                        {inv.whatsappIntegration ? "WhatsApp Included" : "Optional"}
-                      </dd>
-                    </div>
-                  </dl>
-                )}
               </div>
+
+              {inv && (
+                <dl className="relative z-20 mt-5 grid gap-2.5 border-t border-[var(--border)] pt-4 text-xs sm:grid-cols-2">
+                  <div>
+                    <dt className="text-[var(--muted)]">Included Pages</dt>
+                    <dd className="font-semibold text-[var(--foreground)]">
+                      {inv.includedPages} pages
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--muted)]">Database</dt>
+                    <dd className="font-semibold text-[var(--foreground)]">
+                      {inv.database}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--muted)]">Authentication / Admin</dt>
+                    <dd className="font-semibold text-[var(--foreground)]">
+                      {inv.authentication ? "Auth Included" : "Optional Upgrade"} ·{" "}
+                      {inv.adminFunctionality ? "Admin Included" : "Optional Upgrade"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--muted)]">Payments / WhatsApp</dt>
+                    <dd className="font-semibold text-[var(--foreground)]">
+                      {inv.paymentIntegration ? "Payments Included" : "Optional Upgrade"} ·{" "}
+                      {inv.whatsappIntegration ? "WhatsApp Included" : "Optional"}
+                    </dd>
+                  </div>
+                </dl>
+              )}
             </GsapInteractiveCard>
           </Reveal>
 
-          <Reveal direction="right" delay={0.08} className="lg:col-span-5">
+          <Reveal direction="right" delay={0.08} className="h-full lg:col-span-5">
             <GsapInteractiveCard
               tiltStrength={2.5}
               liftY={-4}
-              className="flex h-full flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-6 transition-colors hover:border-[var(--border-accent)] sm:rounded-[1.75rem] sm:p-8 lg:p-9"
+              className="flex h-full flex-col justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-colors hover:border-[var(--border-accent)] sm:rounded-[1.5rem] sm:p-6"
             >
               <div className="relative z-20">
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
                   Engineering Stack
                 </span>
                 <TextReveal>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                  <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
                     Built With
                   </h2>
                 </TextReveal>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-1.5">
                   {website.technologies.map((tech) => (
-                    <TechnologyBadge key={tech} label={tech} size="md" />
+                    <TechnologyBadge key={tech} label={tech} size="sm" />
                   ))}
                 </div>
                 {inv && (
-                  <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
+                  <p className="mt-3.5 text-xs leading-relaxed text-[var(--muted)]">
                     <strong>Deployment:</strong> {inv.deploymentRequirements}
                     <br />
                     Need this adapted to another backend or database stack? Specify your
@@ -281,7 +297,7 @@ export function WebsiteDetails({
                 )}
               </div>
 
-              <dl className="relative z-20 mt-8 space-y-3 border-t border-[var(--border)] pt-6 text-xs">
+              <dl className="relative z-20 mt-5 space-y-2.5 border-t border-[var(--border)] pt-4 text-xs">
                 <div className="flex flex-col gap-1 min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between min-[380px]:gap-4">
                   <dt className="text-[var(--muted)]">Architecture</dt>
                   <dd className="font-medium text-[var(--foreground)] min-[380px]:text-right">
@@ -307,19 +323,19 @@ export function WebsiteDetails({
       </section>
 
       {/* Interactive Ready-Made Configurator (Phase 3C) */}
-      <section id="configure-edition" className="studio-container py-10 sm:py-12">
-        <div className="mb-8">
+      <section id="configure-edition" className="studio-container py-6 sm:py-8">
+        <div className="mb-5">
           <Reveal direction="scale" yOffset={12}>
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
               Dynamic Ready-Made Pricing
             </span>
           </Reveal>
           <TextReveal delay={0.04}>
-            <h2 className="studio-section-title mt-2 font-semibold text-[var(--foreground)]">
+            <h2 className="studio-section-title mt-1.5 font-semibold text-[var(--foreground)]">
               Customize {website.name}
             </h2>
           </TextReveal>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
+          <p className="mt-1.5 max-w-2xl text-xs text-[var(--muted)] sm:text-sm">
             Add extra pages, integrations, or ongoing maintenance — built-in features are
             already included and never billed twice.
           </p>
@@ -334,21 +350,22 @@ export function WebsiteDetails({
       </section>
 
       {/* Flexible Package Options */}
-      <section className="studio-container py-10 sm:py-12">
-        <div className="mb-8">
+      <section className="studio-container py-6 sm:py-8">
+        <div className="mb-5">
           <Reveal direction="scale" yOffset={12}>
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
               Licensing &amp; Delivery Options
             </span>
           </Reveal>
           <TextReveal delay={0.04}>
-            <h2 className="studio-section-title mt-2 font-semibold text-[var(--foreground)]">
+            <h2 className="studio-section-title mt-1.5 font-semibold text-[var(--foreground)]">
               Available Packages for {website.name}
             </h2>
           </TextReveal>
         </div>
 
         <PackageOptionCards
+          compact
           packages={website.packages}
           buildInquiryHref={(pkg) =>
             `/contact?website=${website.slug}&category=${website.category}&package=${encodeURIComponent(pkg.name)}`
@@ -357,30 +374,30 @@ export function WebsiteDetails({
       </section>
 
       {/* Bottom Direct Inquiry Box */}
-      <section className="studio-container py-10 sm:py-12">
+      <section className="studio-container py-6 sm:py-8">
         <Reveal>
-          <div className="studio-cta-surface relative overflow-hidden rounded-[1.75rem] border px-5 py-10 text-[#F5F8FF] sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-12">
+          <div className="studio-cta-surface relative overflow-hidden rounded-[1.35rem] border px-5 py-6 text-[#F5F8FF] sm:rounded-[1.5rem] sm:px-8 sm:py-8">
             <GsapGlowLine className="absolute left-0 right-0 top-0" />
-            <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="relative flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
               <div className="max-w-xl">
                 <TextReveal>
                   <h2 className="studio-section-title font-semibold text-[#F5F8FF]">
                     Interested in this website?
                   </h2>
                 </TextReveal>
-                <p className="mt-3 text-sm leading-relaxed text-[#A6B4C8] sm:text-base">
+                <p className="mt-2 text-xs leading-relaxed text-[#A6B4C8] sm:text-sm">
                   Message me directly on WhatsApp or send an email to discuss licensing,
                   branding customization, deployment, or a live walkthrough of{" "}
                   <strong className="text-[#F5F8FF]">{website.name}</strong>.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 min-[460px]:flex-row min-[460px]:flex-wrap">
+              <div className="flex flex-col gap-2.5 min-[460px]:flex-row min-[460px]:flex-wrap">
                 <a
                   href={buildWhatsAppHref(whatsappText)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#00A8FF] px-6 text-sm font-semibold text-[#030712] shadow-[0_0_24px_-6px_rgba(0,168,255,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#00E5FF] active:scale-95 min-[460px]:w-auto"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#00A8FF] px-5 text-xs font-semibold text-[#030712] shadow-[0_0_24px_-6px_rgba(0,168,255,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#00E5FF] active:scale-95 min-[460px]:w-auto sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Contact Me on WhatsApp</span>
@@ -391,7 +408,7 @@ export function WebsiteDetails({
                     subject: emailSubject,
                     body: emailBody,
                   })}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[rgba(0,168,255,0.35)] bg-[#101B30]/80 px-6 text-sm font-semibold text-[#F5F8FF] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00E5FF] hover:bg-[#101B30] min-[460px]:w-auto"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-[rgba(0,168,255,0.35)] bg-[#101B30]/80 px-5 text-xs font-semibold text-[#F5F8FF] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00E5FF] hover:bg-[#101B30] min-[460px]:w-auto sm:text-sm"
                 >
                   <Mail className="h-4 w-4 text-[#00E5FF]" />
                   <span>Send an Email</span>
@@ -404,8 +421,8 @@ export function WebsiteDetails({
 
       {/* Related Websites */}
       {relatedWebsites.length > 0 && (
-        <section className="studio-container pt-10 sm:pt-12">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <section className="studio-container pt-6 sm:pt-8">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <Reveal direction="scale" yOffset={12}>
                 <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
@@ -413,25 +430,25 @@ export function WebsiteDetails({
                 </span>
               </Reveal>
               <TextReveal delay={0.04}>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
                   More Showroom Editions
                 </h2>
               </TextReveal>
             </div>
             <Link
               href="/websites"
-              className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--accent-strong)] hover:underline"
+              className="inline-flex min-h-9 items-center text-xs font-semibold text-[var(--accent-strong)] hover:underline sm:text-sm"
             >
               View full catalog
             </Link>
           </div>
 
           <GsapStaggerGrid
-            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+            className="grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3"
             stagger={0.07}
           >
             {relatedWebsites.map((site) => (
-              <WebsiteCard key={site.id} website={site} />
+              <WebsiteCard key={site.id} website={site} compact />
             ))}
           </GsapStaggerGrid>
         </section>

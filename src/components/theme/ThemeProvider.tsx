@@ -6,12 +6,13 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 import { MotionConfig } from "motion/react";
 import type { ResolvedTheme, ThemePreference } from "@/types/studio";
 
 const STORAGE_KEY = "wds-theme";
+const listeners = new Set<() => void>();
 
 type ThemeContextValue = {
   theme: ThemePreference;
@@ -34,8 +35,28 @@ function readStoredPreference(): ThemePreference {
   return "dark";
 }
 
+function subscribeTheme(onStoreChange: () => void) {
+  listeners.add(onStoreChange);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) onStoreChange();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(onStoreChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getServerThemeSnapshot(): ThemePreference {
+  return "dark";
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemePreference>(() => readStoredPreference());
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    readStoredPreference,
+    getServerThemeSnapshot
+  );
   const resolvedTheme: ResolvedTheme = theme;
 
   useEffect(() => {
@@ -46,12 +67,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [resolvedTheme, theme]);
 
   const setTheme = useCallback((next: ThemePreference) => {
-    setThemeState(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage access errors
     }
+    listeners.forEach((listener) => listener());
   }, []);
 
   const value = useMemo(

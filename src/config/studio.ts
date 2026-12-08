@@ -1,24 +1,6 @@
-export type StudioConfig = {
-  name: string;
-  shortName: string;
-  tagline: string;
-  description: string;
-  siteUrl: string;
-  contact: {
-    email: string;
-    whatsappNumber: string;
-    hasConfiguredEmail: boolean;
-    hasConfiguredWhatsapp: boolean;
-    responseWindow: string;
-    availabilityNote: string;
-    endpoint: string;
-  };
-  legal: {
-    ownerEntity: string;
-    jurisdiction: string;
-    lastUpdated: string;
-  };
-};
+import type { StudioConfig } from "@/types/studio";
+
+export type { StudioConfig };
 
 const DEFAULT_SITE_URL = "https://techpartners.vercel.app";
 
@@ -49,6 +31,16 @@ const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917092264160").
 );
 const rawSiteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 const rawEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
+const rawGoogleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
+const rawBingVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || "";
+const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
+const rawGtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "";
+const rawLegalEntity =
+  process.env.NEXT_PUBLIC_LEGAL_ENTITY?.trim() || "TechPartners";
+const rawLegalJurisdiction =
+  process.env.NEXT_PUBLIC_LEGAL_JURISDICTION?.trim() || "India";
 
 /**
  * Central studio configuration.
@@ -58,9 +50,9 @@ const rawEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
 export const studioConfig: StudioConfig = {
   name: "TechPartners",
   shortName: "TP",
-  tagline: "Futuristic Digital Showroom & Bespoke Web Architecture",
+  tagline: "Website Design, Custom Development & Digital Showroom",
   description:
-    "A digital design studio offering ready-made websites and bespoke full-stack development — selecting the right frontend, backend, mobile, and database stack around your project requirements.",
+    "Website design and custom web development studio in India offering ready-made websites from ₹4,999 and bespoke full-stack development from ₹4,000 across Next.js, React, Node.js, Python, and e-commerce.",
   siteUrl: rawSiteUrl,
   contact: {
     email: rawEmail,
@@ -70,14 +62,33 @@ export const studioConfig: StudioConfig = {
     hasConfiguredWhatsapp: rawWhatsapp.length >= 7,
     responseWindow: "Within 24 hours",
     availabilityNote:
-      "Accepting direct ready-made licenses and custom studio commissions",
+      "Accepting direct ready-made licenses and custom studio commissions across India",
     endpoint: rawEndpoint,
   },
   legal: {
-    // TODO: Replace with your registered studio or sole proprietor legal name and jurisdiction
-    ownerEntity: "TechPartners (Owner Entity Placeholder)",
-    jurisdiction: "Your Applicable Jurisdiction",
+    ownerEntity: rawLegalEntity,
+    jurisdiction: rawLegalJurisdiction,
     lastUpdated: "December 2026",
+  },
+  seo: {
+    country: "India",
+    countryCode: "IN",
+    primaryMarketLabel: "India",
+    serviceCities: [
+      "Chennai",
+      "Bangalore",
+      "Hyderabad",
+      "Mumbai",
+      "Coimbatore",
+      "Madurai",
+      "Delhi",
+      "Pune",
+      "Kochi",
+    ],
+    googleSiteVerification: rawGoogleVerification,
+    bingSiteVerification: rawBingVerification,
+    gaMeasurementId: /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : "",
+    gtmId: /^GTM-[A-Z0-9]+$/i.test(rawGtmId) ? rawGtmId : "",
   },
 };
 

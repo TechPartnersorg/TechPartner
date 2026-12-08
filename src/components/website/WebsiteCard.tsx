@@ -34,16 +34,20 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
     const arrowEl = card.querySelector<HTMLElement>("[data-gsap-arrow]");
     gsap.set(card, { transformPerspective: 1050 });
 
-    const liftY = gsap.quickTo(card, "y", { duration: 0.35, ease: "power2.out" });
-    const scaleTo = gsap.quickTo(card, "scale", { duration: 0.35, ease: "power2.out" });
-    const rotX = gsap.quickTo(card, "rotateX", { duration: 0.42, ease: "power2.out" });
-    const rotY = gsap.quickTo(card, "rotateY", { duration: 0.42, ease: "power2.out" });
-    const glowOpacity = gsap.quickTo(glow, "opacity", { duration: 0.28, ease: "power2.out" });
-
     const onPointerEnter = () => {
-      liftY(-4);
-      scaleTo(1.008);
-      glowOpacity(1);
+      gsap.to(card, {
+        y: -4,
+        scale: 1.008,
+        duration: 0.35,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+      gsap.to(glow, {
+        opacity: 1,
+        duration: 0.28,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
       if (arrowEl) {
         gsap.to(arrowEl, {
           x: 2.5,
@@ -61,18 +65,33 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
       const relX = (e.clientX - rect.left) / rect.width;
       const relY = (e.clientY - rect.top) / rect.height;
 
-      rotX((0.5 - relY) * 5);
-      rotY((relX - 0.5) * 5);
+      gsap.to(card, {
+        rotateX: (0.5 - relY) * 5,
+        rotateY: (relX - 0.5) * 5,
+        duration: 0.42,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
       glow.style.setProperty("--card-mx", `${e.clientX - rect.left}px`);
       glow.style.setProperty("--card-my", `${e.clientY - rect.top}px`);
     };
 
     const onPointerLeave = () => {
-      liftY(0);
-      scaleTo(1);
-      rotX(0);
-      rotY(0);
-      glowOpacity(0);
+      gsap.to(card, {
+        y: 0,
+        scale: 1,
+        rotateX: 0,
+        rotateY: 0,
+        duration: 0.4,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+      gsap.to(glow, {
+        opacity: 0,
+        duration: 0.28,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
       if (arrowEl) {
         gsap.to(arrowEl, {
           x: 0,
@@ -123,7 +142,7 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
         {!imageFailed ? (
           <Image
             src={website.image}
-            alt={`${website.name} website preview`}
+            alt={`${website.name} — ${website.categoryLabel} ready-made website preview`}
             fill
             sizes={
               compact

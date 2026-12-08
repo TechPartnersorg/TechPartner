@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   Minus,
   Plus,
   RotateCcw,
   Tag,
+  X,
 } from "lucide-react";
 import {
   DEFAULT_CONFIGURABLE_FEATURES,
@@ -96,6 +98,7 @@ export function StudioPricingCatalog({
   const [discountCode, setDiscountCode] = useState<string>("");
   const [techPreferences, setTechPreferences] = useState<string[]>([]);
   const [requirementsNote, setRequirementsNote] = useState<string>("");
+  const [showOptionalNotes, setShowOptionalNotes] = useState<boolean>(false);
   const [customerName, setCustomerName] = useState<string>("");
   const [customerEmail, setCustomerEmail] = useState<string>("");
   const [savingQuote, setSavingQuote] = useState<boolean>(false);
@@ -351,23 +354,23 @@ export function StudioPricingCatalog({
             </Reveal>
           </div>
 
-          <GsapStaggerGrid className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4" stagger={0.06}>
+          <GsapStaggerGrid className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" stagger={0.06}>
             {TECHNOLOGY_DOMAINS.map((domain) => (
               <GsapInteractiveCard
                 key={domain.id}
                 tiltStrength={2.5}
                 liftY={-4}
-                className="group flex h-full flex-col justify-between rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)] sm:p-6"
+                className="group flex h-full flex-col justify-between rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-4.5 transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-card)] sm:rounded-[1.5rem] sm:p-5"
               >
                 <div className="relative z-20">
-                  <h3 className="text-base font-semibold text-[var(--foreground)]">
+                  <h3 className="text-sm font-semibold text-[var(--foreground)] sm:text-base">
                     {domain.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
                     {domain.summary}
                   </p>
                 </div>
-                <div className="relative z-20 mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
+                <div className="relative z-20 mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-2.5">
                   {domain.examples.map((ex) => (
                     <TechnologyBadge key={ex} label={ex} />
                   ))}
@@ -406,13 +409,13 @@ export function StudioPricingCatalog({
             </Reveal>
           </div>
 
-          <GsapStaggerGrid className="mt-10 grid gap-6 md:grid-cols-2" stagger={0.08}>
+          <GsapStaggerGrid className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-2" stagger={0.08}>
             {DEVELOPMENT_MODELS.map((model) => (
               <GsapInteractiveCard
                 key={model.id}
                 tiltStrength={2.5}
                 liftY={-4}
-                className={`group flex flex-col justify-between rounded-[1.5rem] border p-6 transition-colors duration-300 hover:shadow-[var(--shadow-card)] sm:rounded-[1.75rem] sm:p-8 ${
+                className={`group flex flex-col justify-between rounded-[1.35rem] border p-5 transition-colors duration-300 hover:shadow-[var(--shadow-card)] sm:rounded-[1.5rem] sm:p-6 ${
                   model.highlighted
                     ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
                     : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
@@ -420,7 +423,7 @@ export function StudioPricingCatalog({
               >
                 <div className="relative z-20">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)]">
+                    <h3 className="text-base font-semibold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)] sm:text-lg">
                       {model.name}
                     </h3>
                     <Badge variant={model.highlighted ? "accent" : "default"}>
@@ -428,34 +431,34 @@ export function StudioPricingCatalog({
                     </Badge>
                   </div>
 
-                  <p className="mt-4 border-b border-[var(--border)] pb-4 text-2xl font-semibold text-[var(--foreground)]">
+                  <p className="mt-3 border-b border-[var(--border)] pb-3 text-xl font-semibold text-[var(--foreground)]">
                     {model.id === "custom"
                       ? `Starting ${formatINR(initialRules.customBasePrice)}`
                       : model.priceLabel}
                   </p>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+                  <p className="mt-3 text-xs leading-relaxed text-[var(--muted)] sm:text-[13px]">
                     {model.summary}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-4 space-y-2">
                     {model.highlights.map((line) => (
                       <li
                         key={line}
-                        className="flex items-start gap-2.5 text-sm text-[var(--foreground-secondary)]"
+                        className="flex items-start gap-2 text-xs leading-snug text-[var(--foreground-secondary)] sm:text-[13px]"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-strong)]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-strong)]" />
                         <span>{line}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="relative z-20 mt-7">
+                <div className="relative z-20 mt-5">
                   <StudioButton
                     href={model.ctaHref}
                     variant={model.highlighted ? "accent" : "outline"}
-                    size="lg"
+                    size="md"
                     className="w-full sm:w-auto"
                   >
                     <span>{model.ctaLabel}</span>
@@ -476,7 +479,7 @@ export function StudioPricingCatalog({
         className="relative border-t border-[var(--border)]"
       >
         <GsapGlowLine className="absolute left-0 right-0 top-0" />
-        <div id="category-pricing" className="studio-container studio-section-y space-y-10">
+        <div id="category-pricing" className="studio-container studio-section-y space-y-8">
           <div className="max-w-3xl">
             <Reveal direction="scale" yOffset={12}>
               <Badge variant="accent">Dynamic Project Configurator</Badge>
@@ -514,7 +517,7 @@ export function StudioPricingCatalog({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedSlug(category.slug)}
-                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-all ${
+                  className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
                     isSelected
                       ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)] shadow-sm"
                       : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)] hover:border-[var(--border-strong)]"
@@ -534,26 +537,26 @@ export function StudioPricingCatalog({
           </div>
 
           {/* Active Category Package Explorer */}
-          <div className="space-y-6 rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface)]/35 p-5 sm:rounded-[1.75rem] sm:p-7 lg:p-8">
-            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="space-y-5 rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)]/35 p-4.5 sm:rounded-[1.5rem] sm:p-6">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                     <CategoryIcon
                       name={selectedCategory.iconName}
-                      className="h-5 w-5"
+                      className="h-4 w-4"
                     />
                   </span>
                   <div>
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
                       Selected Category
                     </span>
-                    <h3 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                    <h3 className="text-lg font-semibold tracking-tight text-[var(--foreground)] sm:text-xl">
                       {selectedCategory.name}
                     </h3>
                   </div>
                 </div>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                <p className="mt-2.5 max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-[13px]">
                   {selectedCategory.description}
                 </p>
               </div>
@@ -574,6 +577,7 @@ export function StudioPricingCatalog({
               packages={selectedCategory.packages}
               selectedPackageId={useCustomBase ? undefined : selectedPackage.id}
               onSelectPackage={handleSelectCategoryPackage}
+              compact
               buildInquiryHref={(pkg) =>
                 `/contact?category=${selectedCategory.slug}&package=${encodeURIComponent(pkg.name)}`
               }
@@ -581,22 +585,22 @@ export function StudioPricingCatalog({
           </div>
 
           {/* Full Custom Configurator Workspace */}
-          <div id="addons" className="grid gap-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
+          <div id="addons" className="grid items-stretch gap-4 lg:grid-cols-12 lg:gap-5">
+            <div className="flex flex-col gap-3.5 lg:col-span-7">
               {/* Step 1: Base Package & Pages */}
-              <div className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 sm:p-6">
+              <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-4 shadow-[var(--shadow-card)] sm:rounded-[1.5rem]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-semibold text-[var(--foreground)]">
+                  <h3 className="text-sm font-semibold text-[var(--foreground)] sm:text-base">
                     1. Base Configuration &amp; Pages
                   </h3>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => {
                         setUseCustomBase(true);
                         setRequestedPages(initialRules.customIncludedPages);
                       }}
-                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
                         useCustomBase
                           ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
                           : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)]"
@@ -610,7 +614,7 @@ export function StudioPricingCatalog({
                         setUseCustomBase(false);
                         setRequestedPages(selectedPackage.includedPages ?? 4);
                       }}
-                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
                         !useCustomBase
                           ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
                           : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)]"
@@ -622,9 +626,9 @@ export function StudioPricingCatalog({
                   </div>
                 </div>
 
-                <div className="mt-5 grid gap-4 border-t border-[var(--border)] pt-5 sm:grid-cols-3">
+                <div className="mt-3.5 grid gap-3 border-t border-[var(--border)] pt-3.5 sm:grid-cols-3">
                   <div>
-                    <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
                       Number of Pages
                     </label>
                     <div className="flex items-center gap-2">
@@ -634,11 +638,11 @@ export function StudioPricingCatalog({
                         onClick={() =>
                           setRequestedPages((p) => Math.max(1, p - 1))
                         }
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] transition-colors hover:border-[var(--border-accent)]"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
-                      <span className="min-w-10 text-center font-mono text-sm font-semibold text-[var(--foreground)]">
+                      <span className="min-w-8 text-center font-mono text-sm font-semibold text-[var(--foreground)]">
                         {requestedPages}
                       </span>
                       <button
@@ -647,7 +651,7 @@ export function StudioPricingCatalog({
                         onClick={() =>
                           setRequestedPages((p) => Math.min(100, p + 1))
                         }
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] transition-colors hover:border-[var(--border-accent)]"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
@@ -657,7 +661,7 @@ export function StudioPricingCatalog({
                   <div>
                     <label
                       htmlFor="custom-complexity"
-                      className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
+                      className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
                     >
                       Page Complexity
                     </label>
@@ -667,7 +671,7 @@ export function StudioPricingCatalog({
                       onChange={(e) =>
                         setPageComplexity(e.target.value as PageComplexity)
                       }
-                      className="h-9 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground)]"
+                      className="h-8.5 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground)]"
                     >
                       <option value="standard">
                         Standard ({initialRules.complexityMultipliers.standard}×)
@@ -684,7 +688,7 @@ export function StudioPricingCatalog({
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+                    <label className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
                       Custom Sections
                     </label>
                     <div className="flex items-center gap-2">
@@ -694,11 +698,11 @@ export function StudioPricingCatalog({
                         onClick={() =>
                           setCustomSectionsCount((c) => Math.max(0, c - 1))
                         }
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] transition-colors hover:border-[var(--border-accent)]"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
-                      <span className="min-w-10 text-center font-mono text-sm font-semibold text-[var(--foreground)]">
+                      <span className="min-w-8 text-center font-mono text-sm font-semibold text-[var(--foreground)]">
                         {customSectionsCount}
                       </span>
                       <button
@@ -707,7 +711,7 @@ export function StudioPricingCatalog({
                         onClick={() =>
                           setCustomSectionsCount((c) => Math.min(30, c + 1))
                         }
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] transition-colors hover:border-[var(--border-accent)]"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
@@ -717,49 +721,126 @@ export function StudioPricingCatalog({
               </div>
 
               {/* Step 2: Business Features, Integrations & Technical Options */}
-              <div className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 sm:p-6">
+              <div className="flex flex-1 flex-col rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-4 shadow-[var(--shadow-card)] sm:rounded-[1.5rem]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-lg font-semibold text-[var(--foreground)]">
+                    <h3 className="text-sm font-semibold text-[var(--foreground)] sm:text-base">
                       2. Features &amp; Integrations
                     </h3>
-                    <p className="mt-1 text-xs text-[var(--muted)]">
-                      Select required capabilities. Third-party API/subscription costs are
-                      noted separately.
+                    <p className="mt-0.5 text-[11px] text-[var(--muted)]">
+                      Click cards or use quick-select. Hover any card for details.
                     </p>
                   </div>
 
-                  {selectedFeatureSlugs.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedFeatureSlugs([])}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-strong)] hover:underline"
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select
+                      aria-label="Quick add feature"
+                      value=""
+                      onChange={(e) => {
+                        const slug = e.target.value;
+                        if (slug && !selectedFeatureSlugs.includes(slug)) {
+                          toggleFeature(slug);
+                        }
+                      }}
+                      className="h-8 max-w-[13rem] rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-[11px] font-medium text-[var(--foreground)]"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>Clear ({selectedFeatureSlugs.length})</span>
-                    </button>
-                  )}
+                      <option value="">+ Quick add feature...</option>
+                      {initialFeatures
+                        .filter(
+                          (f) =>
+                            f.isActive &&
+                            f.availability !== "coming_soon" &&
+                            !includedInSelectedTier.has(f.slug) &&
+                            !selectedFeatureSlugs.includes(f.slug)
+                        )
+                        .map((feat) => (
+                          <option key={feat.id} value={feat.slug}>
+                            {feat.name} (
+                            {feat.pricingModel === "custom_quote"
+                              ? "Quote"
+                              : formatINR(feat.price)}
+                            )
+                          </option>
+                        ))}
+                    </select>
+
+                    {selectedFeatureSlugs.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedFeatureSlugs([])}
+                        className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[11px] font-medium text-[var(--accent-strong)] transition-colors hover:border-[var(--border-accent)]"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        <span>Clear ({selectedFeatureSlugs.length})</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                {/* Category Tabs */}
-                <div className="mt-4 flex flex-wrap gap-2 border-b border-[var(--border)] pb-3">
-                  {FEATURE_GROUPS.map((group) => (
-                    <button
-                      key={group.id}
-                      type="button"
-                      onClick={() => setActiveFeatureGroup(group.id)}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                        activeFeatureGroup === group.id
-                          ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
-                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)]"
-                      }`}
-                    >
-                      {group.label}
-                    </button>
-                  ))}
+                {/* Category Tabs with Counts */}
+                <div className="mt-3 flex flex-wrap gap-1.5 border-b border-[var(--border)] pb-2.5">
+                  {FEATURE_GROUPS.map((group) => {
+                    const groupItems = initialFeatures.filter(
+                      (f) => f.isActive && f.category === group.id
+                    );
+                    const selectedInGroup = groupItems.filter((f) =>
+                      selectedFeatureSlugs.includes(f.slug)
+                    ).length;
+
+                    return (
+                      <button
+                        key={group.id}
+                        type="button"
+                        onClick={() => setActiveFeatureGroup(group.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                          activeFeatureGroup === group.id
+                            ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
+                            : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)] hover:border-[var(--border-strong)]"
+                        }`}
+                      >
+                        <span>{group.label}</span>
+                        <span
+                          className={`font-mono text-[10px] ${
+                            activeFeatureGroup === group.id
+                              ? "opacity-85"
+                              : "text-[var(--muted)]"
+                          }`}
+                        >
+                          {selectedInGroup > 0
+                            ? `${selectedInGroup}/${groupItems.length}`
+                            : groupItems.length}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {/* Selected Features Quick-Remove Strip */}
+                {selectedFeatureSlugs.length > 0 && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)]/55 px-2.5 py-2">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                      Selected:
+                    </span>
+                    {selectedFeatureSlugs.map((slug) => {
+                      const feat = initialFeatures.find((f) => f.slug === slug);
+                      if (!feat) return null;
+                      return (
+                        <button
+                          key={slug}
+                          type="button"
+                          onClick={() => toggleFeature(slug)}
+                          className="inline-flex items-center gap-1 rounded-full border border-[var(--border-accent)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent-strong)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]"
+                        >
+                          <span>{feat.name}</span>
+                          <X className="h-3 w-3" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Compact 3-Column Feature Tile Grid */}
+                <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                   {visibleFeatures.map((feat) => {
                     const isIncluded = includedInSelectedTier.has(feat.slug);
                     const isSelected = selectedFeatureSlugs.includes(feat.slug);
@@ -770,8 +851,17 @@ export function StudioPricingCatalog({
                         key={feat.id}
                         type="button"
                         disabled={isUnavailable}
+                        title={`${feat.description}${
+                          feat.dependencies.length > 0
+                            ? ` (Works with: ${feat.dependencies.join(", ")})`
+                            : ""
+                        }${
+                          feat.thirdPartyRequired
+                            ? " — Separate third-party fees may apply."
+                            : ""
+                        }`}
                         onClick={() => toggleFeature(feat.slug)}
-                        className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] ${
+                        className={`flex flex-col justify-between rounded-xl border p-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] ${
                           isIncluded
                             ? "border-[var(--border-accent)] bg-[var(--accent-soft)]/25"
                             : isSelected
@@ -779,87 +869,77 @@ export function StudioPricingCatalog({
                               : "border-[var(--border)] bg-[var(--surface)]/65 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <span className="block text-sm font-semibold text-[var(--foreground)]">
+                        <div className="flex items-start justify-between gap-1.5">
+                          <div className="min-w-0 flex-1">
+                            <span className="line-clamp-1 text-xs font-semibold text-[var(--foreground)]">
                               {feat.name}
                             </span>
-                            <span className="mt-1 block text-xs leading-relaxed text-[var(--muted)]">
+                            <span className="mt-0.5 line-clamp-1 text-[11px] text-[var(--muted)]">
                               {feat.description}
                             </span>
                           </div>
 
                           <span
-                            className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                            className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                               isIncluded || isSelected
                                 ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
                                 : "border-[var(--border-strong)] text-transparent"
                             }`}
                           >
-                            <Check className="h-3 w-3" strokeWidth={2.5} />
+                            <Check className="h-2.5 w-2.5" strokeWidth={3} />
                           </span>
                         </div>
 
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[11px]">
+                        <div className="mt-2 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-1.5 text-[10px]">
                           <span className="font-mono font-semibold text-[var(--accent-strong)]">
                             {isIncluded
                               ? "Included · ₹0"
                               : feat.pricingModel === "custom_quote"
                                 ? "Custom Quote"
                                 : feat.pricingModel === "per_page"
-                                  ? `${formatINR(feat.price)} / page`
+                                  ? `${formatINR(feat.price)}/pg`
                                   : feat.pricingModel === "monthly"
-                                    ? `${formatINR(feat.price)} / mo`
+                                    ? `${formatINR(feat.price)}/mo`
                                     : feat.pricingModel === "annual"
-                                      ? `${formatINR(feat.price)} / yr`
+                                      ? `${formatINR(feat.price)}/yr`
                                       : formatINR(feat.price)}
                           </span>
-                          <span className="text-[var(--muted)]">
-                            {feat.estimatedEffort}
+                          <span className="truncate text-[var(--muted)]">
+                            {feat.thirdPartyRequired
+                              ? `${feat.estimatedEffort} · 3rd-party`
+                              : feat.estimatedEffort}
                           </span>
                         </div>
-
-                        {(feat.dependencies.length > 0 || feat.thirdPartyRequired) && (
-                          <div className="mt-2 space-y-1 text-[10px] text-[var(--muted)]">
-                            {feat.dependencies.length > 0 && (
-                              <span className="block">
-                                Works with: {feat.dependencies.join(", ")}
-                              </span>
-                            )}
-                            {feat.thirdPartyRequired && (
-                              <span className="block text-[var(--accent-strong)]">
-                                Separate third-party fees may apply
-                              </span>
-                            )}
-                          </div>
-                        )}
                       </button>
                     );
                   })}
                 </div>
               </div>
+            </div>
 
+            {/* Right Column: Step 3 + Live Quote Breakdown + Save Action */}
+            <div className="flex flex-col gap-3.5 lg:col-span-5">
               {/* Step 3: Maintenance Plan, Optional Technology & Promo */}
-              <div className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 sm:p-6 space-y-4">
-                <h3 className="text-lg font-semibold text-[var(--foreground)]">
-                  3. Maintenance, Stack Preferences &amp; Requirements
+              <div className="space-y-3 rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-4 shadow-[var(--shadow-card)] sm:rounded-[1.5rem]">
+                <h3 className="text-sm font-semibold text-[var(--foreground)] sm:text-base">
+                  3. Maintenance, Promo &amp; Preferences
                 </h3>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-2.5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="custom-maint-select"
-                      className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
+                      className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
                     >
-                      Optional Maintenance Plan
+                      Maintenance Plan
                     </label>
                     <select
                       id="custom-maint-select"
                       value={selectedMaintenanceId}
                       onChange={(e) => setSelectedMaintenanceId(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground)]"
+                      className="h-9 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--foreground)]"
                     >
-                      <option value="">No maintenance plan selected</option>
+                      <option value="">No maintenance plan</option>
                       {initialMaintenancePlans.map((plan) => (
                         <option key={plan.id} value={plan.id}>
                           {plan.name} (
@@ -875,115 +955,139 @@ export function StudioPricingCatalog({
                   <div>
                     <label
                       htmlFor="custom-discount-code"
-                      className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
+                      className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
                     >
                       Promo Code (Optional)
                     </label>
                     <div className="relative flex items-center">
-                      <Tag className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[var(--muted)]" />
+                      <Tag className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[var(--muted)]" />
                       <input
                         id="custom-discount-code"
                         type="text"
                         value={discountCode}
                         onChange={(e) => setDiscountCode(e.target.value)}
                         placeholder="Try LAUNCH10"
-                        className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] pl-9 pr-3 text-xs text-[var(--foreground)] placeholder:text-[var(--muted)]"
+                        className="h-9 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] pl-8 pr-2.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted)]"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
-                    Technology Preferences (Optional — explain goals first if unsure)
-                  </span>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {OPTIONAL_STACK_SUGGESTIONS.map((tech) => {
-                      const active = techPreferences.includes(tech);
-                      return (
-                        <button
-                          key={tech}
-                          type="button"
-                          onClick={() => toggleTechPref(tech)}
-                          className={`rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
-                            active
-                              ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
-                              : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)]"
-                          }`}
-                        >
-                          {tech}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="custom-req-notes"
-                    className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
+                {/* Collapsible Optional Tech Stack & Project Notes */}
+                <div className="border-t border-[var(--border)] pt-2.5">
+                  <button
+                    type="button"
+                    aria-expanded={showOptionalNotes}
+                    onClick={() => setShowOptionalNotes((prev) => !prev)}
+                    className="flex w-full items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/65 px-3 py-2 text-left text-xs font-medium text-[var(--foreground-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--foreground)]"
                   >
-                    Project Requirements Summary (Optional)
-                  </label>
-                  <textarea
-                    id="custom-req-notes"
-                    rows={2}
-                    value={requirementsNote}
-                    onChange={(e) => setRequirementsNote(e.target.value)}
-                    placeholder="Briefly describe your goals, workflows, or target audience..."
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-xs text-[var(--foreground)] placeholder:text-[var(--muted)]"
-                  />
+                    <span className="truncate">
+                      Optional Tech Preferences &amp; Notes
+                      {techPreferences.length > 0 || requirementsNote.trim()
+                        ? ` (${techPreferences.length} stack${
+                            techPreferences.length === 1 ? "" : "s"
+                          }${requirementsNote.trim() ? " + notes" : ""})`
+                        : ""}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[var(--accent-strong)] transition-transform duration-200 ${
+                        showOptionalNotes ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {showOptionalNotes && (
+                    <div className="mt-2.5 space-y-2.5">
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+                          Technology Preferences (Optional)
+                        </span>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {OPTIONAL_STACK_SUGGESTIONS.map((tech) => {
+                            const active = techPreferences.includes(tech);
+                            return (
+                              <button
+                                key={tech}
+                                type="button"
+                                onClick={() => toggleTechPref(tech)}
+                                className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
+                                  active
+                                    ? "border-[var(--border-accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
+                                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)]"
+                                }`}
+                              >
+                                {tech}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="custom-req-notes"
+                          className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]"
+                        >
+                          Project Requirements Summary
+                        </label>
+                        <textarea
+                          id="custom-req-notes"
+                          rows={2}
+                          value={requirementsNote}
+                          onChange={(e) => setRequirementsNote(e.target.value)}
+                          placeholder="Briefly describe your goals, workflows, or target audience..."
+                          className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted)]"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
 
-            {/* Live Authoritative Breakdown Sticky Column */}
-            <div className="space-y-4 lg:col-span-5">
-              <div className="lg:sticky lg:top-24 space-y-4">
-                <DynamicQuoteBreakdown
-                  breakdown={serverBreakdown}
-                  loading={calcLoading}
-                  error={calcError}
-                />
+              <DynamicQuoteBreakdown
+                breakdown={serverBreakdown}
+                loading={calcLoading}
+                error={calcError}
+                compact
+              />
 
-                <div className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] p-5 space-y-3">
-                  <span className="block text-xs font-semibold text-[var(--foreground)]">
-                    Save Quotation &amp; Proceed to Inquiry
-                  </span>
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    <input
-                      type="text"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Your Name (optional)"
-                      aria-label="Your Name"
-                      className="h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs text-[var(--foreground)]"
-                    />
-                    <input
-                      type="email"
-                      value={customerEmail}
-                      onChange={(e) => setCustomerEmail(e.target.value)}
-                      placeholder="Email (optional)"
-                      aria-label="Your Email"
-                      className="h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs text-[var(--foreground)]"
-                    />
-                  </div>
-                  <StudioButton
-                    type="button"
-                    onClick={handleSaveAndSendQuote}
-                    disabled={savingQuote}
-                    variant="accent"
-                    size="lg"
-                    className="w-full"
-                  >
-                    <span>
-                      {savingQuote
-                        ? "Saving Quote Snapshot..."
-                        : "Send Configured Estimate"}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </StudioButton>
+              <div className="mt-auto space-y-2.5 rounded-[1.35rem] border border-[var(--border)] bg-[var(--background-elevated)] p-4 shadow-[var(--shadow-card)] sm:rounded-[1.5rem]">
+                <span className="block text-xs font-semibold text-[var(--foreground)]">
+                  Save Quotation &amp; Proceed to Inquiry
+                </span>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Your Name (optional)"
+                    aria-label="Your Name"
+                    className="h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs text-[var(--foreground)]"
+                  />
+                  <input
+                    type="email"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    placeholder="Email (optional)"
+                    aria-label="Your Email"
+                    className="h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs text-[var(--foreground)]"
+                  />
                 </div>
+                <StudioButton
+                  type="button"
+                  onClick={handleSaveAndSendQuote}
+                  disabled={savingQuote}
+                  variant="accent"
+                  size="md"
+                  className="w-full"
+                >
+                  <span>
+                    {savingQuote
+                      ? "Saving Quote Snapshot..."
+                      : "Send Configured Estimate"}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </StudioButton>
               </div>
             </div>
           </div>
@@ -1156,14 +1260,14 @@ export function StudioPricingCatalog({
             </div>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
             {maintenancePlansForTab.map((plan) => (
               <GsapInteractiveCard
                 key={plan.id}
                 as="article"
                 tiltStrength={2.5}
                 liftY={-4}
-                className={`group flex h-full flex-col justify-between rounded-[1.5rem] border p-6 transition-colors duration-300 hover:shadow-[var(--shadow-card)] sm:rounded-[1.75rem] ${
+                className={`group flex h-full flex-col justify-between rounded-[1.35rem] border p-4.5 transition-colors duration-300 hover:shadow-[var(--shadow-card)] sm:rounded-[1.5rem] sm:p-5 ${
                   plan.highlighted
                     ? "border-[var(--border-accent)] bg-gradient-to-b from-[var(--accent-soft)]/50 to-[var(--background-elevated)] shadow-[var(--shadow-card)]"
                     : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)]"
@@ -1171,14 +1275,14 @@ export function StudioPricingCatalog({
               >
                 <div className="relative z-20">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)]">
+                    <h3 className="text-base font-semibold text-[var(--foreground)] transition-colors group-hover:text-[var(--accent-strong)] sm:text-lg">
                       {plan.name}
                     </h3>
                     {plan.highlighted && <Badge variant="accent">Recommended</Badge>}
                   </div>
 
-                  <div className="mt-4 flex items-baseline gap-1.5 border-b border-[var(--border)] pb-4">
-                    <span className="text-2xl font-semibold text-[var(--foreground)]">
+                  <div className="mt-3 flex items-baseline gap-1.5 border-b border-[var(--border)] pb-3">
+                    <span className="text-xl font-semibold text-[var(--foreground)]">
                       {plan.priceLabel}
                     </span>
                     {plan.billingCycle !== "custom" && (
@@ -1188,11 +1292,11 @@ export function StudioPricingCatalog({
                     )}
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+                  <p className="mt-3 text-xs leading-relaxed text-[var(--muted)] sm:text-[13px]">
                     {plan.description}
                   </p>
 
-                  <dl className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 p-3 text-[11px]">
+                  <dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 p-2.5 text-[11px]">
                     <div>
                       <dt className="text-[var(--muted)]">Support Hours</dt>
                       <dd className="font-semibold text-[var(--foreground)]">
@@ -1215,7 +1319,7 @@ export function StudioPricingCatalog({
                     </div>
                   </dl>
 
-                  <ul className="mt-4 space-y-2">
+                  <ul className="mt-3 space-y-1.5">
                     {plan.includedServices.map((item) => (
                       <li
                         key={item}
@@ -1227,7 +1331,7 @@ export function StudioPricingCatalog({
                     ))}
                   </ul>
 
-                  <div className="mt-4 space-y-1 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--muted)]">
+                  <div className="mt-3 space-y-1 border-t border-[var(--border)] pt-2.5 text-[11px] text-[var(--muted)]">
                     <p>
                       <strong>Excluded:</strong> {plan.excludedServices.join("; ")}
                     </p>
@@ -1243,8 +1347,8 @@ export function StudioPricingCatalog({
                     "Ongoing Maintenance & Support"
                   )}&package=${encodeURIComponent(plan.name)}&maintenance=${encodeURIComponent(plan.id)}`}
                   variant={plan.highlighted ? "accent" : "outline"}
-                  size="md"
-                  className="relative z-20 mt-6 w-full"
+                  size="sm"
+                  className="relative z-20 mt-5 w-full"
                 >
                   <span>Choose {plan.name}</span>
                   <span data-gsap-arrow className="inline-flex">

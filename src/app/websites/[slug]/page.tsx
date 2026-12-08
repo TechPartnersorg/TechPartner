@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { buildWebsiteDetailMetadata } from "@/config/seo";
 import { studioConfig } from "@/config/studio";
 import { WEBSITES } from "@/data/websites";
 import { getRelatedWebsites, getWebsiteBySlug } from "@/lib/catalog";
@@ -27,23 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
-    title: `${website.name} — ${website.categoryLabel} Website`,
-    description: website.shortDescription,
-    alternates: {
-      canonical: `/websites/${website.slug}`,
-    },
-    openGraph: {
-      title: `${website.name} | ${studioConfig.name}`,
-      description: website.shortDescription,
-      url: `${studioConfig.siteUrl}/websites/${website.slug}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${website.name} | ${studioConfig.name}`,
-      description: website.shortDescription,
-    },
-  };
+  return buildWebsiteDetailMetadata(website);
 }
 
 async function LiveWebsiteDetailLoader({ slug }: { slug: string }) {

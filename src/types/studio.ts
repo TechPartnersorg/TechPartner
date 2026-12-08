@@ -348,4 +348,105 @@ export type StudioConfig = {
     jurisdiction: string;
     lastUpdated: string;
   };
+  seo: {
+    country: string;
+    countryCode: string;
+    primaryMarketLabel: string;
+    serviceCities: string[];
+    googleSiteVerification: string;
+    bingSiteVerification: string;
+    gaMeasurementId: string;
+    gtmId: string;
+  };
+};
+
+export type SearchIntent =
+  | "commercial"
+  | "transactional"
+  | "informational"
+  | "navigational";
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export type SeoLinkRef = {
+  label: string;
+  href: string;
+};
+
+export type SeoKeywordEntry = {
+  routeKey: string;
+  canonicalPath: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  longTailKeywords: string[];
+  searchIntent: SearchIntent;
+  title: string;
+  description: string;
+  h1: string;
+  supportingH2s: string[];
+  internalLinks: SeoLinkRef[];
+  ogTitle: string;
+  ogDescription: string;
+  schemaType:
+    | "WebSite"
+    | "CollectionPage"
+    | "Service"
+    | "AboutPage"
+    | "ContactPage"
+    | "Blog"
+    | "BlogPosting"
+    | "WebPage";
+};
+
+export type ServiceSeoDetail = {
+  slug: string;
+  seoTitle: string;
+  metaDescription: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  longTailKeywords: string[];
+  searchIntent: SearchIntent;
+  heroEyebrow: string;
+  h1: string;
+  intro: string;
+  problemsSolved: string[];
+  benefits: string[];
+  capabilities: string[];
+  technologies: string[];
+  workflow: { step: string; title: string; detail: string }[];
+  integrations: string[];
+  startingPriceSummary: string;
+  faqs: FaqItem[];
+  relatedServiceSlugs: string[];
+  relatedBlogSlugs: string[];
+  relatedWebsiteCategorySlugs: CategorySlug[];
+};
+
+export type BlogSection = {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+};
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  seoTitle: string;
+  metaDescription: string;
+  category: string;
+  publishedAt: string;
+  updatedAt: string;
+  readTimeMinutes: number;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  longTailKeywords: string[];
+  excerpt: string;
+  sections: BlogSection[];
+  faqs: FaqItem[];
+  relatedServiceSlugs: string[];
+  relatedWebsiteSlugs: string[];
+  relatedPostSlugs: string[];
 };

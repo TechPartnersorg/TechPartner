@@ -4,10 +4,14 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import { BRANDING_ASSETS } from "@/config/branding";
+import { buildCoreMetadata } from "@/config/seo";
 import { studioConfig } from "@/config/studio";
+import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/seo-schema";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { AnalyticsScripts } from "@/components/seo/AnalyticsScripts";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
@@ -23,6 +27,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const homeSeo = buildCoreMetadata("home");
+
 export const metadata: Metadata = {
   metadataBase: new URL(studioConfig.siteUrl),
   title: {
@@ -30,9 +36,6 @@ export const metadata: Metadata = {
     template: `%s | ${studioConfig.name}`,
   },
   description: studioConfig.description,
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: BRANDING_ASSETS.icons.favicon16, sizes: "16x16", type: "image/png" },
@@ -41,31 +44,26 @@ export const metadata: Metadata = {
     ],
     apple: BRANDING_ASSETS.icons.dark,
   },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: studioConfig.siteUrl,
-    siteName: studioConfig.name,
-    title: `${studioConfig.name} — ${studioConfig.tagline}`,
-    description: studioConfig.description,
-    images: [
-      {
-        url: BRANDING_ASSETS.metadata.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${studioConfig.name} — Futuristic Digital Showroom`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${studioConfig.name} — ${studioConfig.tagline}`,
-    description: studioConfig.description,
-    images: [BRANDING_ASSETS.metadata.ogImage],
+  openGraph: homeSeo.openGraph,
+  twitter: homeSeo.twitter,
+  verification: {
+    ...(studioConfig.seo.googleSiteVerification
+      ? { google: studioConfig.seo.googleSiteVerification }
+      : {}),
+    ...(studioConfig.seo.bingSiteVerification
+      ? { other: { "msvalidate.01": studioConfig.seo.bingSiteVerification } }
+      : {}),
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -111,12 +109,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <ThemeProvider>
+          <JsonLd data={buildOrganizationJsonLd()} />
+          <JsonLd data={buildWebsiteJsonLd()} />
           <Header />
           <main id="main-content" className="flex flex-1 flex-col">
             <PageTransition>{children}</PageTransition>
           </main>
           <Footer />
         </ThemeProvider>
+        <AnalyticsScripts />
       </body>
     </html>
   );

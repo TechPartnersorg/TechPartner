@@ -44,16 +44,20 @@ export function GsapInteractiveCard({
 
     gsap.set(el, { transformPerspective: 1000 });
 
-    const rotX = gsap.quickTo(el, "rotateX", { duration: 0.42, ease: "power2.out" });
-    const rotY = gsap.quickTo(el, "rotateY", { duration: 0.42, ease: "power2.out" });
-    const moveY = gsap.quickTo(el, "y", { duration: 0.35, ease: "power2.out" });
-    const scaleTo = gsap.quickTo(el, "scale", { duration: 0.35, ease: "power2.out" });
-    const glowOp = gsap.quickTo(glow, "opacity", { duration: 0.28, ease: "power2.out" });
-
     const onPointerEnter = () => {
-      moveY(liftY);
-      scaleTo(1.008);
-      glowOp(1);
+      gsap.to(el, {
+        y: liftY,
+        scale: 1.008,
+        duration: 0.35,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+      gsap.to(glow, {
+        opacity: 1,
+        duration: 0.28,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
 
       if (icons.length > 0) {
         gsap.to(icons, {
@@ -81,18 +85,33 @@ export function GsapInteractiveCard({
       const relX = (e.clientX - rect.left) / rect.width;
       const relY = (e.clientY - rect.top) / rect.height;
 
-      rotX((0.5 - relY) * tiltStrength * 2);
-      rotY((relX - 0.5) * tiltStrength * 2);
+      gsap.to(el, {
+        rotateX: (0.5 - relY) * tiltStrength * 2,
+        rotateY: (relX - 0.5) * tiltStrength * 2,
+        duration: 0.42,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
       glow.style.setProperty("--card-mx", `${e.clientX - rect.left}px`);
       glow.style.setProperty("--card-my", `${e.clientY - rect.top}px`);
     };
 
     const onPointerLeave = () => {
-      rotX(0);
-      rotY(0);
-      moveY(0);
-      scaleTo(1);
-      glowOp(0);
+      gsap.to(el, {
+        rotateX: 0,
+        rotateY: 0,
+        y: 0,
+        scale: 1,
+        duration: 0.4,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+      gsap.to(glow, {
+        opacity: 0,
+        duration: 0.28,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
 
       if (icons.length > 0) {
         gsap.to(icons, {

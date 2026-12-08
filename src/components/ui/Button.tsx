@@ -72,12 +72,14 @@ export function StudioButton(props: StudioButtonProps) {
     }
 
     const { gsap } = getGsap();
-    const xTo = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" });
-    const scaleTo = gsap.quickTo(el, "scale", { duration: 0.3, ease: "power2.out" });
 
     const onPointerEnter = () => {
-      scaleTo(1.03);
+      gsap.to(el, {
+        scale: 1.03,
+        duration: 0.3,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
       gsap.fromTo(
         sheen,
         { xPercent: -135, opacity: 0.75 },
@@ -90,14 +92,24 @@ export function StudioButton(props: StudioButtonProps) {
       if (!rect.width || !rect.height) return;
       const offsetX = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
       const offsetY = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
-      xTo(offsetX);
-      yTo(offsetY);
+      gsap.to(el, {
+        x: offsetX,
+        y: offsetY,
+        duration: 0.35,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
     };
 
     const onPointerLeave = () => {
-      xTo(0);
-      yTo(0);
-      scaleTo(1);
+      gsap.to(el, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        duration: 0.32,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
     };
 
     el.addEventListener("pointerenter", onPointerEnter);

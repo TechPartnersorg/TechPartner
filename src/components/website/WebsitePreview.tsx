@@ -41,9 +41,9 @@ export function WebsitePreview({ websiteName, gallery }: WebsitePreviewProps) {
         : "max-w-[270px] sm:max-w-[310px] aspect-[9/16]";
 
   return (
-    <div id="showcase" className="space-y-6">
+    <div id="showcase" className="space-y-3.5">
       {/* Viewport Switcher Bar */}
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
             Multi-Viewport Showcase
@@ -93,7 +93,7 @@ export function WebsitePreview({ websiteName, gallery }: WebsitePreviewProps) {
       </div>
 
       {/* Architectural Device Frame */}
-      <div className="rounded-[1.5rem] border border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background-elevated)] p-3.5 shadow-[var(--shadow-elevated)] sm:rounded-[2rem] sm:p-7 lg:p-10">
+      <div className="rounded-[1.25rem] border border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background-elevated)] p-2.5 shadow-[var(--shadow-elevated)] sm:rounded-[1.5rem] sm:p-4 lg:p-5">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentShot.id}

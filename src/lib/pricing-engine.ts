@@ -31,7 +31,7 @@ export class PricingValidationError extends Error {
 
 function isDiscountCurrentlyActive(
   discount: DiscountRule,
-  now: Date
+  now?: Date
 ): boolean {
   if (!discount.isActive) return false;
   if (
@@ -41,13 +41,16 @@ function isDiscountCurrentlyActive(
   ) {
     return false;
   }
-  if (discount.startsAt) {
-    const start = new Date(discount.startsAt);
-    if (!Number.isNaN(start.getTime()) && now < start) return false;
-  }
-  if (discount.expiresAt) {
-    const end = new Date(discount.expiresAt);
-    if (!Number.isNaN(end.getTime()) && now > end) return false;
+  if (discount.startsAt || discount.expiresAt) {
+    const checkTime = now ?? new Date();
+    if (discount.startsAt) {
+      const start = new Date(discount.startsAt);
+      if (!Number.isNaN(start.getTime()) && checkTime < start) return false;
+    }
+    if (discount.expiresAt) {
+      const end = new Date(discount.expiresAt);
+      if (!Number.isNaN(end.getTime()) && checkTime > end) return false;
+    }
   }
   return true;
 }
@@ -57,7 +60,6 @@ export function calculateAuthoritativeQuote(
   ctx: PricingCatalogContext,
   options?: { now?: Date; strict?: boolean }
 ): PriceBreakdown {
-  const now = options?.now ?? new Date();
   const strict = options?.strict ?? true;
 
   const featuresBySlug = new Map<string, ConfigurableFeature>();
@@ -479,7 +481,7 @@ export function calculateAuthoritativeQuote(
     const discount = ctx.discounts.find(
       (d) => d.code.toUpperCase() === candidateCode
     );
-    if (!discount || !isDiscountCurrentlyActive(discount, now)) {
+    if (!discount || !isDiscountCurrentlyActive(discount, options?.now)) {
       if (strict) {
         throw new PricingValidationError(
           "INVALID_DISCOUNT",

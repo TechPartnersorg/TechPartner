@@ -57,16 +57,24 @@ export function DynamicQuoteBreakdown({
 
   return (
     <div
-      className={`rounded-[1.5rem] border border-[var(--border-accent)] bg-[var(--background-elevated)] shadow-[var(--shadow-card)] ${
-        compact ? "p-5" : "p-6 sm:p-7"
+      className={`border border-[var(--border-accent)] bg-[var(--background-elevated)] shadow-[var(--shadow-card)] ${
+        compact ? "rounded-[1.35rem] p-4 sm:p-5" : "rounded-[1.5rem] p-6 sm:p-7"
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] ${
+          compact ? "pb-3" : "pb-4"
+        }`}
+      >
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
             Server-Verified Quotation Breakdown
           </span>
-          <h3 className="mt-1 text-lg font-semibold text-[var(--foreground)]">
+          <h3
+            className={`mt-1 font-semibold text-[var(--foreground)] ${
+              compact ? "text-base" : "text-lg"
+            }`}
+          >
             {breakdown.baseLabel}
           </h3>
         </div>
@@ -76,7 +84,7 @@ export function DynamicQuoteBreakdown({
       </div>
 
       {/* Itemized One-Time Breakdown */}
-      <div className="mt-4 space-y-2.5">
+      <div className={compact ? "mt-3 space-y-2" : "mt-4 space-y-2.5"}>
         {chargeableOneTime.map((item) => (
           <div
             key={`${item.itemType}-${item.referenceId}`}
@@ -131,7 +139,11 @@ export function DynamicQuoteBreakdown({
       )}
 
       {/* Totals */}
-      <div className="mt-5 space-y-2.5 border-t border-[var(--border)] pt-4">
+      <div
+        className={`space-y-2 border-t border-[var(--border)] ${
+          compact ? "mt-4 pt-3.5" : "mt-5 space-y-2.5 pt-4"
+        }`}
+      >
         {breakdown.oneTimeDiscount > 0 && (
           <div className="flex items-center justify-between text-xs text-[var(--muted)]">
             <span>One-Time Subtotal</span>
@@ -143,7 +155,11 @@ export function DynamicQuoteBreakdown({
           <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
             Total One-Time Development
           </span>
-          <span className="font-mono text-2xl font-semibold text-[var(--foreground)]">
+          <span
+            className={`font-mono font-semibold text-[var(--foreground)] ${
+              compact ? "text-xl" : "text-2xl"
+            }`}
+          >
             <AnimatedINR value={breakdown.oneTimeTotal} />
           </span>
         </div>

@@ -20,7 +20,7 @@ export function getPricingCatalogContext(): PricingCatalogContext {
   };
 }
 
-export async function loadPublicCatalogBundle() {
+export function getPublicCatalogBundle() {
   return {
     websites: WEBSITES.filter((site) => site.isActive !== false),
     categories: WEBSITE_CATEGORIES,
@@ -29,6 +29,10 @@ export async function loadPublicCatalogBundle() {
     rules: DEFAULT_PRICING_RULES,
     discounts: DEFAULT_DISCOUNTS.filter((discount) => discount.isActive),
   };
+}
+
+export async function loadPublicCatalogBundle() {
+  return getPublicCatalogBundle();
 }
 
 export async function loadFeaturedWebsites() {

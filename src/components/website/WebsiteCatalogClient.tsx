@@ -19,6 +19,7 @@ import { Reveal } from "@/components/animations/Reveal";
 import { TextReveal } from "@/components/animations/TextReveal";
 import { Badge } from "@/components/ui/Badge";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { WEBSITE_CATEGORIES } from "@/data/categories";
 import { PackageOptionCards } from "@/components/website/PackageOptionCards";
 import { WebsiteFilters } from "@/components/website/WebsiteFilters";
 import { WebsiteGrid } from "@/components/website/WebsiteGrid";
@@ -72,18 +73,7 @@ export function WebsiteCatalogClient({
     const { gsap } = getGsap();
     const ctx = gsap.context(() => {
       gsap.to(".catalog-hero-grid", {
-        yPercent: 22,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.65,
-        },
-      });
-      gsap.to(".catalog-hero-orb", {
-        y: 36,
-        scale: 1.12,
+        yPercent: 18,
         ease: "none",
         scrollTrigger: {
           trigger: el,
@@ -215,52 +205,65 @@ export function WebsiteCatalogClient({
     urlFilters.pricing !== "all" ||
     urlFilters.sort !== "featured";
 
+  const categories = initialCategories ?? WEBSITE_CATEGORIES;
+  const activeWebsiteCount = useMemo(
+    () => initialWebsites.filter((site) => site.isActive !== false).length,
+    [initialWebsites]
+  );
+
   const selectedCategory = useMemo(() => {
     if (urlFilters.category === "all") return undefined;
-    if (initialCategories) {
-      return initialCategories.find((c) => c.slug === urlFilters.category);
-    }
-    return getCategoryBySlug(urlFilters.category);
-  }, [initialCategories, urlFilters.category]);
+    return (
+      categories.find((c) => c.slug === urlFilters.category) ??
+      getCategoryBySlug(urlFilters.category)
+    );
+  }, [categories, urlFilters.category]);
 
   return (
     <>
-      {/* Compact Marketplace Hero with Integrated Search */}
+      {/* Compact Asymmetric Showroom Header with Integrated Search */}
       <section
         ref={heroRef}
         className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]/35"
       >
         <div
           aria-hidden="true"
-          className="catalog-hero-grid studio-grid-bg pointer-events-none absolute inset-0 opacity-25"
-        />
-        <div
-          aria-hidden="true"
-          className="catalog-hero-orb pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[var(--glow-platinum)] opacity-45 blur-3xl"
+          className="catalog-hero-grid studio-grid-bg pointer-events-none absolute inset-0 opacity-20"
         />
 
-        <div className="studio-container relative py-8 sm:py-10 lg:py-12">
-          <div className="mx-auto max-w-3xl text-center">
-            <Reveal direction="scale" yOffset={12}>
-              <Badge variant="accent">Digital Showroom Catalog</Badge>
-            </Reveal>
-            <TextReveal triggerOnScroll={false} delay={0.06}>
-              <h1 className="studio-page-title mt-4 font-semibold text-[var(--foreground)]">
-                Ready-made websites built for{" "}
-                <span className="font-semibold metallic-accent-text">
-                  immediate polish.
-                </span>
-              </h1>
-            </TextReveal>
-            <Reveal yOffset={16} delay={0.12}>
-              <p className="studio-lead-text mx-auto mt-3 max-w-2xl text-[var(--muted)]">
-                Explore curated editions by industry, stack, or package tier — ready for
-                custom branding, additional features, or immediate launch.
-              </p>
-            </Reveal>
+        <div className="studio-container relative py-5 sm:py-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+            <div className="max-w-2xl">
+              <Reveal direction="scale" yOffset={10}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="accent">Digital Showroom Catalog</Badge>
+                  <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">
+                    {activeWebsiteCount} Live Editions · {categories.length} Industries
+                  </span>
+                </div>
+              </Reveal>
+              <TextReveal triggerOnScroll={false} delay={0.04}>
+                <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-[1.8rem] lg:text-[2.1rem] lg:leading-[1.14]">
+                  Ready-made websites built for{" "}
+                  <span className="font-semibold metallic-accent-text">
+                    immediate polish.
+                  </span>
+                </h1>
+              </TextReveal>
+              <Reveal yOffset={10} delay={0.08}>
+                <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
+                  Explore curated editions by industry, stack, or package tier — ready for
+                  custom branding, additional features, or immediate launch.
+                </p>
+              </Reveal>
+            </div>
 
-            {/* Hero Search Bar — Preserves Exact Pill Silhouette with Form Submit & Debounced Sync */}
-            <Reveal yOffset={18} delay={0.16} className="mx-auto mt-6 max-w-2xl">
+            {/* Inline Compact Search Bar */}
+            <Reveal
+              yOffset={12}
+              delay={0.1}
+              className="w-full shrink-0 lg:max-w-[26rem] xl:max-w-[28rem]"
+            >
               <form
                 id="catalog-search"
                 role="search"
@@ -270,7 +273,7 @@ export function WebsiteCatalogClient({
                 <button
                   type="submit"
                   aria-label="Run website search"
-                  className="absolute left-3.5 flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:text-[var(--accent-strong)]"
+                  className="absolute left-3 flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:text-[var(--accent-strong)]"
                 >
                   <Search className="h-4 w-4" />
                 </button>
@@ -280,29 +283,39 @@ export function WebsiteCatalogClient({
                   type="search"
                   value={searchInput}
                   onChange={(e) => handleSearchInputChange(e.target.value)}
-                  placeholder="Search websites, industries, or tech stack..."
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape" && searchInput) {
+                      e.preventDefault();
+                      clearSearch();
+                    }
+                  }}
+                  placeholder="Search sites, industries, or tech stack..."
                   aria-label="Search websites"
                   autoComplete="off"
-                  className="h-12 w-full rounded-full border border-[var(--border-strong)] bg-[var(--background-elevated)] pl-12 pr-28 text-base text-[var(--foreground)] shadow-[var(--shadow-card)] placeholder:text-[var(--muted)] transition-all duration-300 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none sm:h-13 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+                  className="h-11 w-full rounded-full border border-[var(--border-strong)] bg-[var(--background-elevated)] pl-10 pr-28 text-sm text-[var(--foreground)] shadow-[var(--shadow-card)] placeholder:text-[var(--muted)] transition-all duration-200 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
                 />
 
-                <div className="absolute right-2 flex items-center gap-1.5">
+                <div className="absolute right-1.5 flex items-center gap-1">
                   {searchInput && (
                     <button
                       type="button"
                       onClick={clearSearch}
                       aria-label="Clear search query"
-                      className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
+                      className="flex h-7 w-7 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
                     >
-                      <X className="h-4 w-4" />
+                      <X className="h-3.5 w-3.5" />
                     </button>
                   )}
                   <span
                     aria-live="polite"
-                    className="hidden rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--muted)] sm:inline-flex"
+                    className={`inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
+                      hasActiveFilters
+                        ? "border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]"
+                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)]"
+                    }`}
                   >
                     {filteredWebsites.length}{" "}
-                    {filteredWebsites.length === 1 ? "result" : "results"}
+                    {filteredWebsites.length === 1 ? "site" : "sites"}
                   </span>
                 </div>
               </form>
@@ -313,13 +326,15 @@ export function WebsiteCatalogClient({
       </section>
 
       {/* Marketplace Catalog Workspace */}
-      <section className="studio-container py-7 sm:py-10 lg:py-12">
-        <div className="space-y-8">
+      <section className="studio-container pb-10 pt-5 sm:pb-12 sm:pt-6 lg:pb-14">
+        <div className="space-y-5">
           <WebsiteFilters
             filters={urlFilters}
+            categories={categories}
             technologies={technologies}
             categoryCounts={categoryCounts}
             totalResults={filteredWebsites.length}
+            totalCatalogCount={activeWebsiteCount}
             onChange={updateFilters}
             onSearchInputChange={handleSearchInputChange}
             onSearchSubmit={handleSearchSubmit}
@@ -328,19 +343,19 @@ export function WebsiteCatalogClient({
 
           {selectedCategory && (
             <Reveal>
-              <section className="space-y-6 rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface)]/35 p-5 sm:rounded-[1.75rem] sm:p-7 lg:p-8">
-                <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <section className="space-y-4 rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)]/35 p-4 sm:rounded-[1.5rem] sm:p-6">
+                <div className="flex flex-col justify-between gap-3.5 lg:flex-row lg:items-end">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                         <CategoryIcon name={selectedCategory.iconName} className="h-4 w-4" />
                       </span>
                       <Badge variant="accent">{selectedCategory.name} Packages</Badge>
                     </div>
-                    <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+                    <h2 className="mt-3 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
                       {selectedCategory.name} Website Development Packages
                     </h2>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                    <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
                       {selectedCategory.description}
                     </p>
                   </div>
@@ -349,7 +364,7 @@ export function WebsiteCatalogClient({
                     {selectedCategory.services.map((service) => (
                       <span
                         key={service}
-                        className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--foreground-secondary)]"
+                        className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--foreground-secondary)]"
                       >
                         {service}
                       </span>
