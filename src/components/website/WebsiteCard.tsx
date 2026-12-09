@@ -122,7 +122,7 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
   return (
     <article
       ref={cardRef}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-elevated)] sm:rounded-[1.65rem]"
+      className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-[var(--border)] bg-[var(--background-elevated)] shadow-[var(--shadow-card)] transition-colors duration-300 hover:border-[var(--border-accent)] hover:bg-[var(--surface-card-hover)] hover:shadow-[var(--shadow-elevated)] sm:rounded-[1.65rem]"
     >
       {/* Pointer-tracking Cyan/Electric-Blue Border Spotlight */}
       <div
@@ -174,15 +174,15 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
         />
 
         <div
-          className={`absolute flex flex-wrap items-center justify-between gap-2 ${
+          className={`absolute flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 ${
             compact ? "left-2.5 right-2.5 top-2.5" : "left-3.5 right-3.5 top-3.5"
           }`}
         >
-          <Badge variant="charcoal" className="backdrop-blur-md">
+          <Badge variant="charcoal" className="max-w-full truncate backdrop-blur-md">
             {website.categoryLabel}
           </Badge>
           {website.notForSale ? (
-            <Badge variant="outline" className="bg-[var(--background)]/85 backdrop-blur-md">
+            <Badge variant="outline" className="max-w-full bg-[var(--background)]/85 backdrop-blur-md">
               {website.saleStatus === "sold" ? "Sold" : "In Progress"}
             </Badge>
           ) : (
@@ -197,7 +197,7 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
 
       {/* Card Body */}
       <div
-        className={`relative z-20 flex flex-1 flex-col ${
+        className={`relative z-20 flex min-w-0 flex-1 flex-col ${
           compact ? "p-4 sm:p-4.5" : "p-5 sm:p-6"
         }`}
       >
@@ -225,11 +225,11 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
 
         {/* 6. Starting Price / Showcase Status */}
         <div
-          className={`flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 transition-colors duration-300 group-hover:border-[var(--border-accent)] ${
+          className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 transition-colors duration-300 group-hover:border-[var(--border-accent)] ${
             compact ? "mt-3 px-3 py-2" : "mt-4 px-3.5 py-2.5"
           }`}
         >
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
             {website.notForSale
               ? "Project Status"
               : website.price !== null
@@ -237,7 +237,7 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
                 : "Pricing"}
           </span>
           <span
-            className={`font-mono font-semibold text-[var(--accent-strong)] ${
+            className={`min-w-0 text-right font-mono font-semibold text-[var(--accent-strong)] ${
               compact ? "text-xs sm:text-sm" : "text-sm"
             }`}
           >
@@ -266,24 +266,24 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
         {/* 8. View Details & 9. Live Preview Actions */}
         <div className={`mt-auto ${compact ? "pt-3.5" : "pt-5"}`}>
           <div
-            className={`grid grid-cols-1 gap-2 border-t border-[var(--border)] min-[340px]:grid-cols-2 ${
+            className={`grid grid-cols-1 gap-2 border-t border-[var(--border)] min-[380px]:grid-cols-2 ${
               compact ? "pt-3" : "pt-4 gap-2.5"
             }`}
           >
             <Link
               href={`/websites/${website.slug}`}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] px-3 text-xs font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)] ${
+              className={`inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] px-3 text-xs font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)] ${
                 compact ? "min-h-9 py-1.5" : "min-h-10 px-3.5 py-2"
               }`}
             >
-              <span>
+              <span className="truncate">
                 {website.saleStatus === "sold"
                   ? "View Case Study"
                   : website.notForSale
                     ? "View Progress"
                     : "View Details"}
               </span>
-              <span data-gsap-arrow className="inline-flex">
+              <span data-gsap-arrow className="inline-flex shrink-0">
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </Link>
@@ -293,21 +293,21 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
                 href={website.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent-strong)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] ${
+                className={`inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent-strong)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] ${
                   compact ? "min-h-9 py-1.5" : "min-h-10 px-3.5 py-2"
                 }`}
               >
-                <span>Live Preview</span>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <span className="truncate">Live Preview</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </a>
             ) : (
               <Link
                 href={`/websites/${website.slug}#showcase`}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--foreground)] ${
+                className={`inline-flex w-full min-w-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--foreground)] ${
                   compact ? "min-h-9 py-1.5 text-[11px]" : "min-h-10 px-3.5 py-2"
                 }`}
               >
-                <span>Screen Previews</span>
+                <span className="truncate">Screen Previews</span>
               </Link>
             )}
           </div>

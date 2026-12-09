@@ -9,7 +9,10 @@ export function FeaturedWebsites() {
   const featured = getFeaturedWebsites();
 
   return (
-    <section className="border-y border-[var(--border)] bg-[var(--surface)]/45">
+    <section
+      id="featured-projects"
+      className="scroll-mt-20 border-y border-[var(--border)] bg-[var(--surface)]/45"
+    >
       <div className="studio-container studio-section-y">
         <SectionHeading
           eyebrow="Selected Showroom"
@@ -32,7 +35,7 @@ export function FeaturedWebsites() {
         />
 
         <GsapStaggerGrid
-          className={`mt-8 grid gap-5 sm:mt-10 ${
+          className={`mt-8 grid grid-cols-1 gap-5 sm:mt-10 ${
             featured.length >= 4
               ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
               : featured.length === 3

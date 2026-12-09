@@ -204,7 +204,7 @@ export const WEBSITES: Website[] = [
           "Multi-tab System Settings panel covering branding fields, default language, IST timezone, and platform-wide Maintenance Mode toggle.",
       },
     ],
-    demoUrl: undefined,
+    demoUrl: "https://legal24-kvw8.vercel.app/",
     technologies: [],
     capabilityTags: [
       "Client Portal",
@@ -346,20 +346,8 @@ export const WEBSITES: Website[] = [
       "Warm alabaster editorial background with crisp serif display typography, deep burgundy highlights, structured category cards, interactive olfactory note tags, and mobile-first drawer polish.",
     mainFunctionality:
       "Fragrance collection storytelling (Customized Perfumes, Ready-Made Perfumes, Pure Artisanal Attars, Car Perfumes, Room Fresheners), multi-facet scent & persona filtering, Seasonal Vault explorer, ML variant and combo pricing toggles, image gallery slider, Scent Quiz navigation, and admin management bar.",
-    image: "/images/websites/pj-essence/01-editorial-categories-desktop.jpg",
+    image: "/images/websites/pj-essence/02-product-detail-cherry-desktop.jpg",
     gallery: [
-      {
-        id: "pj-editorial-categories",
-        label: "Landing & Collections",
-        viewport: "desktop",
-        moduleGroup: "Storefront & Navigation",
-        width: 1024,
-        height: 537,
-        src: "/images/websites/pj-essence/01-editorial-categories-desktop.jpg",
-        alt: "PJ Essence desktop hero showing Expressions of Olfactory Luxury and five fragrance category cards",
-        caption:
-          "Desktop header navigation (Discover Notes, Scent Quiz, Winter Edition, Pure Attars, Bespoke Atelier, Admin) paired with five luxury fragrance category cards.",
-      },
       {
         id: "pj-product-detail-cherry",
         label: "Fragrance Detail View",
@@ -371,6 +359,18 @@ export const WEBSITES: Website[] = [
         alt: "PJ Essence desktop Cherry Extrait de Parfum detail view showing olfactory pyramid notes and ML size selector",
         caption:
           "Editorial product detail layout featuring Top/Heart/Base fragrance note pills, 30 ML / 50 ML size buttons, combo offer badge, and multi-slide visual carousel.",
+      }, 
+      {
+        id: "pj-editorial-categories",
+        label: "Landing & Collections",
+        viewport: "desktop",
+        moduleGroup: "Storefront & Navigation",
+        width: 1024,
+        height: 537,
+        src: "/images/websites/pj-essence/01-editorial-categories-desktop.jpg",
+        alt: "PJ Essence desktop hero showing Expressions of Olfactory Luxury and five fragrance category cards",
+        caption:
+          "Desktop header navigation (Discover Notes, Scent Quiz, Winter Edition, Pure Attars, Bespoke Atelier, Admin) paired with five luxury fragrance category cards.",
       },
       {
         id: "pj-seasonal-vault",
@@ -421,7 +421,7 @@ export const WEBSITES: Website[] = [
           "Portrait mobile catalog filtering interface with Season/Sort selectors, Reset Filters action, and Coastal Escape hanging car diffuser product card.",
       },
     ],
-    demoUrl: undefined,
+    demoUrl: "https://pj-essence.vercel.app/",
     technologies: [],
     capabilityTags: [
       "Work in Progress",
@@ -462,6 +462,14 @@ export const WEBSITES: Website[] = [
       },
     ],
     applicationModules: [
+       {
+        id: "pj-mod-detail",
+        title: "Olfactory Detail Page & Combo Offers",
+        role: "Product Experience",
+        description:
+          "Split product canvas with Top/Heart/Base note badges, ML size buttons, combo highlights, and multi-slide bottle showcase.",
+        screenshotId: "pj-product-detail-cherry",
+      },
       {
         id: "pj-mod-collections",
         title: "Storefront Header & Category Cards",
@@ -469,14 +477,6 @@ export const WEBSITES: Website[] = [
         description:
           "Editorial hero introducing five distinct fragrance lines alongside Search, Account, Cart, Scent Quiz, Bespoke Atelier, and Admin portal triggers.",
         screenshotId: "pj-editorial-categories",
-      },
-      {
-        id: "pj-mod-detail",
-        title: "Olfactory Detail Page & Combo Offers",
-        role: "Product Experience",
-        description:
-          "Split product canvas with Top/Heart/Base note badges, ML size buttons, combo highlights, and multi-slide bottle showcase.",
-        screenshotId: "pj-product-detail-cherry",
       },
       {
         id: "pj-mod-seasonal",

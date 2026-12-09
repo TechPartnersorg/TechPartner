@@ -9,6 +9,12 @@ import { HeroVisual } from "@/components/hero/HeroVisual";
 import { Badge } from "@/components/ui/Badge";
 import { StudioButton } from "@/components/ui/Button";
 
+const HERO_ANCHORS = [
+  { label: "Architecture", value: "Requirement-Driven" },
+  { label: "Stacks", value: "Web, Mobile & APIs" },
+  { label: "Delivery", value: "Ready or Custom" },
+] as const;
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -87,12 +93,12 @@ export function Hero() {
       />
 
       <div className="studio-container relative pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14 xl:pb-22 xl:pt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           {/* Left Narrative Column */}
-          <div className="lg:col-span-6">
+          <div className="w-full min-w-0 lg:col-span-6">
             <div className="hero-stagger">
-              <Badge variant="accent">
-                <Sparkles className="h-3 w-3" />
+              <Badge variant="accent" className="max-w-full text-[10px] sm:text-[11px]">
+                <Sparkles className="h-3 w-3 shrink-0" />
                 <span>Digital Showroom &amp; Bespoke Engineering</span>
               </Badge>
             </div>
@@ -113,69 +119,55 @@ export function Hero() {
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="hero-stagger mt-7 flex flex-col gap-3 min-[460px]:flex-row min-[460px]:flex-wrap min-[460px]:items-center sm:mt-8 sm:gap-3.5">
+            <div className="hero-stagger mt-7 flex w-full min-w-0 flex-col gap-3 min-[460px]:flex-row min-[460px]:flex-wrap min-[460px]:items-center sm:mt-8 sm:gap-3.5">
               <StudioButton
                 href="/websites"
                 variant="accent"
                 size="lg"
-                className="w-full min-[460px]:w-auto"
+                className="w-full max-w-full min-[460px]:w-auto"
               >
                 <span>Explore Websites</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </StudioButton>
 
               <StudioButton
                 href="/services"
                 variant="primary"
                 size="lg"
-                className="w-full min-[460px]:w-auto"
+                className="w-full max-w-full min-[460px]:w-auto"
               >
                 <span>Build Your Website</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </StudioButton>
 
               <StudioButton
                 href="/contact"
                 variant="outline"
                 size="lg"
-                className="w-full min-[460px]:w-auto"
+                className="w-full max-w-full min-[460px]:w-auto"
               >
                 <span>Contact Me</span>
               </StudioButton>
             </div>
 
             {/* Studio Craft Anchors */}
-            <dl className="hero-stagger mt-9 grid grid-cols-1 gap-4 border-t border-[var(--border)] pt-6 min-[420px]:grid-cols-3 sm:mt-10 sm:gap-6 sm:pt-7">
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Architecture
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[var(--foreground)]">
-                  Requirement-Driven
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Stacks
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[var(--foreground)]">
-                  Web, Mobile &amp; APIs
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Delivery
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[var(--foreground)]">
-                  Ready or Custom
-                </dd>
-              </div>
+            <dl className="hero-stagger mt-7 grid w-full min-w-0 grid-cols-3 gap-2.5 border-t border-[var(--border)] pt-5 sm:mt-10 sm:gap-6 sm:pt-7">
+              {HERO_ANCHORS.map(({ label, value }) => (
+                <div key={label} className="min-w-0">
+                  <dt className="truncate text-[9px] font-medium uppercase tracking-[0.08em] text-[var(--muted)] min-[380px]:text-[10px] sm:text-[11px] sm:tracking-[0.14em]">
+                    {label}
+                  </dt>
+                  <dd className="mt-1 text-xs font-semibold leading-snug text-[var(--foreground)] min-[420px]:text-sm">
+                    {value}
+                  </dd>
+                </div>
+              ))}
             </dl>
           </div>
 
           {/* Right Interactive Digital Showroom Visual */}
-          <div className="hero-visual-parallax lg:col-span-6">
-            <div className="hero-visual-entrance">
+          <div className="hero-visual-parallax w-full min-w-0 lg:col-span-6">
+            <div className="hero-visual-entrance w-full min-w-0">
               <HeroVisual />
             </div>
           </div>

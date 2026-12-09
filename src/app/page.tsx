@@ -5,6 +5,7 @@ import { buildServiceCatalogJsonLd } from "@/lib/seo-schema";
 import { AboutPreview } from "@/components/sections/AboutPreview";
 import { CategoriesSection } from "@/components/sections/CategoriesSection";
 import { FeaturedWebsites } from "@/components/sections/FeaturedWebsites";
+import { FirstVisitOfferDialog } from "@/components/sections/FirstVisitOfferDialog";
 import { Hero } from "@/components/sections/Hero";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
 import { StudioCTA } from "@/components/sections/StudioCTA";
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={buildServiceCatalogJsonLd(STUDIO_SERVICES)} />
+      <FirstVisitOfferDialog />
       <Hero />
       <StudioValues />
       <FeaturedWebsites />

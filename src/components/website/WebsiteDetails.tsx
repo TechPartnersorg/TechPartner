@@ -569,7 +569,7 @@ export function WebsiteDetails({
                   </Link>
                 )}
 
-                {website.notForSale && website.demoUrl && (
+                {website.demoUrl && (
                   <a
                     href={website.demoUrl}
                     target="_blank"

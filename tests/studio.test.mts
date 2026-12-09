@@ -24,6 +24,7 @@ import {
   getPricingTierForPrice,
 } from "@/lib/catalog";
 import { formatInquirySummary, resolveInquiryContext } from "@/lib/contact";
+import { buildInquiryEmailContent, sendInquiryEmail } from "@/lib/email";
 import {
   calculateAuthoritativeQuote,
   PricingValidationError,
@@ -113,7 +114,7 @@ test("websites catalog includes only user projects and supports custom app showc
   assert.equal(advocateApp.notForSale, undefined);
   assert.equal(advocateApp.pricingTier, "custom");
   assert.equal(advocateApp.packages.length, 0);
-  assert.equal(advocateApp.demoUrl, undefined);
+  assert.equal(advocateApp.demoUrl, "https://legal24-kvw8.vercel.app/");
   assert.equal(advocateApp.featured, true);
   assert.equal(advocateApp.gallery.length, 15);
   assert.ok((advocateApp.applicationModules?.length ?? 0) >= 6);
@@ -127,7 +128,7 @@ test("websites catalog includes only user projects and supports custom app showc
   assert.equal(pjEssence.availability, "Active Client Build · In Progress");
   assert.equal(pjEssence.price, null);
   assert.equal(pjEssence.packages.length, 0);
-  assert.equal(pjEssence.demoUrl, undefined);
+  assert.equal(pjEssence.demoUrl, "https://pj-essence.vercel.app/");
   assert.equal(pjEssence.gallery.length, 6);
   assert.ok((pjEssence.applicationModules?.length ?? 0) >= 4);
   assert.ok((pjEssence.keyBenefits?.length ?? 0) >= 4);
@@ -377,6 +378,40 @@ test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
   });
   assert.ok(summary.includes("Selected Category: Business"));
   assert.ok(summary.includes("Estimated Development Scope: ₹25,000"));
+});
+
+test("buildInquiryEmailContent escapes HTML safely and sendInquiryEmail skips when unconfigured", async () => {
+  const rendered = buildInquiryEmailContent({
+    inquiryId: "TP-INQ-TEST01",
+    createdAt: "2026-12-09T09:30:00.000Z",
+    name: "Asha <script>alert(1)</script>",
+    email: "asha@example.com",
+    phone: "+91 9876543210",
+    projectType: "Custom Website Development",
+    budgetRange: "₹15,000 – ₹45,000",
+    technologyPreferences: ["Next.js", "PostgreSQL"],
+    message: "Goals: Lead capture & <b>fast speed</b>",
+  });
+
+  assert.ok(rendered.subject.includes("TP-INQ-TEST01"));
+  assert.ok(!rendered.html.includes("<script>"));
+  assert.ok(rendered.html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+  assert.ok(rendered.text.includes("Asha <script>alert(1)</script>"));
+
+  const skippedResult = await sendInquiryEmail(
+    {
+      inquiryId: "TP-INQ-SKIP",
+      createdAt: "2026-12-09T09:30:00.000Z",
+      name: "Test User",
+      email: "test@example.com",
+      projectType: "Custom Website Development",
+      budgetRange: "₹4,000 – ₹15,000",
+      message: "Test skipped send without key",
+    },
+    { apiKey: "" }
+  );
+  assert.equal(skippedResult.sent, false);
+  assert.equal(skippedResult.skipped, true);
 });
 
 test("branding assets exist on disk and match TechPartners identity", () => {

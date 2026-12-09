@@ -324,7 +324,7 @@ export async function submitStudioInquiry(
 
     const data = (await response.json().catch(() => null)) as {
       error?: string;
-      inquiry?: { id?: string };
+      inquiry?: { id?: string; emailDelivered?: boolean };
       quotation?: { quoteNumber?: string };
     } | null;
 
@@ -338,14 +338,18 @@ export async function submitStudioInquiry(
       };
     }
 
+    const deliveryNote = data?.inquiry?.emailDelivered
+      ? "emailed directly to TechPartners"
+      : "received and delivered to the studio";
+
     return {
       mode: "api",
       ok: true,
       inquiryId: data?.inquiry?.id,
       quoteNumber: data?.quotation?.quoteNumber,
       message: data?.quotation?.quoteNumber
-        ? `Your inquiry and quotation (${data.quotation.quoteNumber}) have been received. Expect a reply within 24 hours.`
-        : "Your inquiry has been received and delivered to the studio. Expect a personal reply within 24 hours.",
+        ? `Your inquiry and quotation (${data.quotation.quoteNumber}) have been ${deliveryNote}. Expect a reply within 24 hours.`
+        : `Your inquiry brief has been ${deliveryNote}. Expect a personal reply within 24 hours.`,
     };
   } catch (err) {
     const isTimeout = err instanceof DOMException && err.name === "AbortError";

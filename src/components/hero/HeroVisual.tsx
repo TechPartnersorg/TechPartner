@@ -95,7 +95,7 @@ export function HeroVisual() {
   return (
     <div
       ref={cardRef}
-      className="relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[var(--border-strong)] bg-gradient-to-br from-[var(--background-secondary)] via-[var(--background-elevated)] to-[var(--surface-secondary)] p-4 shadow-[var(--shadow-elevated)] will-change-transform sm:rounded-[1.85rem] sm:p-6 lg:p-7"
+      className="relative flex w-full min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[var(--border-strong)] bg-gradient-to-br from-[var(--background-secondary)] via-[var(--background-elevated)] to-[var(--surface-secondary)] p-3.5 shadow-[var(--shadow-elevated)] will-change-transform sm:rounded-[1.85rem] sm:p-6 lg:p-7"
       aria-label="Interactive website showroom preview"
     >
       {/* Interactive Cyan Pointer Spotlight */}
@@ -110,8 +110,8 @@ export function HeroVisual() {
       />
 
       {/* Top Showroom Chrome Bar */}
-      <div className="relative flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="relative flex min-w-0 flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <BrandLogo variant="compact" size="sm" />
           <span className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
             Digital Showroom
@@ -132,16 +132,16 @@ export function HeroVisual() {
       </div>
 
       {/* Layered Browser Stage */}
-      <div className="relative mt-4 sm:mt-5">
+      <div className="relative mt-4 w-full min-w-0 sm:mt-5">
         <div
           aria-hidden="true"
           className="hidden sm:block sm:absolute sm:-right-1.5 sm:-top-1.5 sm:bottom-2 sm:left-2 sm:rounded-[1.35rem] sm:border sm:border-[var(--border)] sm:bg-[var(--surface-secondary)]/55"
         />
 
-        <div className="relative overflow-hidden rounded-[1.1rem] border border-[var(--border-strong)] bg-[var(--background)] shadow-2xl sm:rounded-[1.25rem]">
+        <div className="relative w-full min-w-0 overflow-hidden rounded-[1.1rem] border border-[var(--border-strong)] bg-[var(--background)] shadow-2xl sm:rounded-[1.25rem]">
           {/* Minimal Browser Top Chrome */}
-          <div className="flex min-h-10 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4">
-            <div className="hidden items-center gap-1.5 min-[380px]:flex" aria-hidden="true">
+          <div className="flex min-h-10 min-w-0 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:px-4">
+            <div className="hidden shrink-0 items-center gap-1.5 min-[380px]:flex" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-[var(--muted-subtle)]" />
               <span className="h-2 w-2 rounded-full bg-[var(--accent-secondary)]" />
               <span className="h-2 w-2 rounded-full bg-[var(--accent-strong)] shadow-[0_0_8px_var(--glow-cyan)]" />
@@ -190,7 +190,7 @@ export function HeroVisual() {
 
       {/* Interactive Edition Switcher Tabs */}
       <div
-        className={`relative mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-5 ${
+        className={`relative mt-4 grid w-full min-w-0 grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-5 ${
           featured.length >= 4
             ? "xl:grid-cols-4"
             : featured.length === 3
@@ -205,16 +205,16 @@ export function HeroVisual() {
               key={site.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`group relative flex min-h-12 flex-col items-start justify-center rounded-xl border px-3 py-2 text-left transition-all ${
+              className={`group relative flex min-h-12 w-full min-w-0 flex-col items-start justify-center overflow-hidden rounded-xl border px-2.5 py-2 text-left transition-all sm:px-3 ${
                 isSelected
                   ? "border-[var(--border-accent)] bg-[var(--background-elevated)] shadow-[0_0_18px_-6px_var(--glow-neon)]"
                   : "border-[var(--border)] bg-[var(--surface)]/70 hover:border-[var(--border-strong)]"
               }`}
             >
-              <span className="font-mono text-[10px] text-[var(--accent-strong)]">
+              <span className="block w-full truncate font-mono text-[10px] text-[var(--accent-strong)]">
                 0{idx + 1} · {site.categoryLabel}
               </span>
-              <span className="mt-0.5 w-full truncate text-xs font-semibold text-[var(--foreground)]">
+              <span className="mt-0.5 block w-full truncate text-xs font-semibold text-[var(--foreground)]">
                 {site.name}
               </span>
             </button>

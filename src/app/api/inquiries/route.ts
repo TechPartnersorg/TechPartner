@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { sendInquiryEmail } from "@/lib/email";
 import { enforcePublicRateLimit } from "@/lib/http";
 import {
   calculateAuthoritativeQuote,
@@ -127,13 +128,36 @@ export async function POST(request: Request) {
     }
   }
 
+  const sourcePath = sanitizePlainText(body.sourcePath, 160);
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
   const createdAt = new Date().toISOString();
   const inquiryId = `TP-INQ-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 
+  const emailResult = await sendInquiryEmail({
+    inquiryId,
+    createdAt,
+    name,
+    email,
+    phone,
+    projectType,
+    budgetRange,
+    categoryName,
+    websiteName,
+    packageName,
+    technologyPreferences,
+    message,
+    sourcePath: sourcePath || undefined,
+    quotation: quoteSummary,
+  });
+
+  if (emailResult.error) {
+    console.warn("[techpartners] Resend inquiry email failed:", emailResult.error);
+  }
+
+  let webhookDelivered = false;
   if (webhookUrl) {
     try {
-      await fetch(webhookUrl, {
+      const hookRes = await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -149,12 +173,25 @@ export async function POST(request: Request) {
           packageName,
           technologyPreferences,
           message,
+          sourcePath: sourcePath || undefined,
           quotation: quoteSummary,
         }),
       });
+      webhookDelivered = hookRes.ok;
     } catch (err) {
       console.warn("[techpartners] Optional inquiry webhook dispatch failed:", err);
     }
+  }
+
+  // If Resend is configured cleanly but delivery failed (and no webhook backup succeeded), notify client visibly
+  if (!emailResult.skipped && !emailResult.sent && !webhookDelivered) {
+    return NextResponse.json(
+      {
+        error:
+          "Email notification could not be delivered right now. Please use WhatsApp or direct Email below.",
+      },
+      { status: 502 }
+    );
   }
 
   return NextResponse.json(
@@ -163,6 +200,7 @@ export async function POST(request: Request) {
         id: inquiryId,
         status: "received",
         createdAt,
+        emailDelivered: emailResult.sent,
       },
       quotation: quoteSummary,
     },
