@@ -58,7 +58,9 @@ export function WebsiteGrid({
 
   return (
     <GsapStaggerGrid
-      className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+      className={`grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7 ${
+        websites.length === 2 ? "" : "lg:grid-cols-3"
+      }`}
       stagger={0.05}
       once
     >

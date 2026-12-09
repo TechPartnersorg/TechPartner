@@ -71,7 +71,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "business-websites",
       "maintenance",
     ],
-    relatedWebsiteSlugs: ["meridian-advisory", "monolith-launchpad"],
+    relatedWebsiteSlugs: ["advocates-management-application", "pj-essence"],
     relatedPostSlugs: [
       "custom-website-vs-ready-made-website",
       "how-much-does-an-ecommerce-website-cost",
@@ -136,7 +136,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "website-design",
       "maintenance",
     ],
-    relatedWebsiteSlugs: ["aureus-flagship", "meridian-advisory"],
+    relatedWebsiteSlugs: ["advocates-management-application", "pj-essence"],
     relatedPostSlugs: [
       "website-development-cost-in-india",
       "custom-website-vs-ready-made-website",
@@ -196,7 +196,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "website-development",
       "landing-pages",
     ],
-    relatedWebsiteSlugs: ["aurelia-dining", "maison-elan"],
+    relatedWebsiteSlugs: ["advocates-management-application", "pj-essence"],
     relatedPostSlugs: [
       "website-development-cost-in-india",
       "react-vs-nextjs-for-business-websites",
@@ -251,7 +251,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "3d-interactive-websites",
       "web-applications",
     ],
-    relatedWebsiteSlugs: ["vespera-cloud", "kinetix-portfolio"],
+    relatedWebsiteSlugs: ["advocates-management-application"],
     relatedPostSlugs: [
       "benefits-of-custom-web-application-development",
       "custom-website-vs-ready-made-website",
@@ -311,7 +311,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "api-integration",
       "maintenance",
     ],
-    relatedWebsiteSlugs: ["maison-elan", "aurelia-dining"],
+    relatedWebsiteSlugs: ["pj-essence"],
     relatedPostSlugs: [
       "how-payment-gateway-integration-works",
       "website-development-cost-in-india",
@@ -367,7 +367,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "api-integration",
       "website-development",
     ],
-    relatedWebsiteSlugs: ["vespera-cloud", "meridian-advisory"],
+    relatedWebsiteSlugs: ["advocates-management-application"],
     relatedPostSlugs: [
       "how-ai-integration-can-improve-business-applications",
       "react-vs-nextjs-for-business-websites",
@@ -422,7 +422,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "landing-pages",
       "website-design",
     ],
-    relatedWebsiteSlugs: ["meridian-advisory", "solis-residences"],
+    relatedWebsiteSlugs: ["pj-essence", "advocates-management-application"],
     relatedPostSlugs: [
       "website-development-cost-in-india",
       "custom-website-vs-ready-made-website",
@@ -483,7 +483,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "website-development",
       "api-integration",
     ],
-    relatedWebsiteSlugs: ["vespera-cloud", "aureus-flagship"],
+    relatedWebsiteSlugs: ["advocates-management-application"],
     relatedPostSlugs: [
       "website-development-cost-in-india",
       "how-to-choose-the-right-website-development-company",
@@ -540,7 +540,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedServiceSlugs: ["api-integration", "ecommerce", "web-applications"],
-    relatedWebsiteSlugs: ["maison-elan", "aether-summit"],
+    relatedWebsiteSlugs: ["pj-essence", "advocates-management-application"],
     relatedPostSlugs: [
       "how-much-does-an-ecommerce-website-cost",
       "benefits-of-custom-web-application-development",
@@ -600,7 +600,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "web-applications",
       "website-development",
     ],
-    relatedWebsiteSlugs: ["vespera-cloud", "monolith-launchpad"],
+    relatedWebsiteSlugs: ["advocates-management-application"],
     relatedPostSlugs: [
       "benefits-of-custom-web-application-development",
       "how-payment-gateway-integration-works",

@@ -6,6 +6,7 @@ import {
 } from "@/data/catalog";
 import { WEBSITE_CATEGORIES } from "@/data/categories";
 import { WEBSITES } from "@/data/websites";
+import { getFeaturedWebsites } from "@/lib/catalog";
 import type { PricingCatalogContext } from "@/lib/pricing-engine";
 
 export function getPricingCatalogContext(): PricingCatalogContext {
@@ -36,7 +37,7 @@ export async function loadPublicCatalogBundle() {
 }
 
 export async function loadFeaturedWebsites() {
-  return WEBSITES.filter((site) => site.featured && site.isActive !== false);
+  return getFeaturedWebsites(WEBSITES);
 }
 
 export async function loadWebsiteDetails(slug: string) {

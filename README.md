@@ -13,7 +13,7 @@ npm install
 2. Copy environment variables if needed (`.env.example` -> `.env.local`):
 
 ```bash
-NEXT_PUBLIC_CONTACT_EMAIL=techpartners.support@gmail.com
+NEXT_PUBLIC_CONTACT_EMAIL=techpartner.support@gmail.com
 NEXT_PUBLIC_WHATSAPP_NUMBER=917092264160
 ```
 

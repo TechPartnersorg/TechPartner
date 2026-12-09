@@ -29,7 +29,7 @@ import {
   PricingValidationError,
 } from "@/lib/pricing-engine";
 import { getPricingCatalogContext } from "@/lib/server-data";
-import type { CategorySlug } from "@/types/studio";
+import type { CategorySlug, Website } from "@/types/studio";
 
 const EXPECTED_CATEGORY_PRICING: Record<
   CategorySlug,
@@ -98,17 +98,61 @@ test("all 19 categories and 57 package prices match specification", () => {
   }
 });
 
-test("websites catalog derives pricing from central category definitions", () => {
-  assert.equal(WEBSITES.length, 10);
-  for (const site of WEBSITES) {
-    const cat = CATEGORY_MAP[site.category];
-    assert.equal(site.price, cat.pricing.basic);
-    assert.equal(site.pricingTier, getPricingTierForPrice(site.price));
-    assert.equal(site.packages.length, 3);
-    assert.equal(site.packages[0].price, cat.pricing.basic);
-    assert.equal(site.packages[1].price, cat.pricing.professional);
-    assert.equal(site.packages[2].price, cat.pricing.premium);
-  }
+test("websites catalog includes only user projects and supports custom app showcases", () => {
+  assert.equal(WEBSITES.length, 3);
+
+  const pricedWebsites = WEBSITES.filter((site) => site.price !== null);
+  assert.equal(pricedWebsites.length, 0);
+
+  const advocateApp = WEBSITES.find(
+    (site) => site.slug === "advocates-management-application"
+  );
+  assert.ok(advocateApp, "Advocates Management Application should exist in WEBSITES");
+  assert.equal(advocateApp.categoryLabel, "Legal Technology / Advocate Management");
+  assert.equal(advocateApp.price, null);
+  assert.equal(advocateApp.notForSale, undefined);
+  assert.equal(advocateApp.pricingTier, "custom");
+  assert.equal(advocateApp.packages.length, 0);
+  assert.equal(advocateApp.demoUrl, undefined);
+  assert.equal(advocateApp.featured, true);
+  assert.equal(advocateApp.gallery.length, 15);
+  assert.ok((advocateApp.applicationModules?.length ?? 0) >= 6);
+  assert.ok((advocateApp.keyBenefits?.length ?? 0) >= 4);
+
+  const pjEssence = WEBSITES.find((site) => site.slug === "pj-essence");
+  assert.ok(pjEssence, "PJ Essence progress showcase should exist in WEBSITES");
+  assert.equal(pjEssence.notForSale, true);
+  assert.equal(pjEssence.saleStatus, "in_progress");
+  assert.equal(pjEssence.featured, true);
+  assert.equal(pjEssence.availability, "Active Client Build · In Progress");
+  assert.equal(pjEssence.price, null);
+  assert.equal(pjEssence.packages.length, 0);
+  assert.equal(pjEssence.demoUrl, undefined);
+  assert.equal(pjEssence.gallery.length, 6);
+  assert.ok((pjEssence.applicationModules?.length ?? 0) >= 4);
+  assert.ok((pjEssence.keyBenefits?.length ?? 0) >= 4);
+
+  const vigneshPortfolio = WEBSITES.find(
+    (site) => site.slug === "vignesh-career-portfolio"
+  );
+  assert.ok(
+    vigneshPortfolio,
+    "Vignesh S Engineering Portfolio should exist in WEBSITES"
+  );
+  assert.equal(vigneshPortfolio.category, "portfolio");
+  assert.equal(vigneshPortfolio.notForSale, true);
+  assert.equal(vigneshPortfolio.saleStatus, "sold");
+  assert.equal(vigneshPortfolio.featured, true);
+  assert.equal(vigneshPortfolio.availability, "Sold · Delivered Portfolio");
+  assert.equal(vigneshPortfolio.price, null);
+  assert.equal(vigneshPortfolio.packages.length, 0);
+  assert.equal(
+    vigneshPortfolio.demoUrl,
+    "https://vigneshsl.github.io/vigneshcareer/"
+  );
+  assert.equal(vigneshPortfolio.gallery.length, 4);
+  assert.ok((vigneshPortfolio.applicationModules?.length ?? 0) >= 4);
+  assert.ok((vigneshPortfolio.keyBenefits?.length ?? 0) >= 4);
 });
 
 test("add-ons, maintenance plans, and development models match INR specs", () => {
@@ -135,39 +179,40 @@ test("filterAndSortWebsites handles spaces, accents, multi-word queries, special
     sort: "featured",
   });
   assert.equal(saasResults.length, 1);
-  assert.equal(saasResults[0].slug, "vespera-cloud");
+  assert.equal(saasResults[0].slug, "advocates-management-application");
 
-  // Accent-insensitive & punctuation-insensitive search
-  const elanResults = filterAndSortWebsites(WEBSITES, {
-    query: "maison elan",
+  // Spacing & case-insensitive search
+  const pjResults = filterAndSortWebsites(WEBSITES, {
+    query: "  pj   essence ",
     category: "all",
     technology: "all",
     pricing: "all",
     sort: "featured",
   });
-  assert.equal(elanResults.length, 1);
-  assert.equal(elanResults[0].slug, "maison-elan");
+  assert.equal(pjResults.length, 1);
+  assert.equal(pjResults[0].slug, "pj-essence");
 
   // Multi-word non-contiguous query across title + category
   const multiWord = filterAndSortWebsites(WEBSITES, {
-    query: "aurelia   restaurant",
+    query: "pj   perfumery",
     category: "all",
     technology: "all",
     pricing: "all",
     sort: "featured",
   });
   assert.equal(multiWord.length, 1);
-  assert.equal(multiWord[0].slug, "aurelia-dining");
+  assert.equal(multiWord[0].slug, "pj-essence");
 
   // Special characters safely handled
   const specialChars = filterAndSortWebsites(WEBSITES, {
-    query: "next.js / tailwind!?",
+    query: "client / portal!?",
     category: "all",
     technology: "all",
     pricing: "all",
     sort: "featured",
   });
-  assert.equal(specialChars.length, 10);
+  assert.equal(specialChars.length, 1);
+  assert.equal(specialChars[0].slug, "advocates-management-application");
 
   // Empty results cleanly returned
   const noMatch = filterAndSortWebsites(WEBSITES, {
@@ -179,15 +224,47 @@ test("filterAndSortWebsites handles spaces, accents, multi-word queries, special
   });
   assert.equal(noMatch.length, 0);
 
-  const priceAsc = filterAndSortWebsites(WEBSITES, {
-    query: "",
+  const priceAsc = filterAndSortWebsites(
+    [
+      ...WEBSITES,
+      {
+        ...WEBSITES[0],
+        id: "sample-priced",
+        slug: "sample-priced",
+        price: 5000,
+        pricingTier: "under-15k",
+      },
+    ],
+    {
+      query: "",
+      category: "all",
+      technology: "all",
+      pricing: "all",
+      sort: "price-asc",
+    }
+  );
+  assert.equal(priceAsc[0].price, 5000);
+  assert.equal(priceAsc[priceAsc.length - 1].price, null);
+
+  const advocateSearch = filterAndSortWebsites(WEBSITES, {
+    query: "legal advocate",
     category: "all",
     technology: "all",
     pricing: "all",
-    sort: "price-asc",
+    sort: "featured",
   });
-  assert.equal(priceAsc[0].price, 5000);
-  assert.equal(priceAsc[priceAsc.length - 1].price, 30000);
+  assert.equal(advocateSearch.length, 1);
+  assert.equal(advocateSearch[0].slug, "advocates-management-application");
+
+  const vigneshSearch = filterAndSortWebsites(WEBSITES, {
+    query: "vignesh portfolio",
+    category: "portfolio",
+    technology: "all",
+    pricing: "all",
+    sort: "featured",
+  });
+  assert.equal(vigneshSearch.length, 1);
+  assert.equal(vigneshSearch[0].slug, "vignesh-career-portfolio");
 });
 
 test("resolveInquiryContext validates inputs and prevents arbitrary query spoofing", () => {
@@ -221,7 +298,43 @@ test("resolveInquiryContext validates inputs and prevents arbitrary query spoofi
   assert.equal(spoofedContext.initialValues.categorySlug, "");
   assert.equal(spoofedContext.initialValues.packageName, "");
   assert.equal(spoofedContext.initialValues.projectType, "Custom Website Development");
+  assert.equal(spoofedContext.initialValues.budget, "₹15,000 – ₹45,000");
   assert.equal(spoofedContext.initialValues.message, "");
+
+  const advocateContext = resolveInquiryContext({
+    website: "advocates-management-application",
+  });
+  assert.equal(
+    advocateContext.initialValues.websiteSlug,
+    "Advocates Management Application"
+  );
+  assert.equal(advocateContext.initialValues.projectType, "Web & Mobile Applications");
+  assert.equal(advocateContext.initialValues.budget, "Let's discuss scope");
+  assert.equal(advocateContext.initialValues.estimatedTotal, undefined);
+
+  const pjEssenceContext = resolveInquiryContext({
+    website: "pj-essence",
+  });
+  assert.equal(pjEssenceContext.initialValues.websiteSlug, "PJ Essence");
+  assert.equal(pjEssenceContext.initialValues.projectType, "E-commerce Storefront");
+  assert.equal(pjEssenceContext.initialValues.budget, "Let's discuss scope");
+  assert.equal(pjEssenceContext.initialValues.estimatedTotal, undefined);
+  assert.ok(pjEssenceContext.initialValues.message.includes("progress showcase"));
+
+  const vigneshContext = resolveInquiryContext({
+    website: "vignesh-career-portfolio",
+  });
+  assert.equal(
+    vigneshContext.initialValues.websiteSlug,
+    "Vignesh S — Engineering Portfolio"
+  );
+  assert.equal(
+    vigneshContext.initialValues.projectType,
+    "Custom Website Development"
+  );
+  assert.equal(vigneshContext.initialValues.budget, "Let's discuss scope");
+  assert.equal(vigneshContext.initialValues.estimatedTotal, undefined);
+  assert.ok(vigneshContext.initialValues.message.includes("case study"));
 });
 
 test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
@@ -249,7 +362,7 @@ test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
   assert.ok(wa.includes("text=Test%20inquiry"));
   assert.equal(formatWhatsAppDisplay("917092264160"), "+91 7092 26 4160");
   assert.equal(formatWhatsAppDisplay("7092264160"), "7092 26 4160");
-  assert.equal(studioConfig.contact.email, "techpartners.support@gmail.com");
+  assert.equal(studioConfig.contact.email, "techpartner.support@gmail.com");
   assert.equal(studioConfig.contact.whatsappNumber, "917092264160");
 
   const summary = formatInquirySummary({
@@ -317,10 +430,41 @@ test("dynamic pricing engine calculates custom, page-based, and deduplicated rea
   assert.equal(custom6.oneTimeTotal, 15000);
   assert.equal(custom6.recurringMonthlyTotal, 999);
 
+  const sampleReadyMadeSite: Website = {
+    ...WEBSITES[0],
+    id: "test-ready-made-store",
+    slug: "test-ready-made-store",
+    name: "Test Ready-Made Store",
+    category: "ecommerce",
+    categoryLabel: "E-commerce",
+    price: CATEGORY_MAP.ecommerce.pricing.basic,
+    pricingTier: getPricingTierForPrice(CATEGORY_MAP.ecommerce.pricing.basic),
+    packages: CATEGORY_MAP.ecommerce.packages,
+    technicalInventory: {
+      includedPages: 6,
+      frontendStack: ["Next.js", "React", "TypeScript"],
+      backendStack: ["Node.js"],
+      database: "PostgreSQL",
+      authentication: false,
+      adminFunctionality: false,
+      paymentIntegration: false,
+      whatsappIntegration: true,
+      apiIntegrations: [],
+      deploymentRequirements: "Node.js 20+",
+      includedServices: [],
+      optionalUpgrades: [],
+    },
+    featureInventory: [
+      { featureSlug: "product-management", status: "included" },
+      { featureSlug: "whatsapp-integration", status: "included" },
+      { featureSlug: "payment-gateway", status: "optional_upgrade" },
+    ],
+  };
+
   const readyMade = calculateAuthoritativeQuote(
     {
       projectMode: "ready_made",
-      websiteSlug: "maison-elan",
+      websiteSlug: "test-ready-made-store",
       requestedPages: 6,
       selectedFeatureSlugs: [
         "whatsapp-integration",
@@ -330,7 +474,10 @@ test("dynamic pricing engine calculates custom, page-based, and deduplicated rea
       maintenancePlanId: "maint-annual-essential",
       discountCode: "LAUNCH10",
     },
-    ctx
+    {
+      ...ctx,
+      websites: [sampleReadyMadeSite],
+    }
   );
   const whatsappItem = readyMade.lineItems.find(
     (item) => item.referenceId === "whatsapp-integration"
@@ -341,6 +488,18 @@ test("dynamic pricing engine calculates custom, page-based, and deduplicated rea
   assert.equal(readyMade.oneTimeDiscount, 3250);
   assert.equal(readyMade.oneTimeTotal, 29250);
   assert.equal(readyMade.recurringAnnualTotal, 9999);
+
+  assert.throws(
+    () =>
+      calculateAuthoritativeQuote(
+        {
+          projectMode: "ready_made",
+          websiteSlug: "maison-elan",
+        },
+        ctx
+      ),
+    PricingValidationError
+  );
 
   assert.throws(
     () =>

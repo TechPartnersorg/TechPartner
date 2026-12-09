@@ -88,7 +88,9 @@ export function filterAndSortWebsites(
           site.designConcept,
           site.mainFunctionality,
           ...site.technologies,
+          ...(site.capabilityTags ?? []),
           ...site.features,
+          ...(site.applicationModules?.map((mod) => `${mod.role} ${mod.title}`) ?? []),
         ].join(" ")
       );
 
@@ -135,7 +137,9 @@ export function getWebsiteBySlug(
 }
 
 export function getFeaturedWebsites(websites: Website[] = WEBSITES): Website[] {
-  return websites.filter((site) => site.featured && site.isActive !== false);
+  const active = websites.filter((site) => site.isActive !== false);
+  const featured = active.filter((site) => site.featured);
+  return featured.length > 0 ? featured : active;
 }
 
 export function getRelatedWebsites(

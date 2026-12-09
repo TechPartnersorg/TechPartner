@@ -24,7 +24,7 @@ export function normalizeSiteUrl(
 
 const rawEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
-  "techpartners.support@gmail.com";
+  "techpartner.support@gmail.com";
 const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917092264160").replace(
   /\D/g,
   ""

@@ -17,22 +17,30 @@ export function FeaturedWebsites() {
             <>
               Featured{" "}
               <span className="font-semibold metallic-accent-text">
-                Ready-Made
+                Studio
               </span>{" "}
-              Websites
+              Projects
             </>
           }
-          description="Production-engineered digital products designed for immediate deployment or custom brand adaptation."
+          description="Real-world client platforms and active builds engineered for clarity, performance, and custom adaptation."
           action={
             <StudioButton href="/websites" variant="outline" size="md">
-              <span>Browse All Websites</span>
+              <span>Browse All Projects</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </StudioButton>
           }
         />
 
         <GsapStaggerGrid
-          className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className={`mt-8 grid gap-5 sm:mt-10 ${
+            featured.length >= 4
+              ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              : featured.length === 3
+                ? "sm:grid-cols-2 lg:grid-cols-3"
+                : featured.length === 2
+                  ? "sm:grid-cols-2"
+                  : "max-w-md"
+          }`}
           stagger={0.07}
         >
           {featured.map((website) => (

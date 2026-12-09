@@ -27,7 +27,9 @@ export type PricingTier = "under-15k" | "15k-25k" | "above-25k" | "custom";
 export type WebsiteAvailability =
   | "Ready to Deploy"
   | "Available for Customization"
-  | "Bespoke Commission";
+  | "Bespoke Commission"
+  | "Active Client Build · In Progress"
+  | "Sold · Delivered Portfolio";
 
 export type FeatureCategory = "business" | "integration" | "technical" | "content";
 export type PricingModel =
@@ -48,6 +50,22 @@ export type WebsiteGalleryShot = {
   src: string;
   alt: string;
   caption: string;
+  width?: number;
+  height?: number;
+  moduleGroup?: string;
+};
+
+export type WebsiteBenefit = {
+  title: string;
+  description: string;
+};
+
+export type WebsiteApplicationModule = {
+  id: string;
+  title: string;
+  role: string;
+  description: string;
+  screenshotId: string;
 };
 
 export type PackageOption = {
@@ -115,11 +133,14 @@ export type Website = {
   gallery: WebsiteGalleryShot[];
   demoUrl?: string;
   technologies: string[];
+  capabilityTags?: string[];
   features: string[];
   packages: PackageOption[];
   price: number | null;
   pricingTier: PricingTier;
   availability: WebsiteAvailability;
+  notForSale?: boolean;
+  saleStatus?: "in_progress" | "sold";
   featured?: boolean;
   isActive?: boolean;
   releaseDate: string;
@@ -128,6 +149,8 @@ export type Website = {
     responsiveness: string;
     deliveryFormat: string;
   };
+  keyBenefits?: WebsiteBenefit[];
+  applicationModules?: WebsiteApplicationModule[];
   technicalInventory?: WebsiteTechnicalInventory;
   featureInventory?: WebsiteFeatureInventoryItem[];
 };

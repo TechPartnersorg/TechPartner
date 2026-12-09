@@ -238,7 +238,9 @@ export function WebsiteCatalogClient({
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="accent">Digital Showroom Catalog</Badge>
                   <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">
-                    {activeWebsiteCount} Live Editions · {categories.length} Industries
+                    {activeWebsiteCount} Live{" "}
+                    {activeWebsiteCount === 1 ? "Project" : "Projects"} ·{" "}
+                    {categories.length} Industries
                   </span>
                 </div>
               </Reveal>

@@ -75,7 +75,7 @@ export function ContactClient() {
     const modeParam = searchParams.get("mode");
     const hasPricingParams = Boolean(
       modeParam ||
-        websiteSlug ||
+        (websiteSlug && context.matchedWebsite?.price !== null) ||
         searchParams.get("addons") ||
         searchParams.get("pages") ||
         searchParams.get("complexity") ||
@@ -117,7 +117,7 @@ export function ContactClient() {
       maintenancePlanId: searchParams.get("maintenance") || null,
       discountCode: searchParams.get("discount") || null,
     };
-  }, [searchParams]);
+  }, [context.matchedWebsite?.price, searchParams]);
 
   return (
     <ContactForm

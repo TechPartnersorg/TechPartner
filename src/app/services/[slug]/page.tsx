@@ -250,10 +250,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="studio-section-title font-semibold text-[var(--foreground)]">
-                  Related Showroom Editions
+                  Related Showroom Projects
                 </h2>
                 <p className="mt-1.5 text-xs text-[var(--muted)] sm:text-sm">
-                  Ready-made examples you can deploy directly or customize for your brand.
+                  Live engineering showcases and platforms tailored to your goals.
                 </p>
               </div>
               <Link

@@ -1,917 +1,680 @@
-import { getPricingTierForPrice } from "@/lib/format";
-import type {
-  CategorySlug,
-  PackageOption,
-  Website,
-  WebsiteFeatureInventoryItem,
-  WebsiteTechnicalInventory,
-} from "@/types/studio";
-import { CATEGORY_MAP } from "./categories";
-
-function packagesFor(prefix: string, category: CategorySlug): PackageOption[] {
-  return CATEGORY_MAP[category].packages.map((pkg) => ({
-    ...pkg,
-    id: `${prefix}-${pkg.id}`,
-  }));
-}
-
-function defaultFeatureInventory(
-  includedSlugs: string[],
-  upgradeSlugs: string[]
-): WebsiteFeatureInventoryItem[] {
-  return [
-    ...includedSlugs.map((featureSlug) => ({
-      featureSlug,
-      status: "included" as const,
-    })),
-    ...upgradeSlugs.map((featureSlug) => ({
-      featureSlug,
-      status: "optional_upgrade" as const,
-    })),
-  ];
-}
-
-function baseTechnicalInventory(
-  overrides: Partial<WebsiteTechnicalInventory>
-): WebsiteTechnicalInventory {
-  return {
-    includedPages: 4,
-    frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    backendStack: ["Node.js / Route Handlers (on integration)"],
-    database: "Optional (PostgreSQL / SQLite on upgrade)",
-    authentication: false,
-    adminFunctionality: false,
-    paymentIntegration: false,
-    whatsappIntegration: true,
-    apiIntegrations: ["Email / WhatsApp Direct Handoff"],
-    deploymentRequirements: "Vercel or Node.js 20+ hosting environment",
-    includedServices: [
-      "Responsive layout across mobile, tablet & desktop",
-      "SEO metadata & semantic HTML structure",
-      "Brand palette, logo & copy adaptation",
-    ],
-    optionalUpgrades: [
-      "Admin Dashboard",
-      "Payment Gateway Integration",
-      "Authentication",
-      "Database Integration",
-      "Additional Pages",
-    ],
-    ...overrides,
-  };
-}
+import type { Website } from "@/types/studio";
 
 export const WEBSITES: Website[] = [
   {
-    id: "aurelia-dining",
-    slug: "aurelia-dining",
-    name: "Aurelia Dining",
-    tagline: "Fine Dining & Tasting Menu Showcase",
-    category: "restaurant",
-    categoryLabel: "Restaurant",
-    shortDescription:
-      "An intimate charcoal-and-platinum gastronomy platform designed for chef-led fine-dining rooms, tasting menus, and private cellar reservations.",
-    description:
-      "Aurelia Dining pairs editorial serif typography with moody monochrome framing so guests experience the calm of the dining room before ever opening the doors. Structured around seasonal tasting menus, sommelier pairing highlights, and private dining inquiries.",
-    purpose:
-      "Give independent fine-dining restaurants, chef's tables, and culinary sanctuaries a flagship digital home that elevates reservations and tasting menu storytelling.",
-    targetAudience:
-      "Fine-dining restaurants, boutique culinary concepts, tasting-menu venues, and hospitality groups.",
-    designConcept:
-      "Deep charcoal surfaces framed by crisp platinum hairlines, generous vertical breathing room, and tactile photography insets.",
-    mainFunctionality:
-      "Seasonal tasting menu browser, sommelier cellar highlight bands, private dining space showcase, and direct reservation/contact routing.",
-    image: "/images/websites/aurelia-dining-desktop.svg",
-    gallery: [
-      {
-        id: "aurelia-desktop",
-        label: "Desktop View",
-        viewport: "desktop",
-        src: "/images/websites/aurelia-dining-desktop.svg",
-        alt: "Aurelia Dining desktop hero layout in charcoal and platinum",
-        caption: "Full-bleed editorial tasting menu hero with clear reservation entry point.",
-      },
-      {
-        id: "aurelia-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/aurelia-dining-tablet.svg",
-        alt: "Aurelia Dining tablet responsive composition",
-        caption: "Balanced two-column tasting course grid adapted for tablet viewports.",
-      },
-      {
-        id: "aurelia-mobile",
-        label: "Mobile View",
-        viewport: "mobile",
-        src: "/images/websites/aurelia-dining-mobile.svg",
-        alt: "Aurelia Dining mobile layout preview",
-        caption: "Thumb-friendly reservation CTA and streamlined mobile tasting summary.",
-      },
-    ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    features: [
-      "Responsive desktop, tablet, and mobile layout",
-      "Modular tasting menu & wine pairing showcase",
-      "SEO-structured metadata & semantic HTML",
-      "Direct table booking & private dining inquiry CTA",
-      "Light & dark theme adaptability",
-    ],
-    packages: packagesFor("aurelia", "restaurant"),
-    price: CATEGORY_MAP.restaurant.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.restaurant.pricing.basic),
-    availability: "Ready to Deploy",
-    featured: true,
-    isActive: true,
-    releaseDate: "2026-11-18",
-    highlights: {
-      architecture: "Next.js App Router + Modular Data Layer",
-      responsiveness: "320px to 1920px+ fluid grid",
-      deliveryFormat: "Source Repository or Turnkey Deployment",
-    },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 5,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-      backendStack: ["Static / Configurable Backend Ready"],
-      apiIntegrations: ["WhatsApp reservation handoff", "Email inquiry routing"],
-      optionalUpgrades: [
-        "Booking & Table Reservation System",
-        "Admin Menu & Pricing CMS",
-        "Pre-paid Dining Payment Gateway",
-        "Google Maps Location Embed",
-      ],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "booking-system",
-        "cms",
-        "admin-dashboard",
-        "payment-gateway",
-        "email-integration",
-        "google-maps",
-        "database-integration",
-      ]
-    ),
-  },
-  {
-    id: "solis-residences",
-    slug: "solis-residences",
-    name: "Solis Architectural Residences",
-    tagline: "Luxury Real Estate & Estate Dossier",
-    category: "real-estate",
-    categoryLabel: "Real Estate",
-    shortDescription:
-      "Pure white and architectural graphite showcase crafted for boutique property developments, coastal villas, and private estates.",
-    description:
-      "Solis Residences presents architectural developments with the quiet authority of a print monograph. Property specifications, spatial galleries, floorplan chapters, and private viewing requests flow seamlessly across devices.",
-    purpose:
-      "Elevate real estate developments and luxury property listings above standard brokerage grids with museum-grade architectural storytelling.",
-    targetAudience:
-      "Architectural developers, boutique real estate agencies, luxury villa collections, and interior architecture firms.",
-    designConcept:
-      "Crisp white stone-like surfaces anchored by architectural graphite planes and platinum dividers.",
-    mainFunctionality:
-      "Multi-residence dossier showcase, architectural specification grids, neighborhood overview sections, and private viewing request routing.",
-    image: "/images/websites/solis-residences-desktop.svg",
-    gallery: [
-      {
-        id: "solis-desktop",
-        label: "Desktop View",
-        viewport: "desktop",
-        src: "/images/websites/solis-residences-desktop.svg",
-        alt: "Solis Residences desktop layout",
-        caption: "Editorial residence dossier hero pairing architectural massing with concise metrics.",
-      },
-      {
-        id: "solis-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/solis-residences-tablet.svg",
-        alt: "Solis Residences tablet layout",
-        caption: "Two-column villa comparison tuned for showroom iPads and client walkthroughs.",
-      },
-      {
-        id: "solis-mobile",
-        label: "Mobile View",
-        viewport: "mobile",
-        src: "/images/websites/solis-residences-mobile.svg",
-        alt: "Solis Residences mobile layout",
-        caption: "Crisp mobile residence cards with immediate private dossier request CTA.",
-      },
-    ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Motion"],
-    features: [
-      "GSAP scroll-paced architectural section reveals",
-      "Responsive multi-residence portfolio structure",
-      "SEO-ready property metadata",
-      "Private viewing & brochure inquiry workflow",
-    ],
-    packages: packagesFor("solis", "real-estate"),
-    price: CATEGORY_MAP["real-estate"].pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP["real-estate"].pricing.basic),
-    availability: "Ready to Deploy",
-    featured: true,
-    isActive: true,
-    releaseDate: "2026-11-24",
-    highlights: {
-      architecture: "Next.js App Router + GSAP ScrollTrigger",
-      responsiveness: "iPad Showroom & Mobile Ready",
-      deliveryFormat: "Source Code or Branded Turnkey Launch",
-    },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 6,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Motion"],
-      optionalUpgrades: [
-        "Advanced Property Search & Filters",
-        "Interactive Google Maps Locations",
-        "CRM Lead Syncing",
-        "Admin Property Listings Portal",
-      ],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "advanced-search",
-        "google-maps",
-        "crm-integration",
-        "admin-dashboard",
-        "database-integration",
-        "booking-system",
-      ]
-    ),
-  },
-  {
-    id: "vespera-cloud",
-    slug: "vespera-cloud",
-    name: "Vespera Cloud Platform",
-    tagline: "Architectural SaaS & Developer Platform",
+    id: "advocates-management-application",
+    slug: "advocates-management-application",
+    name: "Advocates Management Application",
+    tagline: "Legal Practice, Case Records & Multi-Role Portal Platform",
     category: "saas",
-    categoryLabel: "SaaS",
+    categoryLabel: "Legal Technology / Advocate Management",
     shortDescription:
-      "A technically authoritative SaaS product showcase with modular architecture visuals, dark charcoal clarity, and transparent tier presentation.",
+      "A professional digital platform designed for advocates and law firms to manage their daily legal activities, client information, case records, and office operations efficiently.",
     description:
-      "Built for engineering-led software companies that refuse generic bright-purple SaaS templates. Vespera Cloud communicates reliability and technical precision through structured grid geometry, subtle interactive schematics, and sharp feature hierarchy.",
+      "A professional digital platform designed for advocates and law firms to manage their daily legal activities, client information, case records, and office operations efficiently. Features dedicated Client, Advocate, and Admin portals with case tracking, document vaults, consultation scheduling, verification approvals, and platform analytics.",
     purpose:
-      "Help software founders present complex infrastructure, telemetry, or B2B tools with immediate executive credibility.",
+      "Unify daily legal practice operations — connecting clients seeking legal representation with verified advocates, structured case timelines, document repositories, and centralized administrative governance.",
     targetAudience:
-      "Developer tools, AI infrastructure startups, B2B SaaS platforms, and telemetry software teams.",
+      "Independent advocates, chambers, law firms, and legal practices managing client consultations, active court cases, documents, and internal operations.",
     designConcept:
-      "High-contrast charcoal glass panels accented by crisp smoke-silver schematics and white focal indicators.",
+      "Dual-theme (Dark and Light) executive web interface featuring persistent role sidebars, high-contrast status pills, timeline progress indicators, interactive trend charts, and clean form workflows.",
     mainFunctionality:
-      "Interactive product architecture showcase, structured pricing tier comparison, capability deep-dives, and demo/contact conversion paths.",
-    image: "/images/websites/vespera-cloud-desktop.svg",
+      "Role-based Client and Advocate registration, client case portfolio and document upload, advocate directory booking, advocate verification gate and consultation rate controls, structured case document folders, Bar Council approval workflows, case analytics, and system settings.",
+    image:
+      "/images/websites/advocates-management-application/01-landing-hero-dark.jpg",
     gallery: [
       {
-        id: "vespera-desktop",
-        label: "Desktop View",
+        id: "adv-landing-dark",
+        label: "Landing Page (Dark)",
         viewport: "desktop",
-        src: "/images/websites/vespera-cloud-desktop.svg",
-        alt: "Vespera Cloud desktop interface preview",
-        caption: "Telemetry schematic hero pairing system architecture with concise product positioning.",
+        moduleGroup: "Public & Onboarding",
+        width: 1024,
+        height: 535,
+        src: "/images/websites/advocates-management-application/01-landing-hero-dark.jpg",
+        alt: "Advocates Management Application dark mode landing hero showing legal platform stats and consultation CTAs",
+        caption:
+          "Public dark-theme hero introducing the legal workflow platform with Create Account, Instant Consult, and Login CTAs plus summary highlights.",
       },
       {
-        id: "vespera-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/vespera-cloud-tablet.svg",
-        alt: "Vespera Cloud tablet view",
-        caption: "Clean responsive grid adapting technical cards seamlessly at 1024px.",
-      },
-      {
-        id: "vespera-mobile",
-        label: "Mobile View",
+        id: "adv-register-portrait",
+        label: "Role Registration",
         viewport: "mobile",
-        src: "/images/websites/vespera-cloud-mobile.svg",
-        alt: "Vespera Cloud mobile view",
-        caption: "Focused single-column technical narrative and instant CTA.",
+        moduleGroup: "Public & Onboarding",
+        width: 792,
+        height: 982,
+        src: "/images/websites/advocates-management-application/02-role-registration-portrait.jpg",
+        alt: "Advocates Management Application registration form with Client and Advocate role selection toggle",
+        caption:
+          "Role-aware Create Account onboarding allowing sign-up as either a Client or an Advocate with phone and policy verification.",
+      },
+      {
+        id: "adv-landing-light",
+        label: "Landing Page (Light)",
+        viewport: "desktop",
+        moduleGroup: "Public & Onboarding",
+        width: 1024,
+        height: 537,
+        src: "/images/websites/advocates-management-application/03-landing-hero-light.jpg",
+        alt: "Advocates Management Application light mode landing hero with theme toggle switcher",
+        caption:
+          "Complete light-theme counterpart for the public entry experience toggled seamlessly from the top navigation bar.",
+      },
+      {
+        id: "adv-client-dashboard",
+        label: "Client Dashboard",
+        viewport: "desktop",
+        moduleGroup: "Client Portal",
+        width: 1024,
+        height: 529,
+        src: "/images/websites/advocates-management-application/04-client-dashboard.jpg",
+        alt: "Client portal overview dashboard displaying quick consultation actions, case timeline, and assigned advocate",
+        caption:
+          "Client Overview featuring quick actions (Book Consultation, Pay Invoice due indicator), Recent Case Activity timeline, and assigned advocate card.",
+      },
+      {
+        id: "adv-client-cases",
+        label: "Client My Cases",
+        viewport: "desktop",
+        moduleGroup: "Client Portal",
+        width: 1024,
+        height: 530,
+        src: "/images/websites/advocates-management-application/05-client-my-cases.jpg",
+        alt: "Client portal My Cases screen listing active legal matters with completion progress bars",
+        caption:
+          "Categorized case portfolio (Civil, Corporate, Labor) with Active, Pending, and Declined request tabs, advocate assignment, and timeline tracking.",
+      },
+      {
+        id: "adv-client-documents",
+        label: "Client Documents",
+        viewport: "desktop",
+        moduleGroup: "Client Portal",
+        width: 1024,
+        height: 531,
+        src: "/images/websites/advocates-management-application/06-client-documents.jpg",
+        alt: "Client portal document upload area and uploaded legal file cards with review status",
+        caption:
+          "Drag-and-drop legal document uploader (PDF/JPG/PNG up to 50MB) paired with searchable files showing Verified and Pending Review status badges.",
+      },
+      {
+        id: "adv-client-consultations",
+        label: "Book Consultations",
+        viewport: "desktop",
+        moduleGroup: "Client Portal",
+        width: 1024,
+        height: 533,
+        src: "/images/websites/advocates-management-application/07-client-consultations-booking.jpg",
+        alt: "Client portal advocate directory and consultation slot booking workspace",
+        caption:
+          "Searchable advocate directory showing specialty, ratings, experience, hourly INR rates, same-day availability, and time-slot selection panel.",
+      },
+      {
+        id: "adv-advocate-dashboard",
+        label: "Advocate Verification",
+        viewport: "desktop",
+        moduleGroup: "Advocate Portal",
+        width: 1024,
+        height: 524,
+        src: "/images/websites/advocates-management-application/08-advocate-verification-dashboard.jpg",
+        alt: "Advocate portal dashboard showing pending credential verification notice and practice KPIs",
+        caption:
+          "Advocate overview incorporating an account verification gate before public listing alongside active cases, hearings, messages, requests, and billing metrics.",
+      },
+      {
+        id: "adv-advocate-consultations",
+        label: "Advocate Consultations",
+        viewport: "desktop",
+        moduleGroup: "Advocate Portal",
+        width: 1024,
+        height: 530,
+        src: "/images/websites/advocates-management-application/09-advocate-consultations-earnings.jpg",
+        alt: "Advocate portal consultations screen with pending video/chat requests, booking toggle, and rate controls",
+        caption:
+          "Advocate consultation workflow with Video/Chat request Accept & Decline actions, booking availability toggle, configurable hourly rate, and session revenue.",
+      },
+      {
+        id: "adv-advocate-documents",
+        label: "Advocate Doc Vault",
+        viewport: "desktop",
+        moduleGroup: "Advocate Portal",
+        width: 1024,
+        height: 535,
+        src: "/images/websites/advocates-management-application/10-advocate-document-repository.png",
+        alt: "Advocate portal document management repository with folders sidebar and storage quota indicator",
+        caption:
+          "Advocate Document Management vault organized by folder (Case Filings, Evidence Files, Legal Templates) with search and storage usage indicator.",
+      },
+      {
+        id: "adv-admin-dashboard",
+        label: "Admin Dashboard",
+        viewport: "desktop",
+        moduleGroup: "Admin Portal",
+        width: 1024,
+        height: 538,
+        src: "/images/websites/advocates-management-application/11-admin-dashboard-overview.jpg",
+        alt: "Admin portal dashboard showing active advocate metrics, donut charts, system pulse, and live audit feed",
+        caption:
+          "Admin portal overview uniting advocate status donut distribution, System Pulse live court indicators, and Real-time System Audit Feed.",
+      },
+      {
+        id: "adv-admin-approvals",
+        label: "Advocate Approvals",
+        viewport: "desktop",
+        moduleGroup: "Admin Portal",
+        width: 1024,
+        height: 536,
+        src: "/images/websites/advocates-management-application/12-admin-advocate-approvals.jpg",
+        alt: "Admin portal pending advocate applications queue displaying Bar Council ID and court details",
+        caption:
+          "Approval & Control queue displaying applicant specialty, experience, Bar Council ID, court level, application date, and Approve/Reject actions.",
+      },
+      {
+        id: "adv-admin-reports",
+        label: "Reports & Analytics",
+        viewport: "desktop",
+        moduleGroup: "Admin Portal",
+        width: 1024,
+        height: 541,
+        src: "/images/websites/advocates-management-application/13-admin-reports-analytics.png",
+        alt: "Admin portal reports and analytics dashboard showing case resolution percentages and export report button",
+        caption:
+          "Platform KPI summary (Total, Active, Resolved with success rate, Pending, Instant Consults) alongside exportable Monthly Case Statistics.",
+      },
+      {
+        id: "adv-admin-case-trends",
+        label: "Case Trend Charts",
+        viewport: "desktop",
+        moduleGroup: "Admin Portal",
+        width: 1024,
+        height: 536,
+        src: "/images/websites/advocates-management-application/14-admin-case-trends-chart.jpg",
+        alt: "Admin portal interactive monthly multi-series case status trend line chart",
+        caption:
+          "Interactive monthly analytics view charting Active, In Progress, Completed, Rejected, and Failed cases across timeframes.",
+      },
+      {
+        id: "adv-admin-settings",
+        label: "System Settings",
+        viewport: "desktop",
+        moduleGroup: "Admin Portal",
+        width: 1024,
+        height: 538,
+        src: "/images/websites/advocates-management-application/15-admin-system-settings.jpg",
+        alt: "Admin portal system settings form covering general identity, IST timezone, and maintenance mode",
+        caption:
+          "Multi-tab System Settings panel covering branding fields, default language, IST timezone, and platform-wide Maintenance Mode toggle.",
       },
     ],
     demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    features: [
-      "Interactive schematic visual stage",
-      "Modular pricing & feature comparison layout",
-      "System-aware Light & Dark theme support",
-      "Clean API integration ready inquiry form",
-      "Accessibility & keyboard-navigable controls",
+    technologies: [],
+    capabilityTags: [
+      "Client Portal",
+      "Advocate Portal",
+      "Admin Analytics",
+      "Dark & Light UI",
     ],
-    packages: packagesFor("vespera", "saas"),
-    price: CATEGORY_MAP.saas.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.saas.pricing.basic),
+    features: [
+      "Dual-theme (Dark & Light) public landing page & navigation",
+      "Client and Advocate role-based account registration onboarding",
+      "Client dashboard with quick consultation & invoice status actions",
+      "Case portfolio tracking with Civil, Corporate & Labor status bars",
+      "Client drag-and-drop document upload with verification states",
+      "Searchable advocate directory with consultation slot booking",
+      "Advocate verification gate prior to client directory listing",
+      "Advocate consultation requests, availability toggle & hourly rate control",
+      "Advocate document repository with organized folders & storage quota",
+      "Admin Bar Council ID & court-level advocate approval queue",
+      "Admin realtime audit feed, case trend charts & report export",
+      "Platform system settings with IST timezone & maintenance mode switch",
+    ],
+    keyBenefits: [
+      {
+        title: "Three Role-Tailored Portals",
+        description:
+          "Dedicated workspace interfaces for Clients, Advocates, and Platform Administrators ensure each user sees only relevant legal workflows and controls.",
+      },
+      {
+        title: "Transparent Case & Timeline Tracking",
+        description:
+          "Clients monitor active requests, consultation progress, court filing milestones, and advocate assignments from structured portfolio cards.",
+      },
+      {
+        title: "Verified Onboarding & Document Vaults",
+        description:
+          "Pending advocates pass credential and Bar Council ID checks before listing, while both sides manage categorized legal files safely.",
+      },
+      {
+        title: "Live Operations & Reporting Visibility",
+        description:
+          "Administrators supervise system pulse metrics, approval queues, monthly case outcome trends, and maintenance controls in real time.",
+      },
+    ],
+    applicationModules: [
+      {
+        id: "mod-onboarding-theme",
+        title: "Public Entry & Role-Based Registration",
+        role: "Public & Onboarding",
+        description:
+          "Dark and light landing interface with Instant Consult entry and dual Client/Advocate registration onboarding.",
+        screenshotId: "adv-register-portrait",
+      },
+      {
+        id: "mod-client-cases",
+        title: "Client Overview & Case Portfolio",
+        role: "Client Portal",
+        description:
+          "Tracks active matters, pending/declined requests, advocate assignments, invoice status, and milestone timelines.",
+        screenshotId: "adv-client-cases",
+      },
+      {
+        id: "mod-client-consultations",
+        title: "Advocate Directory & Slot Scheduling",
+        role: "Client Portal",
+        description:
+          "Search advocates by specialty or name, compare experience and hourly rates, and book available consultation slots.",
+        screenshotId: "adv-client-consultations",
+      },
+      {
+        id: "mod-document-vaults",
+        title: "Dual Legal Document Repositories",
+        role: "Client & Advocate Portals",
+        description:
+          "Client PDF/image file upload with verification states paired with an advocate folder vault (Case Filings, Evidence, Templates) and storage meter.",
+        screenshotId: "adv-advocate-documents",
+      },
+      {
+        id: "mod-advocate-practice",
+        title: "Advocate Verification, Bookings & Earnings",
+        role: "Advocate Portal",
+        description:
+          "Verification-gated advocate dashboard alongside consultation request approvals (Video/Chat), booking availability toggle, and rate controls.",
+        screenshotId: "adv-advocate-consultations",
+      },
+      {
+        id: "mod-admin-approvals",
+        title: "Bar Council Approval & Governance Queue",
+        role: "Admin Portal",
+        description:
+          "Administrators verify advocate credentials, Bar Council IDs, practice areas, and court levels with one-click Approve or Reject controls.",
+        screenshotId: "adv-admin-approvals",
+      },
+      {
+        id: "mod-admin-analytics",
+        title: "Realtime Audit Feed & Case Trend Analytics",
+        role: "Admin Portal",
+        description:
+          "Interactive donut and multi-series trend graphs, system pulse indicators, live audit activity feed, and exportable monthly statistics.",
+        screenshotId: "adv-admin-case-trends",
+      },
+      {
+        id: "mod-admin-settings",
+        title: "Platform Configuration & Maintenance Controls",
+        role: "Admin Portal",
+        description:
+          "Tabbed system settings for platform identity, contact info, language, IST timezone, and maintenance mode toggle.",
+        screenshotId: "adv-admin-settings",
+      },
+    ],
+    packages: [],
+    price: null,
+    pricingTier: "custom",
     availability: "Available for Customization",
     featured: true,
     isActive: true,
-    releaseDate: "2026-11-28",
+    releaseDate: "2026-12-09",
     highlights: {
-      architecture: "Next.js + Motion + Modular SaaS Sections",
-      responsiveness: "Mobile to Ultrawide Desktop",
-      deliveryFormat: "Deployment or Full Engineering Handoff",
+      architecture: "Multi-Role Portal Suite (Client, Advocate & Admin)",
+      responsiveness: "Dark & Light Modes with Responsive Workspace Views",
+      deliveryFormat: "Custom Deployment & Branding Scope on Enquiry",
     },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 5,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-      optionalUpgrades: [
-        "Authentication & Workspace RBAC",
-        "User & Admin Analytics Dashboards",
-        "Recurring Subscription Billing",
-        "Third-Party API & Webhook Workflows",
-      ],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "authentication",
-        "rbac",
-        "user-dashboard",
-        "admin-dashboard",
-        "payment-gateway",
-        "database-integration",
-        "third-party-apis",
-        "analytics-dashboard",
-      ]
-    ),
   },
   {
-    id: "maison-elan",
-    slug: "maison-elan",
-    name: "Maison Élan Atelier",
-    tagline: "Editorial Luxury Commerce Showroom",
+    id: "pj-essence",
+    slug: "pj-essence",
+    name: "PJ Essence",
+    tagline: "Active Haute Parfumerie & Attars E-Commerce Build (Progress Showcase)",
     category: "ecommerce",
-    categoryLabel: "E-commerce",
+    categoryLabel: "Luxury Perfumery & E-Commerce",
     shortDescription:
-      "Curated boutique storefront combining magazine-grade lookbooks, product listing & cart layouts, and clean integration points for commerce backends.",
+      "An active luxury fragrance and bespoke attar storefront currently being built for a client — displayed strictly as a work-in-progress engineering showcase to build client trust.",
     description:
-      "Maison Élan treats every garment and home object like a gallery piece. Rather than crowding pages with discount banners, it lets refined typography, calm spacing, and structured variant navigation carry brand equity.",
+      "PJ Essence is an ongoing client commission for a haute parfumerie and artisanal attar store. Shared transparently while in active development (not offered for sale or template resale) so prospective clients can evaluate real storefront UI polish, olfactory product merchandising, seasonal vault discovery, and responsive mobile engineering.",
     purpose:
-      "Empower independent fashion houses, fragrance ateliers, and design object studios to launch a distinguished digital storefront.",
+      "Demonstrate live engineering progress and real storefront craftsmanship to build trust with prospective clients looking for custom web and e-commerce builds.",
     targetAudience:
-      "Boutique fashion brands, luxury fragrance houses, ceramics studios, and curated design retailers.",
+      "Prospective business and retail clients reviewing active studio craft and custom storefront capabilities (this project itself is an exclusive client commission and is not for resale).",
     designConcept:
-      "Pure white gallery canvas with deep charcoal typographic contrast and brushed platinum accents.",
+      "Warm alabaster editorial background with crisp serif display typography, deep burgundy highlights, structured category cards, interactive olfactory note tags, and mobile-first drawer polish.",
     mainFunctionality:
-      "Collection lookbooks, product listing and product detail views, shopping cart UI, editorial story modules, and headless storefront integration hooks.",
-    image: "/images/websites/maison-elan-desktop.svg",
+      "Fragrance collection storytelling (Customized Perfumes, Ready-Made Perfumes, Pure Artisanal Attars, Car Perfumes, Room Fresheners), multi-facet scent & persona filtering, Seasonal Vault explorer, ML variant and combo pricing toggles, image gallery slider, Scent Quiz navigation, and admin management bar.",
+    image: "/images/websites/pj-essence/01-editorial-categories-desktop.jpg",
     gallery: [
       {
-        id: "elan-desktop",
-        label: "Desktop View",
+        id: "pj-editorial-categories",
+        label: "Landing & Collections",
         viewport: "desktop",
-        src: "/images/websites/maison-elan-desktop.svg",
-        alt: "Maison Élan desktop storefront preview",
-        caption: "Editorial lookbook split grid highlighting featured numbered editions.",
+        moduleGroup: "Storefront & Navigation",
+        width: 1024,
+        height: 537,
+        src: "/images/websites/pj-essence/01-editorial-categories-desktop.jpg",
+        alt: "PJ Essence desktop hero showing Expressions of Olfactory Luxury and five fragrance category cards",
+        caption:
+          "Desktop header navigation (Discover Notes, Scent Quiz, Winter Edition, Pure Attars, Bespoke Atelier, Admin) paired with five luxury fragrance category cards.",
       },
       {
-        id: "elan-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/maison-elan-tablet.svg",
-        alt: "Maison Élan tablet storefront preview",
-        caption: "Two-column collection curation formatted cleanly for tablet browsing.",
+        id: "pj-product-detail-cherry",
+        label: "Fragrance Detail View",
+        viewport: "desktop",
+        moduleGroup: "Product Experience",
+        width: 1024,
+        height: 541,
+        src: "/images/websites/pj-essence/02-product-detail-cherry-desktop.jpg",
+        alt: "PJ Essence desktop Cherry Extrait de Parfum detail view showing olfactory pyramid notes and ML size selector",
+        caption:
+          "Editorial product detail layout featuring Top/Heart/Base fragrance note pills, 30 ML / 50 ML size buttons, combo offer badge, and multi-slide visual carousel.",
       },
       {
-        id: "elan-mobile",
-        label: "Mobile View",
+        id: "pj-seasonal-vault",
+        label: "Seasonal Vault Explorer",
+        viewport: "desktop",
+        moduleGroup: "Seasonal & Catalog Filtering",
+        width: 1024,
+        height: 535,
+        src: "/images/websites/pj-essence/03-seasonal-vault-desktop.jpg",
+        alt: "PJ Essence desktop Seasonal Vault grid showing Winter Curated Formulations with season tabs",
+        caption:
+          "Interactive Seasonal Vault switcher (Winter, Spring, Summer, Autumn) displaying curated fragrance cards with gender/season tags and quick add actions.",
+      },
+      {
+        id: "pj-catalog-attars",
+        label: "Attars Catalog & Filters",
+        viewport: "desktop",
+        moduleGroup: "Seasonal & Catalog Filtering",
+        width: 1024,
+        height: 538,
+        src: "/images/websites/pj-essence/04-catalog-attars-desktop.jpg",
+        alt: "PJ Essence desktop artisanal attars catalog showing scent note search, persona, season, and sort filters",
+        caption:
+          "Multi-facet catalog grid with collection pills, note search input, Persona and Season dropdowns, Sort controls, Reset Filters, and attar product cards.",
+      },
+      {
+        id: "pj-mobile-debonair",
+        label: "Mobile Scent Detail",
         viewport: "mobile",
-        src: "/images/websites/maison-elan-mobile.svg",
-        alt: "Maison Élan mobile storefront preview",
-        caption: "Streamlined mobile lookbook card stack with crisp imagery framing.",
+        moduleGroup: "Responsive Mobile UI",
+        width: 421,
+        height: 886,
+        src: "/images/websites/pj-essence/05-mobile-detail-debonair.jpg",
+        alt: "PJ Essence portrait mobile screen displaying Debonair perfume slider carousel and olfactory note breakdown",
+        caption:
+          "Responsive mobile fragrance page featuring touch slider controls (01 / 08), Top/Heart/Base note pills, and 30 ML / 50 ML variant selector.",
+      },
+      {
+        id: "pj-mobile-diffuser",
+        label: "Mobile Filter & Listing",
+        viewport: "mobile",
+        moduleGroup: "Responsive Mobile UI",
+        width: 447,
+        height: 889,
+        src: "/images/websites/pj-essence/06-mobile-catalog-diffuser.jpg",
+        alt: "PJ Essence portrait mobile catalog view showing season dropdown filter and Coastal Escape car perfume card",
+        caption:
+          "Portrait mobile catalog filtering interface with Season/Sort selectors, Reset Filters action, and Coastal Escape hanging car diffuser product card.",
       },
     ],
     demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
-    features: [
-      "Product listing & product detail showcase",
-      "Shopping cart flow & basic responsive storefront layout",
-      "GSAP smooth image reveal transitions",
-      "SEO-friendly collection metadata",
+    technologies: [],
+    capabilityTags: [
+      "Work in Progress",
+      "Not for Sale",
+      "Luxury E-Commerce UI",
+      "Desktop + Mobile",
     ],
-    packages: packagesFor("elan", "ecommerce"),
-    price: CATEGORY_MAP.ecommerce.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.ecommerce.pricing.basic),
-    availability: "Available for Customization",
+    features: [
+      "Header navigation with Discover Notes, Scent Quiz, Winter Edition, Bespoke Atelier & Admin link",
+      "5 curated fragrance collections (Customized Perfumes, Ready-Made, Attars, Car Perfumes, Room Mists)",
+      "Product detail view with Top, Heart, and Base olfactory note breakdowns",
+      "Volume selector (30 ML / 50 ML) alongside multi-bottle combo offer strip",
+      "Multi-image fragrance bottle carousel with previous/next and slide progress indicators",
+      "Seasonal Vault browser filtering Winter, Spring, Summer, and Autumn collections",
+      "Search by fragrance notes combined with Persona, Season, and Sort catalog controls",
+      "Dedicated portrait mobile experience preserving filters, carousels, and variant selectors",
+    ],
+    keyBenefits: [
+      {
+        title: "Real Active Client Build (Not a Mockup)",
+        description:
+          "Currently engineered live for our client — shared openly so prospective businesses can see authentic development craft and attention to detail.",
+      },
+      {
+        title: "Editorial Luxury Storefront Craft",
+        description:
+          "Bespoke color palette, serif hierarchy, announcement ticker, and visual category cards crafted around the client's brand story.",
+      },
+      {
+        title: "Structured Merchandising & Discovery",
+        description:
+          "Includes multi-tier olfactory notes, volume selectors, combo bundle highlights, seasonal vault tabs, and granular filter controls.",
+      },
+      {
+        title: "Verified Desktop & Mobile Execution",
+        description:
+          "Responsive portrait mobile layouts keep image sliders, filter selectors, and product variant pills clean and easy to tap on small screens.",
+      },
+    ],
+    applicationModules: [
+      {
+        id: "pj-mod-collections",
+        title: "Storefront Header & Category Cards",
+        role: "Storefront & Navigation",
+        description:
+          "Editorial hero introducing five distinct fragrance lines alongside Search, Account, Cart, Scent Quiz, Bespoke Atelier, and Admin portal triggers.",
+        screenshotId: "pj-editorial-categories",
+      },
+      {
+        id: "pj-mod-detail",
+        title: "Olfactory Detail Page & Combo Offers",
+        role: "Product Experience",
+        description:
+          "Split product canvas with Top/Heart/Base note badges, ML size buttons, combo highlights, and multi-slide bottle showcase.",
+        screenshotId: "pj-product-detail-cherry",
+      },
+      {
+        id: "pj-mod-seasonal",
+        title: "Seasonal Vault Curation",
+        role: "Discovery & Curation",
+        description:
+          "Interactive season selector highlighting climate-matched formulations with hover quick-add controls and persona badges.",
+        screenshotId: "pj-seasonal-vault",
+      },
+      {
+        id: "pj-mod-filtering",
+        title: "Notes Search & Multi-Facet Filters",
+        role: "Catalog & Search",
+        description:
+          "Live search by scent notes paired with category tabs, Persona, Season, Sort dropdowns, and instant filter reset.",
+        screenshotId: "pj-catalog-attars",
+      },
+      {
+        id: "pj-mod-mobile",
+        title: "Portrait Mobile Product & Filter UI",
+        role: "Responsive Mobile",
+        description:
+          "Clean hamburger navigation, compact filter dropdowns, card badges, and tactile variant buttons tailored for handheld browsing.",
+        screenshotId: "pj-mobile-debonair",
+      },
+    ],
+    packages: [],
+    price: null,
+    pricingTier: "custom",
+    availability: "Active Client Build · In Progress",
+    notForSale: true,
+    saleStatus: "in_progress",
     featured: true,
     isActive: true,
-    releaseDate: "2026-11-30",
+    releaseDate: "2026-12-09",
     highlights: {
-      architecture: "Next.js + Headless Commerce Ready Contracts",
-      responsiveness: "Mobile-First Lookbook Experience",
-      deliveryFormat: "Source Code or Integrated Storefront Launch",
+      architecture: "Active Client E-Commerce Commission (In Progress)",
+      responsiveness: "Verified Desktop Widescreen & Portrait Mobile Interfaces",
+      deliveryFormat: "Live Engineering Progress Showcase — Not For Sale",
     },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 6,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
-      includedServices: [
-        "Product listing layout",
-        "Product detail views",
-        "Shopping cart UX",
-        "Responsive design across breakpoints",
-      ],
-      optionalUpgrades: [
-        "Admin Dashboard",
-        "Payment Gateway Integration",
-        "WhatsApp Order Notifications",
-        "Order & Inventory Management",
-        "Analytics Dashboard",
-      ],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["product-management", "whatsapp-integration"],
-      [
-        "admin-dashboard",
-        "payment-gateway",
-        "order-management",
-        "inventory-management",
-        "database-integration",
-        "authentication",
-        "analytics-dashboard",
-        "email-integration",
-      ]
-    ),
   },
   {
-    id: "kinetix-portfolio",
-    slug: "kinetix-portfolio",
-    name: "Kinetix Creative Direction",
-    tagline: "Kinetic Monograph & Studio Portfolio",
+    id: "vignesh-career-portfolio",
+    slug: "vignesh-career-portfolio",
+    name: "Vignesh S — Engineering Portfolio",
+    tagline: "Delivered C++ & Industrial Automation Engineer Portfolio (Sold)",
     category: "portfolio",
     categoryLabel: "Portfolio",
     shortDescription:
-      "A disciplined monographic portfolio built for creative directors, filmmakers, and architecture practices showcasing selected works.",
+      "A live production engineering portfolio crafted for a C++ Software Engineer specializing in MFC, Qt/QML, and industrial automation — delivered and already sold.",
     description:
-      "Kinetix strips away noisy portfolio clichés in favor of razor-sharp index tables, fluid GSAP scroll transitions, and calm case-study reading rhythm.",
+      "Commissioned and delivered live on GitHub Pages for a C++ Software Engineer focused on industrial control systems, Windows tooling, and automation. Features an emerald light-mode aesthetic, animated role typewriter hero, KPI counters, 10-section sticky navigation, career timelines, interactive certificate lightbox previews, and responsive mobile drawer navigation.",
     purpose:
-      "Present creative direction, film, spatial design, or architectural monographs in a format that respects the work itself.",
+      "Showcase completed client delivery craftsmanship for personal and engineering portfolios — allowing prospective clients to inspect the live production site before commissioning their own bespoke portfolio.",
     targetAudience:
-      "Creative directors, architects, motion designers, photographers, and boutique design practices.",
+      "Engineers, technical specialists, and professionals seeking custom personal portfolio websites (this completed portfolio has already been delivered to the client and is not for resale).",
     designConcept:
-      "Deep nocturnal slate canvas paired with restrained wireframe rings and editorial serif headlines.",
+      "High-contrast crisp emerald (#087F5B) light theme alternating white and mint-tinted surfaces, monospace technical eyebrows, subtle grid depth, animated counters, and clean scannable cards.",
     mainFunctionality:
-      "Selected works index, discipline filtering, dedicated monograph pages, and direct studio inquiry routing.",
-    image: "/images/websites/kinetix-portfolio-desktop.svg",
+      "Ten-section sticky navigation (Home, About, Skills, Achievements, Companies, Experience, Projects, Education, Certifications, Contact), animated hero typewriter & orbit monogram, PDF resume download, interactive credential preview lightbox, contact inquiry form, and dedicated mobile drawer.",
+    image: "/images/websites/vignesh-career-portfolio/01-desktop-hero.png",
     gallery: [
       {
-        id: "kinetix-desktop",
-        label: "Desktop View",
+        id: "vignesh-desktop-hero",
+        label: "Desktop Hero & Metrics",
         viewport: "desktop",
-        src: "/images/websites/kinetix-portfolio-desktop.svg",
-        alt: "Kinetix portfolio desktop view",
-        caption: "Asymmetric director monograph hero with kinetic archive cards.",
+        moduleGroup: "Hero & Navigation",
+        width: 1024,
+        height: 640,
+        src: "/images/websites/vignesh-career-portfolio/01-desktop-hero.png",
+        alt: "Vignesh S Engineering Portfolio desktop hero featuring Open To Work badge, emerald VS monogram orbit, and animated metrics",
+        caption:
+          "Live desktop hero pairing top utility links, 10-section sticky navigation, animated role typewriter, Resume PDF & Contact CTAs, impact metrics, and the orbiting VS C++/EPKS/MFC emblem.",
       },
       {
-        id: "kinetix-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/kinetix-portfolio-tablet.svg",
-        alt: "Kinetix portfolio tablet view",
-        caption: "Balanced index presentation built for portfolio reviews.",
-      },
-      {
-        id: "kinetix-mobile",
-        label: "Mobile View",
-        viewport: "mobile",
-        src: "/images/websites/kinetix-portfolio-mobile.svg",
-        alt: "Kinetix portfolio mobile view",
-        caption: "Focused mobile monograph viewer with crisp navigation.",
-      },
-    ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
-    features: [
-      "GSAP scroll-choreographed work index",
-      "Dynamic monograph case-study routing",
-      "Reduced-motion safe animation fallback",
-    ],
-    packages: packagesFor("kinetix", "portfolio"),
-    price: CATEGORY_MAP.portfolio.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.portfolio.pricing.basic),
-    availability: "Ready to Deploy",
-    featured: false,
-    isActive: true,
-    releaseDate: "2026-10-15",
-    highlights: {
-      architecture: "Next.js + GSAP Choreography",
-      responsiveness: "Fluid Editorial Typography Scale",
-      deliveryFormat: "Repository or Branded Launch",
-    },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 4,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      ["cms", "admin-dashboard", "cloud-storage", "database-integration", "authentication"]
-    ),
-  },
-  {
-    id: "meridian-advisory",
-    slug: "meridian-advisory",
-    name: "Meridian Private Advisory",
-    tagline: "Institutional Finance & Capital Presence",
-    category: "finance",
-    categoryLabel: "Finance",
-    shortDescription:
-      "Authoritative institutional web architecture tailored for private equity, wealth advisory, and strategic corporate counsel.",
-    description:
-      "Trust in financial services comes from restraint, typographic precision, and transparent communication. Meridian Private Advisory avoids hype entirely, foregrounding mandates, governance, and confidential partner access.",
-    purpose:
-      "Establish institutional credibility online for private capital, advisory, and fiduciary firms.",
-    targetAudience:
-      "Private wealth advisors, family offices, strategic consulting partnerships, and boutique investment firms.",
-    designConcept:
-      "Crisp white surfaces balanced by solid graphite pillars and subtle smoke indicators.",
-    mainFunctionality:
-      "Mandate overview sections, governance & leadership bios layout, insights index, and private briefing inquiry pathway.",
-    image: "/images/websites/meridian-advisory-desktop.svg",
-    gallery: [
-      {
-        id: "meridian-desktop",
-        label: "Desktop View",
+        id: "vignesh-cert-lightbox",
+        label: "Certificate Preview Lightbox",
         viewport: "desktop",
-        src: "/images/websites/meridian-advisory-desktop.svg",
-        alt: "Meridian Private Advisory desktop preview",
-        caption: "Clean institutional header and structured mandate overview.",
+        moduleGroup: "Interactive UI",
+        width: 1024,
+        height: 640,
+        src: "/images/websites/vignesh-career-portfolio/02-certificate-lightbox.png",
+        alt: "Vignesh S Engineering Portfolio interactive lightbox modal previewing a verified course completion certificate",
+        caption:
+          "Interactive modal viewer allowing visitors to click certification card thumbnails to inspect full-resolution credentials with caption and close control.",
       },
       {
-        id: "meridian-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/meridian-advisory-tablet.svg",
-        alt: "Meridian Private Advisory tablet preview",
-        caption: "Editorial mandate layout tailored for executive tablet reading.",
-      },
-      {
-        id: "meridian-mobile",
-        label: "Mobile View",
-        viewport: "mobile",
-        src: "/images/websites/meridian-advisory-mobile.svg",
-        alt: "Meridian Private Advisory mobile preview",
-        caption: "High-contrast mobile executive briefing layout.",
-      },
-    ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    features: [
-      "WCAG-conscious contrast hierarchy",
-      "Mandate & leadership modular pages",
-      "SEO & structured Open Graph metadata",
-      "Confidential briefing request routing",
-    ],
-    packages: packagesFor("meridian", "finance"),
-    price: CATEGORY_MAP.finance.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.finance.pricing.basic),
-    availability: "Ready to Deploy",
-    featured: false,
-    isActive: true,
-    releaseDate: "2026-11-05",
-    highlights: {
-      architecture: "Next.js App Router + Strict TypeScript",
-      responsiveness: "Executive Tablet & Mobile Tuned",
-      deliveryFormat: "Source Repository or Turnkey Deployment",
-    },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 5,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "authentication",
-        "rbac",
-        "cms",
-        "admin-dashboard",
-        "database-integration",
-        "security-enhancements",
-        "email-integration",
-      ]
-    ),
-  },
-  {
-    id: "nori-boutique-hotel",
-    slug: "nori-boutique-hotel",
-    name: "Nori Kyoto Retreat",
-    tagline: "Boutique Hospitality & Suite Sanctuary",
-    category: "hotel",
-    categoryLabel: "Hotel",
-    shortDescription:
-      "Serene hospitality showcase designed for luxury inns, architectural retreats, and boutique hotels prioritizing calm atmosphere.",
-    description:
-      "Nori Kyoto Retreat slows down digital pacing so guests immediately feel the serenity of cedar suites, private baths, and seasonal dining before contacting concierge.",
-    purpose:
-      "Elevate direct bookings and concierge inquiries for independent boutique hotels and retreats.",
-    targetAudience:
-      "Boutique hotels, wellness sanctuaries, luxury lodges, and architectural retreats.",
-    designConcept:
-      "Clean white tones paired with architectural charcoal arches and quiet editorial spacing.",
-    mainFunctionality:
-      "Suite category overview, seasonal experience chapters, sanctuary amenities presentation, and direct concierge inquiry links.",
-    image: "/images/websites/nori-boutique-hotel-desktop.svg",
-    gallery: [
-      {
-        id: "nori-desktop",
-        label: "Desktop View",
+        id: "vignesh-contact-footer",
+        label: "Contact Section & Footer",
         viewport: "desktop",
-        src: "/images/websites/nori-boutique-hotel-desktop.svg",
-        alt: "Nori Kyoto Retreat desktop view",
-        caption: "Tranquil sanctuary hero balancing photography space with suite availability.",
+        moduleGroup: "Contact & Footer",
+        width: 1024,
+        height: 640,
+        src: "/images/websites/vignesh-career-portfolio/03-contact-and-footer.png",
+        alt: "Vignesh S Engineering Portfolio direct contact tiles, message form, and footer navigation bar",
+        caption:
+          "Direct communication tiles (email, LinkedIn, GitHub) paired with a structured message inquiry form, custom studio credit footer, and Back-to-Top button.",
       },
       {
-        id: "nori-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/nori-boutique-hotel-tablet.svg",
-        alt: "Nori Kyoto Retreat tablet view",
-        caption: "Editorial tablet composition showcasing suites and seasonal pavilions.",
-      },
-      {
-        id: "nori-mobile",
-        label: "Mobile View",
+        id: "vignesh-mobile-hero",
+        label: "Responsive Mobile View",
         viewport: "mobile",
-        src: "/images/websites/nori-boutique-hotel-mobile.svg",
-        alt: "Nori Kyoto Retreat mobile view",
-        caption: "Mobile guest experience with direct concierge action.",
+        moduleGroup: "Responsive Mobile",
+        width: 473,
+        height: 1024,
+        src: "/images/websites/vignesh-career-portfolio/04-mobile-hero.png",
+        alt: "Vignesh S Engineering Portfolio mobile portrait view showing responsive hamburger menu, centered hero, and 2x2 metrics",
+        caption:
+          "Responsive portrait mobile layout condensing utility bars into a clean header drawer while stacking full-width action buttons and a balanced 2×2 achievement grid.",
       },
     ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "GSAP"],
+    demoUrl: "https://vigneshsl.github.io/vigneshcareer/",
+    technologies: [],
+    capabilityTags: [
+      "Sold Client Work",
+      "Live Website",
+      "Emerald Light UI",
+      "Desktop + Mobile",
+    ],
     features: [
-      "Calm scroll-paced GSAP transitions",
-      "Suite & experience gallery system",
-      "Direct WhatsApp & concierge email handoff",
-      "Booking engine external link integration",
+      "Live GitHub Pages deployment with downloadable PDF resume",
+      "Top utility bar paired with 10-section sticky navigation highlighting active scroll position",
+      "Animated role typewriter cycling engineering titles alongside numeric impact counters",
+      "Categorized Technical Skills matrices (Languages, Tools, Platforms, Engineering Practices)",
+      "Chronological company progression and detailed industrial engineering project history",
+      "Key Projects showcase with User Manual documentation and repository links",
+      "Interactive Certification Lightbox preview modal with full-size image inspection",
+      "Direct Contact tiles & project inquiry form paired with dedicated mobile burger drawer",
     ],
-    packages: packagesFor("nori", "hotel"),
-    price: CATEGORY_MAP.hotel.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.hotel.pricing.basic),
-    availability: "Ready to Deploy",
-    featured: false,
+    keyBenefits: [
+      {
+        title: "Live Production Portfolio Delivery",
+        description:
+          "Completed, already sold, and actively live on GitHub Pages — inspect the real deployed user experience directly rather than static mockups.",
+      },
+      {
+        title: "Structured Technical Storytelling",
+        description:
+          "Organizes 3+ years of industrial C++, MFC, Qt/QML, and EPKS achievements into scannable impact metrics, timelines, and project cards.",
+      },
+      {
+        title: "Interactive Showcase Controls",
+        description:
+          "Combines smooth scroll tracking, animated KPI counters, full-resolution certificate lightbox previews, and downloadable PDF resume delivery.",
+      },
+      {
+        title: "Clean Responsive Execution",
+        description:
+          "Adapts seamlessly from widescreen desktop hero orbits to focused mobile CTA stacks and two-column summary metrics.",
+      },
+    ],
+    applicationModules: [
+      {
+        id: "vs-mod-hero",
+        title: "Identity Hero & Impact Counters",
+        role: "Hero & Navigation",
+        description:
+          "Sticky multi-section bar, animated role typewriter, VS monogram with C++/EPKS/MFC orbiting tags, Resume download, and 4 KPI counters.",
+        screenshotId: "vignesh-desktop-hero",
+      },
+      {
+        id: "vs-mod-lightbox",
+        title: "Credential Showcase & Lightbox",
+        role: "Interactive UI",
+        description:
+          "Verified certifications gallery opening cleanly in an accessible full-resolution lightbox dialog with close controls.",
+        screenshotId: "vignesh-cert-lightbox",
+      },
+      {
+        id: "vs-mod-contact",
+        title: "Direct Contact Hub & Message Form",
+        role: "Contact & Conversion",
+        description:
+          "Scannable Email, LinkedIn, and GitHub cards beside a responsive contact form and branded footer with Back-to-Top navigation.",
+        screenshotId: "vignesh-contact-footer",
+      },
+      {
+        id: "vs-mod-mobile",
+        title: "Responsive Mobile Layout & Drawer",
+        role: "Responsive Mobile",
+        description:
+          "Portrait mobile hierarchy centering identity badges, full-width CTAs, and 2×2 metric cards cleanly inside a hamburger navigation header.",
+        screenshotId: "vignesh-mobile-hero",
+      },
+    ],
+    packages: [],
+    price: null,
+    pricingTier: "custom",
+    availability: "Sold · Delivered Portfolio",
+    notForSale: true,
+    saleStatus: "sold",
+    featured: true,
     isActive: true,
-    releaseDate: "2026-10-29",
+    releaseDate: "2026-12-09",
     highlights: {
-      architecture: "Next.js + Motion + GSAP",
-      responsiveness: "Mobile Concierge Optimized",
-      deliveryFormat: "Source Code or Branded Launch",
+      architecture: "Custom Engineering Portfolio (Deployed Live)",
+      responsiveness: "Verified Widescreen Desktop & Portrait Mobile Views",
+      deliveryFormat: "Delivered Client Project (Already Sold — Showcase Only)",
     },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 5,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "GSAP"],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "booking-system",
-        "payment-gateway",
-        "multilingual-support",
-        "admin-dashboard",
-        "database-integration",
-        "google-maps",
-      ]
-    ),
-  },
-  {
-    id: "aether-summit",
-    slug: "aether-summit",
-    name: "Aether Design Forum",
-    tagline: "Flagship Conference & Cultural Event",
-    category: "event",
-    categoryLabel: "Event",
-    shortDescription:
-      "Modern summit and conference experience built around speaker spotlights, schedule tracks, and seamless pass inquiries.",
-    description:
-      "Designed for executive forums, architectural symposia, and design gatherings. Aether balances crisp schedule scannability with refined atmospheric motion.",
-    purpose:
-      "Give flagship events and conferences an authoritative digital home that drives pass registrations and speaker prestige.",
-    targetAudience:
-      "Design summits, industry conferences, cultural exhibitions, and executive forums.",
-    designConcept:
-      "Deep charcoal night aesthetic accented by geometric orbital platinum linework.",
-    mainFunctionality:
-      "Speaker lineup grid, multi-track agenda presentation, venue details, and pass inquiry routing.",
-    image: "/images/websites/aether-summit-desktop.svg",
-    gallery: [
-      {
-        id: "aether-desktop",
-        label: "Desktop View",
-        viewport: "desktop",
-        src: "/images/websites/aether-summit-desktop.svg",
-        alt: "Aether Design Forum desktop view",
-        caption: "Orbital geometric centerpiece with keynote track overview.",
-      },
-      {
-        id: "aether-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/aether-summit-tablet.svg",
-        alt: "Aether Design Forum tablet view",
-        caption: "Responsive track cards and speaker highlights.",
-      },
-      {
-        id: "aether-mobile",
-        label: "Mobile View",
-        viewport: "mobile",
-        src: "/images/websites/aether-summit-mobile.svg",
-        alt: "Aether Design Forum mobile view",
-        caption: "On-site attendee friendly mobile schedule entry.",
-      },
-    ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    features: [
-      "Speaker & track data-driven modules",
-      "Mobile-friendly agenda access",
-      "SEO & event sharing metadata",
-    ],
-    packages: packagesFor("aether", "event"),
-    price: CATEGORY_MAP.event.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.event.pricing.basic),
-    availability: "Ready to Deploy",
-    featured: false,
-    isActive: true,
-    releaseDate: "2026-10-10",
-    highlights: {
-      architecture: "Next.js + Motion Stage",
-      responsiveness: "Attendee Mobile First",
-      deliveryFormat: "Codebase or Event-Cycle Launch",
-    },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 4,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "booking-system",
-        "payment-gateway",
-        "email-integration",
-        "admin-dashboard",
-        "database-integration",
-        "google-maps",
-      ]
-    ),
-  },
-  {
-    id: "monolith-launchpad",
-    slug: "monolith-launchpad",
-    name: "Monolith Landing Edition",
-    tagline: "High-Clarity Conversion Landing Architecture",
-    category: "landing-page",
-    categoryLabel: "Landing Page",
-    shortDescription:
-      "A conversion-focused landing page edition demonstrating crisp typography standards, responsiveness, and clean modular code structure.",
-    description:
-      "Monolith is our focused landing-page architecture created for founders and campaigns that need crisp storytelling, lead capture forms, A/B experimentation readiness, and rapid production launch.",
-    purpose:
-      "Offer an approachable, zero-bloat single-page conversion showcase with clear lead-generation structure.",
-    targetAudience:
-      "Founders, product launches, campaign offers, and independent makers needing rapid conversion pages.",
-    designConcept:
-      "Clean white clarity with disciplined graphite borders and restrained monochrome callouts.",
-    mainFunctionality:
-      "Single-page editorial product narrative, lead capture forms, structured feature blocks, FAQ accordion, and direct contact links.",
-    image: "/images/websites/monolith-launchpad-desktop.svg",
-    gallery: [
-      {
-        id: "monolith-desktop",
-        label: "Desktop View",
-        viewport: "desktop",
-        src: "/images/websites/monolith-launchpad-desktop.svg",
-        alt: "Monolith Landing Edition desktop layout",
-        caption: "Clean, ultra-legible landing architecture without visual bloat.",
-      },
-      {
-        id: "monolith-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/monolith-launchpad-tablet.svg",
-        alt: "Monolith Landing Edition tablet layout",
-        caption: "Crisp modular cards across medium tablet screens.",
-      },
-      {
-        id: "monolith-mobile",
-        label: "Mobile View",
-        viewport: "mobile",
-        src: "/images/websites/monolith-launchpad-mobile.svg",
-        alt: "Monolith Landing Edition mobile layout",
-        caption: "Lightweight mobile reading experience.",
-      },
-    ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    features: [
-      "Zero unnecessary dependencies",
-      "Strict TypeScript & accessible semantics",
-      "Light & dark token ready",
-      "Single-command deployment friendly",
-    ],
-    packages: packagesFor("monolith", "landing-page"),
-    price: CATEGORY_MAP["landing-page"].pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP["landing-page"].pricing.basic),
-    availability: "Ready to Deploy",
-    featured: false,
-    isActive: true,
-    releaseDate: "2026-12-01",
-    highlights: {
-      architecture: "Pure Next.js + Tailwind CSS",
-      responsiveness: "Zero-Overflow Fluid Layout",
-      deliveryFormat: "Basic, Professional, or Premium Launch",
-    },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 1,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "crm-integration",
-        "email-integration",
-        "analytics-dashboard",
-        "database-integration",
-        "payment-gateway",
-      ]
-    ),
-  },
-  {
-    id: "aureus-flagship",
-    slug: "aureus-flagship",
-    name: "Aureus Studio Flagship",
-    tagline: "Commissioned Bespoke Digital Flagship",
-    category: "agency",
-    categoryLabel: "Agency",
-    shortDescription:
-      "A bespoke multi-route agency & studio blueprint uniting layered browser showrooms, GSAP scroll storytelling, and tailored brand architecture.",
-    description:
-      "Reserved for agencies and ambitious companies wanting an unmistakable flagship digital presence built directly with the studio. Combines an interactive layered showroom stage with refined case-study presentation and custom brand systems.",
-    purpose:
-      "Provide high-growth agencies and design-led enterprises with a custom flagship digital showroom tailored end-to-end.",
-    targetAudience:
-      "Creative agencies, architectural firms, venture studios, and flagship technology brands.",
-    designConcept:
-      "Deep charcoal surfaces illuminated by crisp platinum hairline geometry and restrained typographic precision.",
-    mainFunctionality:
-      "Interactive layered showcase stage, multi-case-study archive, interactive capabilities matrix, and tailored inquiry channels.",
-    image: "/images/websites/aureus-flagship-desktop.svg",
-    gallery: [
-      {
-        id: "aureus-desktop",
-        label: "Desktop View",
-        viewport: "desktop",
-        src: "/images/websites/aureus-flagship-desktop.svg",
-        alt: "Aureus Studio Flagship desktop preview",
-        caption: "Flagship showroom hero featuring layered monochrome composition.",
-      },
-      {
-        id: "aureus-tablet",
-        label: "Tablet View",
-        viewport: "tablet",
-        src: "/images/websites/aureus-flagship-tablet.svg",
-        alt: "Aureus Studio Flagship tablet preview",
-        caption: "Refined architectural grid across tablet displays.",
-      },
-      {
-        id: "aureus-mobile",
-        label: "Mobile View",
-        viewport: "mobile",
-        src: "/images/websites/aureus-flagship-mobile.svg",
-        alt: "Aureus Studio Flagship mobile preview",
-        caption: "Performant mobile showroom layout with smooth drawer navigation.",
-      },
-    ],
-    demoUrl: undefined,
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Motion"],
-    features: [
-      "Interactive layered showroom centerpiece",
-      "GSAP ScrollTrigger narrative pacing",
-      "Motion page & micro-interaction choreography",
-      "Bespoke color token system (Light / Dark / System)",
-      "Dedicated long-term engineering support option",
-    ],
-    packages: packagesFor("aureus", "agency"),
-    price: CATEGORY_MAP.agency.pricing.basic,
-    pricingTier: getPricingTierForPrice(CATEGORY_MAP.agency.pricing.basic),
-    availability: "Available for Customization",
-    featured: false,
-    isActive: true,
-    releaseDate: "2026-12-02",
-    highlights: {
-      architecture: "Next.js + GSAP + Motion",
-      responsiveness: "Engineered Across All Breakpoints",
-      deliveryFormat: "Bespoke Commission & Full Ownership",
-    },
-    technicalInventory: baseTechnicalInventory({
-      includedPages: 6,
-      frontendStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Motion"],
-    }),
-    featureInventory: defaultFeatureInventory(
-      ["whatsapp-integration"],
-      [
-        "cms",
-        "admin-dashboard",
-        "authentication",
-        "crm-integration",
-        "analytics-dashboard",
-        "database-integration",
-      ]
-    ),
   },
 ];

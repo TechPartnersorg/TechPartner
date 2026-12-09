@@ -169,7 +169,7 @@ test("robots.txt and sitemap.xml cover all public routes and block private APIs"
   const urls = sitemapEntries.map((entry) => entry.url);
   assert.equal(new Set(urls).size, urls.length, "Sitemap contains duplicate URLs");
 
-  // 8 core + 9 services + 10 websites + 10 blog posts = 37 URLs
+  // 8 core + 9 services + 2 projects + 10 blog posts = 29 URLs
   assert.equal(
     urls.length,
     8 + SERVICE_SEO_DETAILS.length + WEBSITES.length + BLOG_POSTS.length

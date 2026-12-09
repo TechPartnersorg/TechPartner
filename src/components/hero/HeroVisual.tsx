@@ -189,7 +189,15 @@ export function HeroVisual() {
       </div>
 
       {/* Interactive Edition Switcher Tabs */}
-      <div className="relative mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-5 xl:grid-cols-4">
+      <div
+        className={`relative mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-5 ${
+          featured.length >= 4
+            ? "xl:grid-cols-4"
+            : featured.length === 3
+              ? "xl:grid-cols-3"
+              : ""
+        }`}
+      >
         {featured.map((site, idx) => {
           const isSelected = idx === activeIndex;
           return (

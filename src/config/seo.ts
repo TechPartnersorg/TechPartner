@@ -30,7 +30,7 @@ export const CORE_PAGE_SEO: Record<string, SeoKeywordEntry> = {
     h1: "Build Something Exceptional.",
     supportingH2s: [
       "Every website treated like a flagship product.",
-      "Featured Ready-Made Websites",
+      "Featured Studio Projects",
       "Curated across 19 disciplines.",
       "Custom website design & engineering.",
       "Crafted with engineering rigor and design restraint.",
@@ -465,14 +465,27 @@ export function buildBlogPostMetadata(post: BlogPost): Metadata {
 export function buildWebsiteDetailMetadata(website: Website): Metadata {
   const canonicalPath = `/websites/${website.slug}`;
   const canonicalUrl = `${studioConfig.siteUrl}${canonicalPath}`;
-  const priceSnippet =
-    website.price !== null
+  const priceSnippet = website.notForSale
+    ? website.saleStatus === "sold"
+      ? " Delivered client portfolio (already sold)."
+      : " Active client build progress showcase (not for sale)."
+    : website.price !== null
       ? ` Starting ${formatWebsitePrice(website.price)}.`
       : " Custom pricing available.";
 
+  const metaDescSuffix = website.notForSale
+    ? ` Engineered by ${studioConfig.name}.`
+    : ` Customizable by ${studioConfig.name}.`;
+
   return {
-    title: `${website.name} — ${website.categoryLabel} Website Edition`,
-    description: `${website.shortDescription}${priceSnippet} Customizable by ${studioConfig.name}.`,
+    title: `${website.name} — ${website.categoryLabel} ${
+      website.saleStatus === "sold"
+        ? "Delivered Showcase"
+        : website.notForSale
+          ? "Client Showcase"
+          : "Website Edition"
+    }`,
+    description: `${website.shortDescription}${priceSnippet}${metaDescSuffix}`,
     alternates: {
       canonical: canonicalPath,
     },

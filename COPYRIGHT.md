@@ -4,7 +4,7 @@ Copyright (c) 2026 TechPartners. All rights reserved.
 
 ## 1. Ownership of Proprietary Code & Content
 
-All original source code, application architecture, interactive pricing logic, UI layouts, showroom copy, blog guides, geometric SVG showcase wireframes (`public/images/websites/*.svg`), and studio branding assets (`public/branding/**`, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico`) in this repository are proprietary works owned by **TechPartners** unless explicitly stated otherwise.
+All original source code, application architecture, interactive pricing logic, UI layouts, showroom copy, blog guides, project showcase assets (`public/images/websites/**`), and studio branding assets (`public/branding/**`, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico`) in this repository are proprietary works owned by **TechPartners** unless explicitly stated otherwise.
 
 This repository is marked `"private": true` in `package.json`. No license is granted to redistribute, clone, mirror, or resell unmodified showroom editions or studio source code as competing templates without an executed written agreement from TechPartners.
 

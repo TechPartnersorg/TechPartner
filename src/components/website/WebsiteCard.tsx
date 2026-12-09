@@ -20,8 +20,12 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
 
-  const displayedTech = website.technologies.slice(0, compact ? 3 : 4);
-  const extraTechCount = Math.max(0, website.technologies.length - displayedTech.length);
+  const cardTags =
+    website.technologies.length > 0
+      ? website.technologies
+      : (website.capabilityTags ?? []);
+  const displayedTech = cardTags.slice(0, compact ? 3 : 4);
+  const extraTechCount = Math.max(0, cardTags.length - displayedTech.length);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -142,7 +146,7 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
         {!imageFailed ? (
           <Image
             src={website.image}
-            alt={`${website.name} — ${website.categoryLabel} ready-made website preview`}
+            alt={`${website.name} — ${website.categoryLabel} project preview`}
             fill
             sizes={
               compact
@@ -177,10 +181,16 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
           <Badge variant="charcoal" className="backdrop-blur-md">
             {website.categoryLabel}
           </Badge>
-          {website.featured && (
-            <Badge variant="accent" className="backdrop-blur-md">
-              Featured
+          {website.notForSale ? (
+            <Badge variant="outline" className="bg-[var(--background)]/85 backdrop-blur-md">
+              {website.saleStatus === "sold" ? "Sold" : "In Progress"}
             </Badge>
+          ) : (
+            website.featured && (
+              <Badge variant="accent" className="backdrop-blur-md">
+                Featured
+              </Badge>
+            )
           )}
         </div>
       </Link>
@@ -213,21 +223,29 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
           {website.shortDescription}
         </p>
 
-        {/* 6. Starting Price */}
+        {/* 6. Starting Price / Showcase Status */}
         <div
           className={`flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/70 transition-colors duration-300 group-hover:border-[var(--border-accent)] ${
             compact ? "mt-3 px-3 py-2" : "mt-4 px-3.5 py-2.5"
           }`}
         >
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-            Starting at
+            {website.notForSale
+              ? "Project Status"
+              : website.price !== null
+                ? "Starting at"
+                : "Pricing"}
           </span>
           <span
             className={`font-mono font-semibold text-[var(--accent-strong)] ${
               compact ? "text-xs sm:text-sm" : "text-sm"
             }`}
           >
-            {formatWebsitePrice(website.price)}
+            {website.notForSale
+              ? website.saleStatus === "sold"
+                ? "Sold · Delivered Client Work"
+                : "In Progress · Not for Sale"
+              : formatWebsitePrice(website.price)}
           </span>
         </div>
 
@@ -258,7 +276,13 @@ export function WebsiteCard({ website, compact = false }: WebsiteCardProps) {
                 compact ? "min-h-9 py-1.5" : "min-h-10 px-3.5 py-2"
               }`}
             >
-              <span>View Details</span>
+              <span>
+                {website.saleStatus === "sold"
+                  ? "View Case Study"
+                  : website.notForSale
+                    ? "View Progress"
+                    : "View Details"}
+              </span>
               <span data-gsap-arrow className="inline-flex">
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>

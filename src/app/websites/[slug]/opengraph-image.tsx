@@ -73,7 +73,20 @@ export default async function WebsiteOpenGraphImage({
             {category}
           </div>
 
-          {startingPrice ? (
+          {website?.notForSale ? (
+            <div
+              style={{
+                display: "flex",
+                fontSize: 20,
+                fontWeight: 600,
+                color: "#00E5FF",
+              }}
+            >
+              {website.saleStatus === "sold"
+                ? "Sold · Delivered Project"
+                : "In Progress · Not for Sale"}
+            </div>
+          ) : startingPrice ? (
             <div
               style={{
                 display: "flex",
@@ -82,7 +95,9 @@ export default async function WebsiteOpenGraphImage({
                 color: "#00E5FF",
               }}
             >
-              Starting {startingPrice}
+              {website?.price !== null
+                ? `Starting ${startingPrice}`
+                : startingPrice}
             </div>
           ) : null}
         </div>
@@ -132,7 +147,15 @@ export default async function WebsiteOpenGraphImage({
               {studioConfig.name}
             </span>
           </div>
-          <div>Basic · Professional · Premium / Enterprise</div>
+          <div>
+            {website?.saleStatus === "sold"
+              ? "Delivered Client Portfolio · Already Sold"
+              : website?.notForSale
+                ? "Active Client Build · Progress Trust Showcase"
+                : website?.packages.length
+                  ? "Basic · Professional · Premium / Enterprise"
+                  : "Full Application Walkthrough & Custom Enquiry"}
+          </div>
         </div>
       </div>
     ),

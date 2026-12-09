@@ -173,23 +173,41 @@ export function resolveInquiryContext(
   const computedEstimate =
     basePrice !== null ? basePrice + addonsTotal : null;
 
+  const isCustomAppShowcase = Boolean(
+    matchedWebsite && matchedWebsite.price === null && basePrice === null
+  );
+
   const projectType =
     validProjectType ||
     (matchedWebsite
-      ? "Ready-Made Website Edition"
+      ? matchedWebsite.notForSale
+        ? matchedWebsite.category === "ecommerce"
+          ? "E-commerce Storefront"
+          : "Custom Website Development"
+        : matchedWebsite.applicationModules?.length
+          ? "Web & Mobile Applications"
+          : "Ready-Made Website Edition"
       : matchedCategory
         ? "Custom Website Development"
         : PROJECT_TYPES[1]);
 
   let message = "";
   if (matchedWebsite) {
-    message = `Hello, I'm interested in "${matchedWebsite.name}"${
-      verifiedPackageName ? ` (${verifiedPackageName})` : ""
-    }${
-      verifiedAddons.length > 0
-        ? ` with add-ons (${verifiedAddons.map((a) => a.label).join(", ")})`
-        : ""
-    }. Please share next steps.`;
+    if (matchedWebsite.notForSale) {
+      if (matchedWebsite.saleStatus === "sold") {
+        message = `Hello, I viewed the delivered "${matchedWebsite.name}" client case study and would like to commission a similar custom ${matchedWebsite.category === "portfolio" ? "portfolio " : ""}website. Please share next steps.`;
+      } else {
+        message = `Hello, I reviewed the "${matchedWebsite.name}" live progress showcase and would like to discuss building a similar custom ${matchedWebsite.category === "ecommerce" ? "e-commerce" : "web"} platform for my brand. Please share next steps.`;
+      }
+    } else {
+      message = `Hello, I'm interested in "${matchedWebsite.name}"${
+        verifiedPackageName ? ` (${verifiedPackageName})` : ""
+      }${
+        verifiedAddons.length > 0
+          ? ` with add-ons (${verifiedAddons.map((a) => a.label).join(", ")})`
+          : ""
+      }. Please share next steps.`;
+    }
   } else if (matchedCategory) {
     const addonNote =
       verifiedAddons.length > 0
@@ -214,7 +232,9 @@ export function resolveInquiryContext(
       email: "",
       phone: "",
       projectType,
-      budget: pickBudgetRange(computedEstimate),
+      budget: isCustomAppShowcase
+        ? BUDGET_OPTIONS[4]
+        : pickBudgetRange(computedEstimate),
       categorySlug: matchedCategory?.name || "",
       websiteSlug: matchedWebsite?.name || "",
       packageName: verifiedPackageName,

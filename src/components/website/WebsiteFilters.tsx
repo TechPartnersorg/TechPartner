@@ -195,7 +195,7 @@ export function WebsiteFilters({
               <strong className="font-semibold text-[var(--foreground)]">
                 {totalResults}
               </strong>{" "}
-              {totalResults === 1 ? "edition" : "editions"}
+              {totalResults === 1 ? "project" : "projects"}
             </span>
           </div>
 
@@ -218,7 +218,7 @@ export function WebsiteFilters({
               >
                 <option value="all">All Categories ({totalLiveCount})</option>
                 {populatedCategories.length > 0 && (
-                  <optgroup label="Ready-Made Editions">
+                  <optgroup label="Active Showcases">
                     {populatedCategories.map((cat) => (
                       <option key={cat.slug} value={cat.slug}>
                         {cat.name} ({categoryCounts[cat.slug] || 0})
@@ -243,30 +243,32 @@ export function WebsiteFilters({
             </div>
 
             {/* Technology Dropdown */}
-            <div className="relative">
-              <label htmlFor="tech-filter" className="sr-only">
-                Filter by technology
-              </label>
-              <select
-                id="tech-filter"
-                value={filters.technology}
-                onChange={(e) =>
-                  onChange({ ...filters, technology: e.target.value })
-                }
-                className="h-9 appearance-none rounded-full border border-[var(--border)] bg-[var(--surface)] pl-3.5 pr-8 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--border-strong)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
-              >
-                <option value="all">All Technologies</option>
-                {technologies.map((tech) => (
-                  <option key={tech} value={tech}>
-                    {tech}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted)]"
-              />
-            </div>
+            {technologies.length > 0 && (
+              <div className="relative">
+                <label htmlFor="tech-filter" className="sr-only">
+                  Filter by technology
+                </label>
+                <select
+                  id="tech-filter"
+                  value={filters.technology}
+                  onChange={(e) =>
+                    onChange({ ...filters, technology: e.target.value })
+                  }
+                  className="h-9 appearance-none rounded-full border border-[var(--border)] bg-[var(--surface)] pl-3.5 pr-8 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--border-strong)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
+                >
+                  <option value="all">All Technologies</option>
+                  {technologies.map((tech) => (
+                    <option key={tech} value={tech}>
+                      {tech}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted)]"
+                />
+              </div>
+            )}
 
             {/* Price Tier Dropdown */}
             <div className="relative">
@@ -684,7 +686,7 @@ export function WebsiteFilters({
                     >
                       <option value="all">All Categories ({totalLiveCount})</option>
                       {populatedCategories.length > 0 && (
-                        <optgroup label="Ready-Made Editions">
+                        <optgroup label="Active Showcases">
                           {populatedCategories.map((cat) => (
                             <option key={cat.slug} value={cat.slug}>
                               {cat.name} ({categoryCounts[cat.slug] || 0})
@@ -710,35 +712,37 @@ export function WebsiteFilters({
                 </div>
 
                 {/* Technology */}
-                <div>
-                  <label
-                    htmlFor="mobile-tech-filter"
-                    className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]"
-                  >
-                    Technology
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="mobile-tech-filter"
-                      value={filters.technology}
-                      onChange={(e) =>
-                        onChange({ ...filters, technology: e.target.value })
-                      }
-                      className="h-11 w-full appearance-none rounded-full border border-[var(--border)] bg-[var(--surface)] pl-4 pr-9 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
+                {technologies.length > 0 && (
+                  <div>
+                    <label
+                      htmlFor="mobile-tech-filter"
+                      className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]"
                     >
-                      <option value="all">All Technologies</option>
-                      {technologies.map((tech) => (
-                        <option key={tech} value={tech}>
-                          {tech}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]"
-                    />
+                      Technology
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="mobile-tech-filter"
+                        value={filters.technology}
+                        onChange={(e) =>
+                          onChange({ ...filters, technology: e.target.value })
+                        }
+                        className="h-11 w-full appearance-none rounded-full border border-[var(--border)] bg-[var(--surface)] pl-4 pr-9 text-sm text-[var(--foreground)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:outline-none"
+                      >
+                        <option value="all">All Technologies</option>
+                        {technologies.map((tech) => (
+                          <option key={tech} value={tech}>
+                            {tech}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]"
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Price Tier */}
                 <div>
