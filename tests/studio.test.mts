@@ -345,11 +345,11 @@ test("URL, mailto, WhatsApp, and inquiry summary helpers format safely", () => {
   );
   assert.equal(
     normalizeSiteUrl("not-a-valid-url"),
-    "https://techpartners.vercel.app"
+    "https://www.techpartners.in"
   );
   assert.equal(
     normalizeSiteUrl("javascript:alert(1)"),
-    "https://techpartners.vercel.app"
+    "https://www.techpartners.in"
   );
 
   const mailto = buildMailtoHref({

@@ -2,7 +2,7 @@ import type { StudioConfig } from "@/types/studio";
 
 export type { StudioConfig };
 
-const DEFAULT_SITE_URL = "https://techpartners.vercel.app";
+const DEFAULT_SITE_URL = "https://www.techpartners.in";
 
 export function normalizeSiteUrl(
   rawUrl: string | undefined,

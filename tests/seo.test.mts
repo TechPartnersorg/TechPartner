@@ -169,13 +169,35 @@ test("robots.txt and sitemap.xml cover all public routes and block private APIs"
   const urls = sitemapEntries.map((entry) => entry.url);
   assert.equal(new Set(urls).size, urls.length, "Sitemap contains duplicate URLs");
 
-  // 8 core + 9 services + 2 projects + 10 blog posts = 29 URLs
+  // 8 core + 9 services + 3 active projects + 10 blog posts = 30 URLs
   assert.equal(
     urls.length,
     8 + SERVICE_SEO_DETAILS.length + WEBSITES.length + BLOG_POSTS.length
   );
+  assert.equal(studioConfig.siteUrl, "https://www.techpartners.in");
+  for (const entry of sitemapEntries) {
+    assert.ok(
+      entry.url === "https://www.techpartners.in" ||
+        entry.url.startsWith("https://www.techpartners.in/"),
+      `Unexpected sitemap domain/protocol: ${entry.url}`
+    );
+    assert.ok(
+      entry.lastModified instanceof Date && !Number.isNaN(entry.lastModified.getTime()),
+      `Invalid lastModified date for ${entry.url}`
+    );
+    assert.ok(
+      !entry.url.includes("/api/") &&
+        !entry.url.includes("/admin") &&
+        !entry.url.includes("/login") &&
+        !entry.url.includes("/auth") &&
+        !entry.url.includes("/dashboard") &&
+        !entry.url.endsWith("/portfolio"),
+      `Excluded route leaked into sitemap: ${entry.url}`
+    );
+  }
   assert.ok(urls.includes(`${studioConfig.siteUrl}/services/website-design`));
   assert.ok(urls.includes(`${studioConfig.siteUrl}/blog/website-development-cost-in-india`));
+  assert.ok(urls.includes(`${studioConfig.siteUrl}/websites/advocates-management-application`));
 });
 
 test("JSON-LD builders output valid schema without fabricated LocalBusiness addresses", () => {
