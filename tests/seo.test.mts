@@ -173,12 +173,17 @@ test("all website preview images and gallery assets exist and have descriptive A
 
 test("robots.txt and sitemap.xml cover all public routes and block private APIs", () => {
   const robotsConfig = robots();
-  assert.equal(robotsConfig.sitemap, `${studioConfig.siteUrl}/sitemap.xml`);
+  assert.equal(robotsConfig.sitemap, "https://www.techpartners.in/sitemap.xml");
   const rules = Array.isArray(robotsConfig.rules)
     ? robotsConfig.rules
     : [robotsConfig.rules];
-  assert.ok(rules.some((r) => String(r.disallow).includes("/api/")));
-  assert.ok(rules.some((r) => String(r.disallow).includes("/admin/")));
+  assert.ok(rules.some((r) => String(r.allow).includes("/")));
+  for (const blocked of ["/api/", "/admin/", "/dashboard/", "/auth/", "/login/"]) {
+    assert.ok(
+      rules.some((r) => String(r.disallow).includes(blocked)),
+      `Expected robots.txt to disallow ${blocked}`
+    );
+  }
 
   const sitemapEntries = sitemap();
   const urls = sitemapEntries.map((entry) => entry.url);
