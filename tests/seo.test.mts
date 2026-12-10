@@ -119,6 +119,21 @@ test("metadata builders omit deprecated meta keywords and provide valid canonica
   const blogMeta = buildBlogPostMetadata(BLOG_POSTS[0]);
   assert.equal("keywords" in blogMeta, false);
   assert.equal(blogMeta.alternates?.canonical, `/blog/${BLOG_POSTS[0].slug}`);
+
+  assert.equal(homeMeta.openGraph?.siteName, "TechPartners");
+  assert.equal(homeMeta.openGraph?.url, "https://www.techpartners.in");
+  assert.equal(
+    (homeMeta.openGraph as { type?: string } | undefined)?.type,
+    "website"
+  );
+  assert.equal(
+    (homeMeta.twitter as { card?: string } | undefined)?.card,
+    "summary_large_image"
+  );
+  const aboutMeta = buildCoreMetadata("about");
+  assert.equal("images" in (homeMeta.openGraph ?? {}), false);
+  assert.ok(Array.isArray(aboutMeta.openGraph?.images));
+  assert.ok(Array.isArray(serviceMeta.openGraph?.images));
 });
 
 test("internal links across SEO entries, services, and blog posts resolve to valid routes", () => {

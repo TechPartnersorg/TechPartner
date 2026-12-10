@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BRANDING_ASSETS } from "@/config/branding";
 import { studioConfig } from "@/config/studio";
 import { BLOG_POSTS } from "@/data/blog";
 import { SERVICE_SEO_DETAILS } from "@/data/service-seo";
@@ -358,9 +357,18 @@ export function getAllSeoEntries(): SeoKeywordEntry[] {
   ];
 }
 
+const DEFAULT_SOCIAL_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Build Your Digital Presence With TechPartners — Professional Websites. Modern Design. Powerful Experiences.",
+} as const;
+
 export function buildCoreMetadata(key: keyof typeof CORE_PAGE_SEO): Metadata {
   const entry = CORE_PAGE_SEO[key];
   const canonicalUrl = `${studioConfig.siteUrl}${entry.canonicalPath === "/" ? "" : entry.canonicalPath}`;
+  const includeExplicitSocialImage = key !== "home";
 
   return {
     title:
@@ -380,20 +388,13 @@ export function buildCoreMetadata(key: keyof typeof CORE_PAGE_SEO): Metadata {
       siteName: studioConfig.name,
       title: entry.ogTitle,
       description: entry.ogDescription,
-      images: [
-        {
-          url: BRANDING_ASSETS.metadata.ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${studioConfig.name} — Digital Showroom & Custom Engineering`,
-        },
-      ],
+      ...(includeExplicitSocialImage ? { images: [DEFAULT_SOCIAL_IMAGE] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: entry.ogTitle,
       description: entry.ogDescription,
-      images: [BRANDING_ASSETS.metadata.ogImage],
+      ...(includeExplicitSocialImage ? { images: [DEFAULT_SOCIAL_IMAGE] } : {}),
     },
   };
 }
@@ -417,9 +418,7 @@ export function buildServiceMetadata(service: ServiceSeoDetail): Metadata {
       description: service.metaDescription,
       images: [
         {
-          url: BRANDING_ASSETS.metadata.ogImage,
-          width: 1200,
-          height: 630,
+          ...DEFAULT_SOCIAL_IMAGE,
           alt: `${service.h1} — ${studioConfig.name}`,
         },
       ],
@@ -428,7 +427,12 @@ export function buildServiceMetadata(service: ServiceSeoDetail): Metadata {
       card: "summary_large_image",
       title: `${service.seoTitle} | ${studioConfig.name}`,
       description: service.metaDescription,
-      images: [BRANDING_ASSETS.metadata.ogImage],
+      images: [
+        {
+          ...DEFAULT_SOCIAL_IMAGE,
+          alt: `${service.h1} — ${studioConfig.name}`,
+        },
+      ],
     },
   };
 }
