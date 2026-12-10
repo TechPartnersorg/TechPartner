@@ -1,0 +1,78 @@
+# TechPartners
+
+> TechPartners is an independent website design and custom software engineering studio in India offering ready-made website editions (starting from ₹4,999) and bespoke full-stack web, mobile, API, and AI development (starting from ₹4,000).
+
+## Company Overview
+
+- **Website:** https://www.techpartners.in
+- **Background:** TechPartners started among a group of friends sharing technical ideas and grew into a collaborative team of 15+ IT specialists working together across discovery, architecture, design, engineering, testing, deployment, and ongoing maintenance.
+- **Team Capabilities:** Software and solution architecture, UI/UX design, frontend engineering, backend and API development, full-stack web development, native and cross-platform mobile development, database engineering, DevOps and cloud engineering, AI/ML and LLM workflow integration, quality assurance testing, and security and performance engineering.
+- **Business Objectives:** Deliver fast, responsive, accessible, SEO-ready websites and custom software products with transparent INR pricing, requirement-driven stack selection, clean modular codebases, and structured post-launch support.
+- **Technology Expertise:**
+  - **Frontend:** React, Next.js, Angular, Vue.js, Svelte, HTML, CSS, JavaScript, TypeScript, Tailwind CSS
+  - **Backend & APIs:** Node.js, Python, Java, PHP, Go, C#, .NET, Ruby, REST and GraphQL APIs
+  - **Mobile:** Flutter, React Native, Android (Java, Kotlin), iOS
+  - **Databases & Cloud:** PostgreSQL, MySQL, MongoDB, SQL, Docker, CI/CD, cloud infrastructure
+  - **Creative & Motion:** GSAP, Motion, Three.js
+  - **AI & Automation:** Python AI/ML integrations, LLM workflows, webhooks, automated business workflows
+- **Technology Selection Principle:** TechPartners selects frontend, backend, mobile, and database technologies around each project's functional requirements, scalability targets, and integrations rather than locking clients into a single preset stack.
+
+## Services
+
+TechPartners offers nine core service categories alongside two transparent engagement models—Ready-Made Website customization (starting from ₹4,999) and Custom Website Development from scratch (starting from ₹4,000 for 4 base pages, plus ₹500 per extra page):
+
+- [Website Design](https://www.techpartners.in/services/website-design): Custom UI/UX design systems, responsive mobile-first layouts, light and dark theme tokens, and website redesigns.
+- [Website Development](https://www.techpartners.in/services/website-development): Requirement-driven full-stack website engineering with clean modular code, server-side validation, and technical SEO foundations.
+- [E-commerce](https://www.techpartners.in/services/ecommerce): Online storefronts featuring product catalogs, search and filtering, cart flows, order and inventory management, and Razorpay, Stripe, or UPI payment integration.
+- [Business Websites](https://www.techpartners.in/services/business-websites): Corporate and service-firm websites structured to present capabilities, showcase work, and route qualified inquiries via WhatsApp, email, or project briefs.
+- [Landing Pages](https://www.techpartners.in/services/landing-pages): Focused single-narrative pages built for product launches, announcements, and campaigns with fast load performance and clean metadata.
+- [Web & Mobile Applications](https://www.techpartners.in/services/web-applications): Custom web applications, customer portals, role-based admin dashboards, booking systems, and companion mobile apps (Flutter, React Native, Android, iOS).
+- [Interactive & Motion Websites](https://www.techpartners.in/services/3d-interactive-websites): Timeline-driven scroll storytelling and hardware-accelerated interactions built with GSAP, Motion, and Three.js, including reduced-motion and mobile fallbacks.
+- [API & Cloud Integration](https://www.techpartners.in/services/api-integration): Server-side integrations for payment gateways, WhatsApp/SMS/email alerts, CRM pipelines, Google Maps, databases, and Python AI/ML or LLM endpoints.
+- [Maintenance](https://www.techpartners.in/services/maintenance): Structured monthly (Starter ₹999/month, Growth ₹2,499/month, Pro Engineering ₹4,999/month), annual (Annual Essential ₹9,999/year, Annual Priority ₹24,999/year), and custom SLA plans covering security patches, backups, bug fixes, and performance reviews.
+
+## Portfolio and Projects
+
+- **Public Showroom & Portfolio:** https://www.techpartners.in/websites
+- [Advocates Management Application](https://www.techpartners.in/websites/advocates-management-application): Multi-role legal practice platform with dedicated Client, Advocate, and Admin portals covering case tracking, consultation scheduling, document repositories, Bar Council verification approvals, and operational analytics (available for customization).
+- [PJ Essence](https://www.techpartners.in/websites/pj-essence): Active client e-commerce build for a luxury perfumery and artisanal attar storefront featuring Top/Heart/Base olfactory note breakdowns, seasonal vault browsing, and multi-facet filtering (work-in-progress showcase, not for sale).
+- [Vignesh S — Engineering Portfolio](https://www.techpartners.in/websites/vignesh-career-portfolio): Live production engineering portfolio built for a C++ and industrial automation engineer featuring 10-section sticky navigation, career timelines, impact metrics, and an interactive certificate preview lightbox (delivered and sold client showcase).
+
+## Business Information
+
+- **About Us:** https://www.techpartners.in/about
+- **Contact:** https://www.techpartners.in/contact
+- **Customer Enquiry & Project Brief:** https://www.techpartners.in/contact
+- **Interactive Pricing Configurator:** https://www.techpartners.in/services#custom-configurator
+- **Email:** techpartner.support@gmail.com
+- **WhatsApp:** +91 7092 26 4160 (https://wa.me/917092264160)
+- **Typical Response Time:** Within 24 hours
+- **Service Coverage:** India (collaborating remotely with businesses across Chennai, Bangalore, Hyderabad, Mumbai, Coimbatore, Madurai, Delhi, Pune, Kochi, and nationwide)
+
+## Website Navigation
+
+### Core Pages
+- [Home](https://www.techpartners.in)
+- [Websites Showroom & Portfolio](https://www.techpartners.in/websites)
+- [Services & Pricing Configurator](https://www.techpartners.in/services)
+- [Insights & Technical Guides (Blog)](https://www.techpartners.in/blog)
+- [About Us](https://www.techpartners.in/about)
+- [Contact & Project Inquiry](https://www.techpartners.in/contact)
+- [Privacy Policy](https://www.techpartners.in/privacy)
+- [Terms & Conditions](https://www.techpartners.in/terms)
+
+### Insights & Technical Guides
+- [Website Development Cost in India](https://www.techpartners.in/blog/website-development-cost-in-india)
+- [How to Choose the Right Website Development Company in India](https://www.techpartners.in/blog/how-to-choose-the-right-website-development-company)
+- [Custom Website vs Ready-Made Website](https://www.techpartners.in/blog/custom-website-vs-ready-made-website)
+- [React vs Next.js for Business Websites](https://www.techpartners.in/blog/react-vs-nextjs-for-business-websites)
+- [How Much Does an E-Commerce Website Cost in India?](https://www.techpartners.in/blog/how-much-does-an-ecommerce-website-cost)
+- [Benefits of Custom Web Application Development](https://www.techpartners.in/blog/benefits-of-custom-web-application-development)
+- [Why Every Small Business Needs a Dedicated Website](https://www.techpartners.in/blog/why-every-small-business-needs-a-website)
+- [Website Maintenance: Complete Business Guide](https://www.techpartners.in/blog/website-maintenance-complete-business-guide)
+- [How Payment Gateway Integration Works](https://www.techpartners.in/blog/how-payment-gateway-integration-works)
+- [How AI & LLM Integration Can Improve Business Web Applications](https://www.techpartners.in/blog/how-ai-integration-can-improve-business-applications)
+
+### Machine-Readable Discovery
+- [Sitemap](https://www.techpartners.in/sitemap.xml)
+- [Robots Policy](https://www.techpartners.in/robots.txt)
