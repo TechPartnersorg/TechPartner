@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import robots from "@/app/robots";
@@ -277,4 +277,66 @@ test("JSON-LD builders output valid schema without fabricated LocalBusiness addr
 
   const post = buildBlogPostingJsonLd(BLOG_POSTS[0]);
   assert.equal(post["@type"], "BlogPosting");
+});
+
+test("primary favicon and apple touch icon are valid square PNGs and unblocked by robots.txt", () => {
+  const faviconPath = path.join(process.cwd(), "public", "favicon.png");
+  const appleIconPath = path.join(process.cwd(), "public", "apple-touch-icon.png");
+
+  assert.ok(existsSync(faviconPath), "Missing public/favicon.png");
+  assert.ok(existsSync(appleIconPath), "Missing public/apple-touch-icon.png");
+
+  // Ensure no conflicting Next.js file-convention icons shadow /favicon.png
+  for (const conflicting of [
+    "src/app/favicon.ico",
+    "src/app/icon.png",
+    "src/app/apple-icon.png",
+  ]) {
+    assert.equal(
+      existsSync(path.join(process.cwd(), conflicting)),
+      false,
+      `Conflicting app icon still exists: ${conflicting}`
+    );
+  }
+
+  const parsePngSize = (filePath: string) => {
+    const buf = readFileSync(filePath);
+    assert.equal(
+      buf.subarray(0, 8).toString("hex"),
+      "89504e470d0a1a0a",
+      `Invalid PNG signature: ${filePath}`
+    );
+    return {
+      width: buf.readUInt32BE(16),
+      height: buf.readUInt32BE(20),
+    };
+  };
+
+  const faviconSize = parsePngSize(faviconPath);
+  assert.equal(faviconSize.width, faviconSize.height, "Favicon must be 1:1 square");
+  assert.ok(faviconSize.width >= 96, "Favicon must be at least 96x96");
+
+  const appleSize = parsePngSize(appleIconPath);
+  assert.equal(appleSize.width, appleSize.height, "Apple touch icon must be square");
+  assert.ok(appleSize.width >= 180, "Apple touch icon must be at least 180x180");
+
+  const robotsRules = robots().rules;
+  const rules = Array.isArray(robotsRules) ? robotsRules : [robotsRules];
+  for (const rule of rules) {
+    const disallowed = Array.isArray(rule.disallow)
+      ? rule.disallow
+      : rule.disallow
+        ? [rule.disallow]
+        : [];
+    assert.equal(
+      disallowed.some((p) => p === "/favicon.png" || p === "/apple-touch-icon.png"),
+      false
+    );
+  }
+
+  const org = buildOrganizationJsonLd();
+  assert.deepEqual(org.logo, {
+    "@type": "ImageObject",
+    url: `${studioConfig.siteUrl}/branding/icons/app-icon-dark.png`,
+  });
 });

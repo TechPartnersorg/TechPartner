@@ -3,7 +3,6 @@ import {
   JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from "next/font/google";
-import { BRANDING_ASSETS } from "@/config/branding";
 import { buildCoreMetadata } from "@/config/seo";
 import { studioConfig } from "@/config/studio";
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/seo-schema";
@@ -37,12 +36,10 @@ export const metadata: Metadata = {
   },
   description: studioConfig.description,
   icons: {
-    icon: [
-      { url: BRANDING_ASSETS.icons.favicon16, sizes: "16x16", type: "image/png" },
-      { url: BRANDING_ASSETS.icons.favicon32, sizes: "32x32", type: "image/png" },
-      { url: BRANDING_ASSETS.icons.dark, sizes: "512x512", type: "image/png" },
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
-    apple: BRANDING_ASSETS.icons.dark,
   },
   openGraph: homeSeo.openGraph,
   twitter: homeSeo.twitter,
