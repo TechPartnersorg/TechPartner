@@ -75,7 +75,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
-      <JsonLd data={buildServiceJsonLd(serviceSeo)} />
+      <JsonLd data={buildServiceJsonLd(serviceSeo, baseService.title)} />
 
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]/35">

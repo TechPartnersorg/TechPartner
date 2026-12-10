@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { buildMailtoHref, buildWhatsAppHref } from "@/config/studio";
 import { formatWebsitePrice } from "@/lib/catalog";
-import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo-schema";
+import { buildBreadcrumbJsonLd, buildWebsiteShowcaseJsonLd } from "@/lib/seo-schema";
 import type {
   ConfigurableFeature,
   MaintenancePlanConfig,
@@ -87,7 +87,7 @@ export function WebsiteDetails({
   return (
     <div className="pb-10 sm:pb-14">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
-      <JsonLd data={buildProductJsonLd(website)} />
+      <JsonLd data={buildWebsiteShowcaseJsonLd(website)} />
       {/* Top Hero Header */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]/35">
         <div

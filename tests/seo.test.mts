@@ -22,14 +22,14 @@ import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildOrganizationJsonLd,
-  buildProductJsonLd,
   buildServiceCatalogJsonLd,
   buildServiceJsonLd,
   buildWebsiteJsonLd,
+  buildWebsiteShowcaseJsonLd,
 } from "@/lib/seo-schema";
 
-test("all 9 studio services have matching SEO detail pages and all 10 blog posts exist", () => {
-  assert.equal(SERVICE_SEO_DETAILS.length, 9);
+test("all 15 studio services have matching SEO detail pages and all 10 blog posts exist", () => {
+  assert.equal(SERVICE_SEO_DETAILS.length, 15);
   assert.equal(BLOG_POSTS.length, 10);
 
   const serviceSlugs = new Set(STUDIO_SERVICES.map((s) => s.slug));
@@ -178,6 +178,9 @@ test("robots.txt and sitemap.xml cover all public routes and block private APIs"
     ? robotsConfig.rules
     : [robotsConfig.rules];
   assert.ok(rules.some((r) => String(r.allow).includes("/")));
+  assert.ok(rules.some((r) => String(r.userAgent).includes("OAI-SearchBot")));
+  assert.ok(rules.some((r) => String(r.userAgent).includes("Googlebot")));
+  assert.ok(rules.some((r) => String(r.userAgent).includes("Bingbot")));
   for (const blocked of ["/api/", "/admin/", "/dashboard/", "/auth/", "/login/"]) {
     assert.ok(
       rules.some((r) => String(r.disallow).includes(blocked)),
@@ -189,7 +192,7 @@ test("robots.txt and sitemap.xml cover all public routes and block private APIs"
   const urls = sitemapEntries.map((entry) => entry.url);
   assert.equal(new Set(urls).size, urls.length, "Sitemap contains duplicate URLs");
 
-  // 8 core + 9 services + 3 active projects + 10 blog posts = 30 URLs
+  // 8 core + 15 services + 3 active projects + 10 blog posts = 36 URLs
   assert.equal(
     urls.length,
     8 + SERVICE_SEO_DETAILS.length + WEBSITES.length + BLOG_POSTS.length
@@ -216,6 +219,12 @@ test("robots.txt and sitemap.xml cover all public routes and block private APIs"
     );
   }
   assert.ok(urls.includes(`${studioConfig.siteUrl}/services/website-design`));
+  assert.ok(urls.includes(`${studioConfig.siteUrl}/services/mobile-app-development`));
+  assert.ok(urls.includes(`${studioConfig.siteUrl}/services/website-redesign`));
+  assert.ok(urls.includes(`${studioConfig.siteUrl}/services/clothing-fashion-websites`));
+  assert.ok(urls.includes(`${studioConfig.siteUrl}/services/boutique-websites`));
+  assert.ok(urls.includes(`${studioConfig.siteUrl}/services/affordable-small-business-websites`));
+  assert.ok(urls.includes(`${studioConfig.siteUrl}/services/startup-websites`));
   assert.ok(urls.includes(`${studioConfig.siteUrl}/blog/website-development-cost-in-india`));
   assert.ok(urls.includes(`${studioConfig.siteUrl}/websites/advocates-management-application`));
 });
@@ -237,11 +246,31 @@ test("JSON-LD builders output valid schema without fabricated LocalBusiness addr
   const serviceCatalog = buildServiceCatalogJsonLd(STUDIO_SERVICES);
   assert.equal(serviceCatalog["@type"], "Service");
 
-  const serviceDetail = buildServiceJsonLd(SERVICE_SEO_DETAILS[0]);
+  const serviceDetail = buildServiceJsonLd(
+    SERVICE_SEO_DETAILS[0],
+    STUDIO_SERVICES[0].title
+  );
   assert.equal(serviceDetail["@type"], "Service");
 
-  const product = buildProductJsonLd(WEBSITES[0]);
-  assert.equal(product["@type"], "Product");
+  // Unpriced customizable showcase uses Service (no invalid Product without offers)
+  const customShowcase = buildWebsiteShowcaseJsonLd(WEBSITES[0]);
+  assert.equal(customShowcase["@type"], "Service");
+  assert.equal("offers" in customShowcase, false);
+
+  // Not-for-sale client showcases use CreativeWork
+  for (const site of WEBSITES.filter((w) => w.notForSale)) {
+    const work = buildWebsiteShowcaseJsonLd(site);
+    assert.equal(work["@type"], "CreativeWork");
+  }
+
+  // Genuine priced product includes Product + valid INR offers
+  const pricedProduct = buildWebsiteShowcaseJsonLd({
+    ...WEBSITES[0],
+    price: 25000,
+    notForSale: false,
+  });
+  assert.equal(pricedProduct["@type"], "Product");
+  assert.ok("offers" in pricedProduct && pricedProduct.offers);
 
   const faq = buildFaqJsonLd(SERVICE_SEO_DETAILS[0].faqs);
   assert.equal(faq?.["@type"], "FAQPage");

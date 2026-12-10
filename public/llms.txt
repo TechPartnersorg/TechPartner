@@ -19,17 +19,23 @@
 
 ## Services
 
-TechPartners offers nine core service categories alongside two transparent engagement models—Ready-Made Website customization (starting from ₹4,999) and Custom Website Development from scratch (starting from ₹4,000 for 4 base pages, plus ₹500 per extra page):
+TechPartners offers dedicated service categories alongside two transparent engagement models—Ready-Made Website customization (starting from ₹4,999) and Custom Website Development from scratch (starting from ₹4,000 for 4 base pages, plus ₹500 per extra page):
 
-- [Website Design](https://www.techpartners.in/services/website-design): Custom UI/UX design systems, responsive mobile-first layouts, light and dark theme tokens, and website redesigns.
-- [Website Development](https://www.techpartners.in/services/website-development): Requirement-driven full-stack website engineering with clean modular code, server-side validation, and technical SEO foundations.
+- [Business Websites](https://www.techpartners.in/services/business-websites): Corporate, startup, and small-business websites structured to present capabilities, showcase work, and route qualified inquiries via WhatsApp, email, or project briefs.
 - [E-commerce](https://www.techpartners.in/services/ecommerce): Online storefronts featuring product catalogs, search and filtering, cart flows, order and inventory management, and Razorpay, Stripe, or UPI payment integration.
-- [Business Websites](https://www.techpartners.in/services/business-websites): Corporate and service-firm websites structured to present capabilities, showcase work, and route qualified inquiries via WhatsApp, email, or project briefs.
+- [Custom Web Applications](https://www.techpartners.in/services/web-applications): Custom SaaS platforms, customer portals, role-based admin dashboards, and booking systems engineered around business logic.
+- [Mobile App Development](https://www.techpartners.in/services/mobile-app-development): Custom Android (Java/Kotlin), iOS, Flutter, and React Native mobile applications connected to secure REST/GraphQL backend APIs.
+- [UI/UX & Website Design](https://www.techpartners.in/services/website-design): Custom UI/UX design systems, wireframes, responsive mobile-first layouts, and light/dark visual systems for websites and digital products.
+- [Website Redesign](https://www.techpartners.in/services/website-redesign): UX modernization, responsive layout upgrades, Core Web Vitals performance improvements, and SEO-safe 301 redirect migrations for existing websites.
+- [Website Development](https://www.techpartners.in/services/website-development): Requirement-driven full-stack website engineering with clean modular code, server-side validation, and technical SEO foundations.
 - [Landing Pages](https://www.techpartners.in/services/landing-pages): Focused single-narrative pages built for product launches, announcements, and campaigns with fast load performance and clean metadata.
-- [Web & Mobile Applications](https://www.techpartners.in/services/web-applications): Custom web applications, customer portals, role-based admin dashboards, booking systems, and companion mobile apps (Flutter, React Native, Android, iOS).
 - [Interactive & Motion Websites](https://www.techpartners.in/services/3d-interactive-websites): Timeline-driven scroll storytelling and hardware-accelerated interactions built with GSAP, Motion, and Three.js, including reduced-motion and mobile fallbacks.
 - [API & Cloud Integration](https://www.techpartners.in/services/api-integration): Server-side integrations for payment gateways, WhatsApp/SMS/email alerts, CRM pipelines, Google Maps, databases, and Python AI/ML or LLM endpoints.
 - [Maintenance](https://www.techpartners.in/services/maintenance): Structured monthly (Starter ₹999/month, Growth ₹2,499/month, Pro Engineering ₹4,999/month), annual (Annual Essential ₹9,999/year, Annual Priority ₹24,999/year), and custom SLA plans covering security patches, backups, bug fixes, and performance reviews.
+- [Clothing & Fashion Websites](https://www.techpartners.in/services/clothing-fashion-websites): Apparel brand lookbooks, size/color variant catalogs, style filtering, WhatsApp ordering, and Razorpay/UPI online stores for fashion businesses in India.
+- [Boutique Websites](https://www.techpartners.in/services/boutique-websites): Editorial boutique websites featuring curated collections, custom-fit studio appointments, WhatsApp catalog enquiries, and optional online checkout.
+- [Affordable Small Business Websites](https://www.techpartners.in/services/affordable-small-business-websites): Transparent entry-level websites starting from ₹4,000 (4-page custom base) or ₹4,999 (ready-made customization) built for small businesses across India.
+- [Startup Websites](https://www.techpartners.in/services/startup-websites): Product launch sites, early-access waitlists, investor overview pages, and scalable MVP web/mobile portals for Indian startups.
 
 ## Portfolio and Projects
 

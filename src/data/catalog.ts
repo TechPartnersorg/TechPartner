@@ -759,20 +759,116 @@ export const DEFAULT_DISCOUNTS: DiscountRule[] = [
 
 export const STUDIO_SERVICES: ServiceCategory[] = [
   {
+    id: "business-websites",
+    slug: "business-websites",
+    title: "Business Websites",
+    subtitle: "Corporate & Small Business Platforms",
+    description:
+      "End-to-end corporate, startup, and small-business websites structured to clarify what you offer, showcase real work, and route qualified inquiries straight to you.",
+    deliverables: [
+      "Service & capability page architecture",
+      "Case study or portfolio showcase modules",
+      "Direct WhatsApp, email & inquiry routing",
+      "Privacy, terms & technical SEO foundations",
+    ],
+    idealFor: "Startups, SMEs, advisory firms, clinics, and established businesses across India.",
+    iconName: "Building2",
+  },
+  {
+    id: "ecommerce",
+    slug: "ecommerce",
+    title: "E-commerce",
+    subtitle: "Custom Online Stores & Catalogs",
+    description:
+      "Product showcases, structured category filtering, cart workflows, order & inventory management, and server-verified Razorpay, Stripe, or UPI payment integrations.",
+    deliverables: [
+      "Product & collection architecture",
+      "Search, filtering & variant selection UX",
+      "Payment gateway & order tracking integration",
+      "Mobile-first storefront experience",
+    ],
+    idealFor: "D2C brands, retail stores, and small businesses selling online in India.",
+    iconName: "ShoppingBag",
+  },
+  {
+    id: "web-applications",
+    slug: "web-applications",
+    title: "Custom Web Applications",
+    subtitle: "SaaS Platforms, Portals & Dashboards",
+    description:
+      "Custom web applications, customer portals, SaaS platforms, and role-based admin dashboards engineered around your exact business workflows and database logic.",
+    deliverables: [
+      "Modular frontend & backend API architecture",
+      "Authentication, RBAC & database persistence",
+      "Interactive configurators, calculators & dashboards",
+      "Scalable multi-role portal workflows",
+    ],
+    idealFor: "SaaS teams, internal tools, booking systems, and multi-user web portals.",
+    iconName: "AppWindow",
+  },
+  {
+    id: "mobile-app-development",
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
+    subtitle: "Android, iOS & Cross-Platform Apps",
+    description:
+      "Custom Android (Java/Kotlin), iOS, Flutter, and React Native mobile applications engineered for smooth usability and connected seamlessly to your backend APIs.",
+    deliverables: [
+      "Cross-platform (Flutter / React Native) or native builds",
+      "REST/GraphQL backend & push notification integration",
+      "Secure login, offline-friendly state & mobile UX",
+      "Play Store & App Store release readiness",
+    ],
+    idealFor: "Businesses extending web platforms to Android and iOS mobile users.",
+    iconName: "Smartphone",
+  },
+  {
     id: "website-design",
     slug: "website-design",
-    title: "Website Design",
-    subtitle: "Bespoke UI/UX & Visual Direction",
+    title: "UI/UX & Website Design",
+    subtitle: "Bespoke UI/UX & Visual Systems",
     description:
-      "Architectural typography, disciplined grids, and custom light/dark visual systems designed specifically around your brand positioning — never generic templates.",
+      "User-centered UI/UX design, architectural typography, disciplined grids, and responsive light/dark visual systems crafted around your brand and product goals.",
     deliverables: [
-      "Visual direction & color token system",
+      "User flows, wireframes & UI design systems",
       "Responsive desktop, tablet & mobile layouts",
       "Interactive motion choreography plan",
-      "Component hierarchy & UI specifications",
+      "Accessible contrast & component specifications",
     ],
-    idealFor: "Brands seeking an unmistakable digital identity before engineering begins.",
+    idealFor: "Brands and startups seeking clear, modern website or app UI/UX design.",
     iconName: "Palette",
+  },
+  {
+    id: "website-redesign",
+    slug: "website-redesign",
+    title: "Website Redesign",
+    subtitle: "UX Modernization, Speed & SEO Migration",
+    description:
+      "Transform outdated, slow, or non-responsive websites into fast, mobile-first modern platforms while preserving existing search URLs, redirects, and metadata.",
+    deliverables: [
+      "UX, mobile responsiveness & Core Web Vitals audit",
+      "URL preservation & 301 redirect mapping",
+      "Modern responsive UI & clean semantic code",
+      "Updated metadata, sitemaps & conversion flows",
+    ],
+    idealFor: "Businesses upgrading legacy websites for better mobile UX, speed, and enquiries.",
+    iconName: "RefreshCw",
+  },
+  {
+    id: "maintenance",
+    slug: "maintenance",
+    title: "Maintenance",
+    subtitle: "Ongoing Refinement, Updates & Care",
+    description:
+      "Structured monthly, annual, and custom maintenance plans covering bug fixing, security patches, backups, performance optimization, and defined support hours.",
+    deliverables: [
+      "Security patches & dependency updates",
+      "Scheduled backup & recovery checks",
+      "Performance, SEO & compatibility reviews",
+      "Transparent included hours & SLA response window",
+    ],
+    idealFor: "Clients who want predictable ongoing engineering care after launch.",
+    iconName: "ShieldCheck",
   },
   {
     id: "website-development",
@@ -791,38 +887,6 @@ export const STUDIO_SERVICES: ServiceCategory[] = [
     iconName: "Code2",
   },
   {
-    id: "ecommerce",
-    slug: "ecommerce",
-    title: "E-commerce",
-    subtitle: "Editorial Storefronts & Product Catalogs",
-    description:
-      "Product showcases, structured category filtering, cart workflows, order & inventory management, and payment gateway integrations.",
-    deliverables: [
-      "Product & collection architecture",
-      "Search, filtering & variant selection UX",
-      "Payment gateway & order tracking integration",
-      "Mobile-first storefront experience",
-    ],
-    idealFor: "Boutique labels, retail brands, and direct-to-consumer catalogs.",
-    iconName: "ShoppingBag",
-  },
-  {
-    id: "business-websites",
-    slug: "business-websites",
-    title: "Business Websites",
-    subtitle: "Credible Digital Headquarters",
-    description:
-      "End-to-end corporate and service-firm platforms structured to clarify what you offer, showcase real work, and route qualified inquiries straight to you.",
-    deliverables: [
-      "Service & capability page architecture",
-      "Case study or portfolio showcase modules",
-      "Direct WhatsApp, email & inquiry routing",
-      "Privacy, terms & compliance foundations",
-    ],
-    idealFor: "Advisory firms, hospitality brands, clinics, and established local leaders.",
-    iconName: "Building2",
-  },
-  {
     id: "landing-pages",
     slug: "landing-pages",
     title: "Landing Pages",
@@ -837,22 +901,6 @@ export const STUDIO_SERVICES: ServiceCategory[] = [
     ],
     idealFor: "Founders, product launches, executive events, and focused campaigns.",
     iconName: "Sparkles",
-  },
-  {
-    id: "web-applications",
-    slug: "web-applications",
-    title: "Web & Mobile Applications",
-    subtitle: "Full-Stack Platforms, Portals & Apps",
-    description:
-      "Custom web applications, customer portals, admin dashboards, and companion mobile apps (Flutter, React Native, Android, iOS) tailored to operational logic.",
-    deliverables: [
-      "Modular frontend & backend API architecture",
-      "Authentication, RBAC & database persistence",
-      "Interactive configurators, calculators & dashboards",
-      "Cross-platform mobile options when required",
-    ],
-    idealFor: "SaaS teams, internal tools, booking systems, and multi-user platforms.",
-    iconName: "AppWindow",
   },
   {
     id: "interactive-experiences",
@@ -887,20 +935,68 @@ export const STUDIO_SERVICES: ServiceCategory[] = [
     iconName: "Plug",
   },
   {
-    id: "maintenance",
-    slug: "maintenance",
-    title: "Maintenance",
-    subtitle: "Ongoing Refinement, Updates & Care",
+    id: "clothing-fashion-websites",
+    slug: "clothing-fashion-websites",
+    title: "Clothing & Fashion Websites",
+    subtitle: "Apparel Lookbooks & Fashion Stores",
     description:
-      "Structured monthly, annual, and custom maintenance plans covering bug fixes, security patches, backups, health reports, and defined support hours.",
+      "Custom clothing and fashion brand websites built for visual lookbooks, size and color variants, style filtering, WhatsApp enquiries, and Razorpay/UPI checkout.",
     deliverables: [
-      "Security patches & dependency updates",
-      "Scheduled backup & recovery checks",
-      "Performance, SEO & compatibility reviews",
-      "Transparent included hours & SLA response window",
+      "Apparel catalog with size, color & collection variants",
+      "Lookbook galleries & mobile-first shopping UX",
+      "Razorpay, Stripe or UPI payment & order tracking",
+      "Inventory controls & SEO-structured product pages",
     ],
-    idealFor: "Clients who want predictable ongoing engineering care after launch.",
-    iconName: "ShieldCheck",
+    idealFor: "Clothing labels, streetwear brands, ethnic wear stores, and fashion businesses in India.",
+    iconName: "ShoppingBag",
+  },
+  {
+    id: "boutique-websites",
+    slug: "boutique-websites",
+    title: "Boutique Websites",
+    subtitle: "Curated Showcases & Custom Orders",
+    description:
+      "Tailored boutique websites highlighting curated collections, bespoke tailoring or styling appointments, WhatsApp catalog orders, and optional online checkout.",
+    deliverables: [
+      "Editorial collection & designer lookbook pages",
+      "Custom-fit appointment & WhatsApp inquiry flows",
+      "Optional cart, Razorpay/UPI checkout & stock tracking",
+      "Fast mobile browsing for social & search visitors",
+    ],
+    idealFor: "Independent boutiques, bridal studios, designer labels, and specialty retail shops.",
+    iconName: "Sparkles",
+  },
+  {
+    id: "affordable-small-business-websites",
+    slug: "affordable-small-business-websites",
+    title: "Affordable Small Business Websites",
+    subtitle: "Transparent Entry Packages for SMEs",
+    description:
+      "Cost-effective business websites starting from ₹4,000 (4-page custom base) or ₹4,999 (ready-made customization), designed to help Indian small businesses capture search leads.",
+    deliverables: [
+      "Clear itemized INR pricing with zero hidden agency fees",
+      "Mobile-friendly services, about & contact pages",
+      "Direct WhatsApp & validated email inquiry routing",
+      "Clean technical SEO & optional ₹999/mo maintenance",
+    ],
+    idealFor: "Small businesses, local service firms, clinics, and independent professionals in India.",
+    iconName: "Briefcase",
+  },
+  {
+    id: "startup-websites",
+    slug: "startup-websites",
+    title: "Startup Websites",
+    subtitle: "Launch Sites, Waitlists & MVP Portals",
+    description:
+      "High-clarity startup websites engineered for product launches, early-access waitlists, investor overview pages, user onboarding, and scalable SaaS expansion.",
+    deliverables: [
+      "Product positioning, pricing & FAQ architecture",
+      "Waitlist capture, CRM & email API integration",
+      "Clean Next.js / React or custom stack ready to scale",
+      "Optional authentication, RBAC & dashboard modules",
+    ],
+    idealFor: "Early-stage founders, SaaS startups, D2C brands, and tech teams launching in India.",
+    iconName: "Rocket",
   },
 ];
 

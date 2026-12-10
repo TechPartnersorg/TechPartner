@@ -3,45 +3,45 @@ import type { ServiceSeoDetail } from "@/types/studio";
 export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
   {
     slug: "website-design",
-    seoTitle: "Custom Website Design & UI/UX Services in India",
+    seoTitle: "UI/UX Design Company in India — Website & App UX Services",
     metaDescription:
-      "Professional website design services in India by TechPartners. Responsive, modern UI/UX design systems, dark/light themes, and website redesigns starting ₹4,000.",
-    primaryKeyword: "Website design company",
+      "UI/UX design services in India by TechPartners. Responsive website UI/UX design, mobile app interfaces, design systems, and user-centered experiences starting ₹4,000.",
+    primaryKeyword: "UI UX design company India",
     secondaryKeywords: [
-      "Custom website design",
-      "Professional website design services",
       "UI UX design services",
-      "Website designing services in India",
+      "Website UI UX design company",
+      "UX design agency India",
+      "Mobile app UI UX design",
+      "Website user experience design",
+      "Website design company",
       "Responsive website design",
-      "Mobile-friendly website design",
-      "Business website design",
     ],
     longTailKeywords: [
-      "Modern responsive website design services in India",
-      "Custom UI UX development and website redesign",
-      "Premium dark and light mode business website design",
+      "Website and mobile app UI UX design services in India",
+      "Responsive website user experience design and design tokens",
+      "Conversion-focused UI UX design for startups and Indian businesses",
     ],
     searchIntent: "commercial",
-    heroEyebrow: "UI/UX & Visual Architecture",
-    h1: "Custom Website Design & UI/UX Engineering",
+    heroEyebrow: "UI/UX & Product Design",
+    h1: "UI/UX Design Services for Websites & Digital Products",
     intro:
-      "TechPartners designs responsive, mobile-friendly business websites built around clear visual hierarchy, fast comprehension, and intentional dark/light design systems — tailored to your brand instead of generic templates.",
+      "TechPartners designs responsive websites, web applications, and mobile interfaces built around clear visual hierarchy, effortless user journeys, and intentional light/dark design systems for startups and businesses across India.",
     problemsSolved: [
       "Outdated or template-looking layouts that weaken visitor trust within seconds.",
       "Cluttered navigation and poor mobile spacing that hurt enquiries and conversions.",
-      "Inconsistent typography, broken dark/light contrast, and slow visual assets.",
+      "Inconsistent typography, weak dark/light contrast, and confusing user flows.",
     ],
     benefits: [
       "Brand-aligned visual tokens, typography scales, and reusable UI components.",
       "Tested mobile-first layouts across 320px phones, tablets, laptops, and wide monitors.",
-      "Conversion-focused content hierarchy that guides visitors toward WhatsApp, email, or inquiry briefs.",
+      "Conversion-focused UX architecture that guides visitors toward WhatsApp, email, or inquiry briefs.",
     ],
     capabilities: [
-      "Custom UI/UX wireframe and visual system design",
-      "Responsive website design for mobile, tablet, and desktop",
-      "Website redesign services for existing brands",
-      "Interactive website design & motion choreography planning",
-      "Multi-language UI structure (i18n) and accessibility contrast checks",
+      "Website UI/UX wireframing, information architecture & visual design systems",
+      "Mobile app UI/UX design for Android, iOS, Flutter & React Native products",
+      "Responsive interface layouts for mobile, tablet, and widescreen desktop",
+      "Interactive UX prototypes & motion choreography planning",
+      "Accessibility contrast checks & multi-language UI structure (i18n)",
     ],
     technologies: [
       "Tailwind CSS",
@@ -54,19 +54,19 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
     workflow: [
       {
         step: "01",
-        title: "Brand & Audience Audit",
+        title: "Brand & User Journey Audit",
         detail:
-          "Define positioning, visitor priorities, and conversion actions before choosing layouts.",
+          "Define positioning, user journeys, and conversion actions before choosing layouts.",
       },
       {
         step: "02",
-        title: "Design Tokens & Hierarchy",
+        title: "Design Tokens & Wireframes",
         detail:
           "Craft typography, light/dark color palettes, spacing rhythm, and component states.",
       },
       {
         step: "03",
-        title: "Responsive Prototyping",
+        title: "Responsive UI Prototyping",
         detail:
           "Validate readability, tap targets, and navigation across mobile and desktop breakpoints.",
       },
@@ -86,31 +86,32 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
       "Ready-made UI customization starts at ₹4,999; custom websites built from scratch start at ₹4,000 for 4 base pages.",
     faqs: [
       {
-        question: "Do you redesign existing websites without losing SEO URLs?",
+        question: "Do you design UI/UX for both websites and mobile apps?",
         answer:
-          "Yes. Website redesign projects preserve existing URL structures or map 301 redirects, clean semantic headings, and metadata so search visibility stays protected.",
+          "Yes. Our UI/UX design services cover responsive business websites, SaaS dashboards, e-commerce storefronts, and mobile applications across Android and iOS.",
       },
       {
-        question: "Are all website designs mobile-friendly and responsive?",
+        question: "Are all UI/UX layouts mobile-friendly and responsive?",
         answer:
-          "Every layout is built responsive-first and verified from 320px mobile viewports up to widescreen desktops with legible typography and accessible tap targets.",
+          "Every interface is built responsive-first and verified from 320px mobile viewports up to widescreen desktops with legible typography and accessible tap targets.",
       },
       {
-        question: "Can I customize an existing ready-made TechPartners website instead of designing from zero?",
+        question: "Can I redesign an existing website without losing SEO URLs?",
         answer:
-          "Yes. Ready-made website customization starts at ₹4,999 and adapts our existing designs to your logo, palette, copy, and domain.",
+          "Yes. See our dedicated Website Redesign service for full UX modernization with 301 redirect mapping and metadata preservation.",
       },
     ],
     relatedServiceSlugs: [
-      "website-development",
+      "website-redesign",
+      "business-websites",
+      "mobile-app-development",
       "landing-pages",
-      "3d-interactive-websites",
     ],
     relatedBlogSlugs: [
       "custom-website-vs-ready-made-website",
       "why-every-small-business-needs-a-website",
     ],
-    relatedWebsiteCategorySlugs: ["portfolio", "creative", "agency"],
+    relatedWebsiteCategorySlugs: ["portfolio", "ecommerce", "saas"],
   },
   {
     slug: "website-development",
@@ -234,31 +235,30 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
   },
   {
     slug: "ecommerce",
-    seoTitle: "E-Commerce Website Development & Storefront Engineering",
+    seoTitle: "E-Commerce Website Development Company in India",
     metaDescription:
-      "Custom e-commerce website development company in India. Online store design, product catalogs, Razorpay/Stripe/UPI payment integration, inventory & order management.",
-    primaryKeyword: "E-commerce website development",
+      "Custom e-commerce website development company in India. Online store development, product catalogs, Razorpay/Stripe/UPI payment integration, and order management starting ₹30,000.",
+    primaryKeyword: "Ecommerce website development company India",
     secondaryKeywords: [
-      "E-commerce development company",
-      "Online shopping website development",
-      "E-commerce website design services",
-      "Custom online store development",
+      "Ecommerce website design company",
+      "Custom ecommerce website development",
+      "Online store development company",
+      "Ecommerce website development cost India",
+      "Ecommerce website for small business",
       "Payment gateway integration",
       "Razorpay integration",
-      "Stripe integration",
       "Inventory management system",
-      "Order management system",
     ],
     longTailKeywords: [
-      "Custom e-commerce website development with Razorpay and UPI in India",
-      "Product catalog and inventory management storefront development",
-      "E-commerce development packages starting ₹30000",
+      "Custom ecommerce website development with Razorpay and UPI in India",
+      "Online store development for small business in India",
+      "Ecommerce website packages starting ₹30000",
     ],
     searchIntent: "commercial",
-    heroEyebrow: "Digital Commerce & Storefronts",
-    h1: "E-Commerce Storefronts & Product Platforms",
+    heroEyebrow: "Digital Commerce & Online Stores",
+    h1: "Custom E-Commerce Website & Online Store Development",
     intro:
-      "Build fast, conversion-focused online stores with structured product catalogs, variant filtering, inventory & order management, and server-verified Razorpay, Stripe, or UPI checkout flows.",
+      "Build fast, conversion-focused online stores for small businesses and retail brands across India—featuring structured product catalogs, variant filtering, inventory & order management, and server-verified Razorpay, Stripe, or UPI checkout flows.",
     problemsSolved: [
       "Slow storefront pages that cause mobile shoppers to abandon carts.",
       "Unverified client-side pricing or checkout flows lacking webhook security.",
@@ -335,9 +335,10 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
       },
     ],
     relatedServiceSlugs: [
+      "clothing-fashion-websites",
+      "boutique-websites",
       "api-integration",
       "web-applications",
-      "website-development",
     ],
     relatedBlogSlugs: [
       "how-much-does-an-ecommerce-website-cost",
@@ -347,29 +348,28 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
   },
   {
     slug: "business-websites",
-    seoTitle: "Business & Corporate Website Development in India",
+    seoTitle: "Business Website Development & Design Company in India",
     metaDescription:
-      "Professional business and corporate website development services in India. Lead generation websites for companies, startups, clinics, and service firms starting ₹12,000.",
+      "Business website development company in India for startups, small businesses, and corporates. Responsive business website design with WhatsApp and inquiry routing starting ₹12,000.",
     primaryKeyword: "Business website development",
     secondaryKeywords: [
-      "Corporate website development",
-      "Company website design",
       "Small business website development",
+      "Business website design company",
+      "Corporate website development",
       "Startup website development",
-      "Professional business website",
+      "Professional business website design",
       "Lead generation website",
-      "Corporate web design services",
     ],
     longTailKeywords: [
-      "Lead generation business website development company in India",
-      "Small business and startup website packages",
-      "Corporate website with WhatsApp and inquiry routing",
+      "Small business website development company in India",
+      "Corporate and startup website design with WhatsApp and inquiry routing",
+      "Custom business website packages in India",
     ],
     searchIntent: "commercial",
     heroEyebrow: "Company & Brand Headquarters",
-    h1: "Business & Corporate Websites Built for Qualified Enquiries",
+    h1: "Business & Corporate Website Development in India",
     intro:
-      "Turn first-time visitors into enquiries with structured corporate and small-business websites featuring clear service architecture, portfolio proof, direct WhatsApp/email channels, and technical SEO.",
+      "Turn first-time visitors into qualified enquiries with structured corporate, startup, and small-business websites featuring clear service architecture, portfolio proof, direct WhatsApp/email routing, and technical SEO.",
     problemsSolved: [
       "Unclear service messaging that leaves prospects unsure what your company offers.",
       "Slow static brochures with no structured inquiry routing or mobile usability.",
@@ -445,10 +445,10 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
       },
     ],
     relatedServiceSlugs: [
+      "affordable-small-business-websites",
+      "startup-websites",
       "website-design",
-      "website-development",
-      "landing-pages",
-      "maintenance",
+      "website-redesign",
     ],
     relatedBlogSlugs: [
       "why-every-small-business-needs-a-website",
@@ -457,9 +457,9 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
     relatedWebsiteCategorySlugs: [
       "business",
       "corporate",
-      "startup",
-      "healthcare",
-      "real-estate",
+      "saas",
+      "ecommerce",
+      "portfolio",
     ],
   },
   {
@@ -557,60 +557,56 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
   },
   {
     slug: "web-applications",
-    seoTitle: "Web & Mobile Application Development Company in India",
+    seoTitle: "Custom Web Application Development Company in India",
     metaDescription:
-      "Custom web application, SaaS platform, admin dashboard, customer portal, and Flutter/React Native mobile app development services in India by TechPartners.",
-    primaryKeyword: "Web application development company",
+      "Custom web application, SaaS platform, business portal, and admin dashboard development company in India. Secure RBAC, databases, and scalable web portals by TechPartners.",
+    primaryKeyword: "Custom web application development company",
     secondaryKeywords: [
-      "Custom web application development",
-      "Mobile app development services",
-      "Full-stack application development",
-      "SaaS application development",
+      "Web application development India",
+      "Web app development company India",
+      "Business web application development",
+      "Enterprise web application development",
+      "SaaS application development company",
+      "Web portal development company",
       "Admin dashboard development",
-      "Customer portal development",
-      "Flutter app development",
-      "React Native development",
-      "Android application development",
-      "iOS application development",
     ],
     longTailKeywords: [
-      "Custom SaaS web app and admin dashboard development in India",
-      "Flutter and React Native mobile companion app development",
-      "Business management software with RBAC and database integration",
+      "Custom SaaS and business web application development in India",
+      "Role-based web portal and admin dashboard development",
+      "Enterprise web application development with database and API integration",
     ],
     searchIntent: "commercial",
-    heroEyebrow: "Platforms, Portals & Mobile Apps",
-    h1: "Custom Web & Mobile Application Development",
+    heroEyebrow: "SaaS Platforms & Web Portals",
+    h1: "Custom Web Application, SaaS & Portal Development",
     intro:
-      "From multi-role SaaS dashboards, customer portals, and booking platforms to Flutter, React Native, Android, and iOS companion apps, TechPartners engineers reliable software tailored to your operational logic.",
+      "From multi-role SaaS platforms, customer portals, and booking engines to secure enterprise admin dashboards, TechPartners engineers custom web applications tailored to your exact business logic across India.",
     problemsSolved: [
       "Manual spreadsheet workflows that break down as customers and staff grow.",
       "Off-the-shelf SaaS subscriptions that force compromises on core business rules.",
       "Insecure client portals lacking server-side role-based access control (RBAC).",
     ],
     benefits: [
-      "Unified data contracts across web dashboards, APIs, and mobile apps.",
-      "Fine-grained authentication, authorization, and role-based access control.",
-      "Interactive calculators, booking engines, analytics dashboards, and automated workflows.",
+      "Unified data contracts across web dashboards, relational/NoSQL databases, and APIs.",
+      "Fine-grained authentication, authorization, and server-side Role-Based Access Control (RBAC).",
+      "Interactive calculators, booking systems, analytics dashboards, and automated workflows.",
     ],
     capabilities: [
-      "Admin dashboard & user/customer portal development",
-      "Authentication, session security & role-based access control (RBAC)",
-      "Online booking, reservation & scheduling systems",
-      "Custom analytics dashboards & automated background workflows",
-      "Cross-platform & native mobile apps (Flutter, React Native, Android Java/Kotlin, iOS)",
+      "Custom SaaS application & multi-tenant web portal development",
+      "Admin dashboard & authenticated customer portal development",
+      "Authentication, HTTP-only session security & role-based access control (RBAC)",
+      "Online booking, reservation & operational scheduling systems",
+      "Custom analytics dashboards, REST/GraphQL APIs & automated workflows",
     ],
     technologies: [
       "Next.js",
       "React",
+      "TypeScript",
       "Node.js",
       "Python",
       "Java",
       "Go",
-      "Flutter",
-      "React Native",
-      "Kotlin",
       "PostgreSQL",
+      "MongoDB",
     ],
     workflow: [
       {
@@ -625,8 +621,8 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
       },
       {
         step: "03",
-        title: "Dashboard & Mobile UI",
-        detail: "Develop responsive portals, real-time calculators, or companion mobile screens.",
+        title: "Portal & Dashboard UI",
+        detail: "Develop responsive multi-role portals, real-time calculators, and management views.",
       },
       {
         step: "04",
@@ -635,26 +631,31 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
       },
     ],
     integrations: [
-      "Relational & document databases",
-      "Payment gateways, SMS OTP, email & push notifications",
-      "Third-party SaaS APIs, cloud storage & AI workflows",
+      "Relational & document databases (PostgreSQL, MySQL, MongoDB)",
+      "Payment gateways, SMS OTP, email & WhatsApp notifications",
+      "Third-party SaaS APIs, cloud storage & Python AI workflows",
     ],
     startingPriceSummary:
       "Modular web application components can be estimated using our Dynamic Configurator; SaaS & enterprise platforms range from ₹30,000 to custom-scoped engineering quotes.",
     faqs: [
       {
-        question: "Can you build both a web dashboard and a mobile companion app?",
+        question: "Can you connect a mobile app to our custom web application later?",
         answer:
-          "Yes. We build web applications and companion mobile applications using Flutter, React Native, Android (Java/Kotlin), or iOS sharing consistent backend APIs.",
+          "Yes. We design clean REST/GraphQL APIs and database schemas so our Mobile App Development team can connect Android, iOS, Flutter, or React Native apps to the same backend.",
       },
       {
         question: "How do you handle authentication and user roles in web apps?",
         answer:
           "We implement secure authentication, HTTP-only session handling, input validation, and server-side Role-Based Access Control (RBAC) so sensitive routes stay protected.",
       },
+      {
+        question: "What kind of business web portals do you build?",
+        answer:
+          "We build multi-role client/staff/admin portals (such as legal case management platforms), booking systems, inventory dashboards, and SaaS tools.",
+      },
     ],
     relatedServiceSlugs: [
-      "website-development",
+      "mobile-app-development",
       "api-integration",
       "ecommerce",
       "maintenance",
@@ -664,6 +665,232 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
       "react-vs-nextjs-for-business-websites",
     ],
     relatedWebsiteCategorySlugs: ["saas", "education", "finance"],
+  },
+  {
+    slug: "mobile-app-development",
+    seoTitle: "Mobile App Development Company in India (Android & iOS)",
+    metaDescription:
+      "Mobile application development services in India by TechPartners. Custom Android (Java/Kotlin), iOS, Flutter, and React Native business apps connected to secure APIs.",
+    primaryKeyword: "Mobile app development company India",
+    secondaryKeywords: [
+      "Mobile application development services",
+      "Custom mobile app development",
+      "Android app development company",
+      "iOS app development company",
+      "Cross platform app development",
+      "Business mobile app development",
+      "Flutter app development",
+      "React Native development",
+    ],
+    longTailKeywords: [
+      "Custom Android and iOS mobile app development company in India",
+      "Cross platform Flutter and React Native app development services",
+      "Business mobile app development integrated with web dashboards",
+    ],
+    searchIntent: "commercial",
+    heroEyebrow: "Android, iOS & Cross-Platform",
+    h1: "Custom Mobile Application Development for Android & iOS",
+    intro:
+      "Extend your digital product beyond the browser with responsive Android, iOS, Flutter, and React Native mobile applications—engineered to share clean, secure APIs and data with your web platform.",
+    problemsSolved: [
+      "Maintaining duplicated business logic across separate web and mobile teams.",
+      "Sluggish mobile wrappers that feel unpolished on handheld Android and iOS devices.",
+      "Unsecured mobile API endpoints lacking rate limiting and proper authentication.",
+    ],
+    benefits: [
+      "Requirement-driven choice between cross-platform (Flutter / React Native) and native Android/iOS.",
+      "Shared backend APIs, databases, and role permissions with your web dashboard.",
+      "Smooth mobile UI/UX, push notifications, and reliable state handling on Indian mobile networks.",
+    ],
+    capabilities: [
+      "Cross-platform mobile app development with Flutter & React Native",
+      "Native Android application development (Java & Kotlin)",
+      "iOS application development for customer and field-team workflows",
+      "Mobile UI/UX design & responsive component systems",
+      "REST/GraphQL backend integration, push notifications & payment checkout",
+    ],
+    technologies: [
+      "Flutter",
+      "React Native",
+      "Android (Java / Kotlin)",
+      "iOS",
+      "Node.js",
+      "Python",
+      "REST / GraphQL APIs",
+      "PostgreSQL",
+    ],
+    workflow: [
+      {
+        step: "01",
+        title: "Platform & Scope Selection",
+        detail:
+          "Evaluate Flutter, React Native, or native Android/iOS based on features, budget, and release goals.",
+      },
+      {
+        step: "02",
+        title: "Mobile UI/UX & API Contract",
+        detail:
+          "Design thumb-friendly mobile journeys alongside authenticated backend endpoints.",
+      },
+      {
+        step: "03",
+        title: "App Engineering & QA",
+        detail:
+          "Build core screens, local state, notifications, and verify across Android and iOS screen sizes.",
+      },
+      {
+        step: "04",
+        title: "Store Preparation & Support",
+        detail:
+          "Prepare release builds, store metadata checklists, and ongoing maintenance options.",
+      },
+    ],
+    integrations: [
+      "Shared web dashboard & admin portal backends",
+      "Razorpay, Stripe & UPI mobile checkout flows",
+      "OTP authentication, push alerts & cloud storage",
+    ],
+    startingPriceSummary:
+      "Mobile applications are scoped on technical review based on platforms (Android, iOS, or cross-platform), backend APIs, and integrations.",
+    faqs: [
+      {
+        question: "Should we choose Flutter, React Native, or native Android/iOS development?",
+        answer:
+          "Cross-platform frameworks like Flutter and React Native work well when you want one codebase for both Android and iOS, while native Android (Java/Kotlin) or iOS fits device-specific requirements. We recommend the stack around your actual scope.",
+      },
+      {
+        question: "Can the mobile app connect to our existing website or web application database?",
+        answer:
+          "Yes. We integrate mobile apps directly with existing or newly built REST/GraphQL backend APIs so customer accounts, orders, and bookings stay synchronized.",
+      },
+      {
+        question: "Do you handle mobile app UI/UX design as well as development?",
+        answer:
+          "Yes. Our team handles user flows, mobile UI/UX design, frontend app engineering, backend APIs, testing, and post-launch support together.",
+      },
+    ],
+    relatedServiceSlugs: [
+      "web-applications",
+      "website-design",
+      "api-integration",
+      "maintenance",
+    ],
+    relatedBlogSlugs: [
+      "benefits-of-custom-web-application-development",
+      "how-payment-gateway-integration-works",
+    ],
+    relatedWebsiteCategorySlugs: ["saas"],
+  },
+  {
+    slug: "website-redesign",
+    seoTitle: "Website Redesign Company in India — Revamp & UX Modernization",
+    metaDescription:
+      "Website redesign services in India by TechPartners. Responsive website revamp, UI/UX modernization, Core Web Vitals speed improvements, and SEO-safe URL migration.",
+    primaryKeyword: "Website redesign company India",
+    secondaryKeywords: [
+      "Website redesign services",
+      "Website revamp services",
+      "Responsive website redesign",
+      "Business website redesign",
+      "Website redesign cost India",
+      "Website modernization",
+    ],
+    longTailKeywords: [
+      "Business website redesign services without losing SEO rankings",
+      "Responsive website revamp for mobile speed and conversions in India",
+      "Modernize outdated company website with Next.js and clean UI/UX",
+    ],
+    searchIntent: "commercial",
+    heroEyebrow: "UX Modernization & SEO Migration",
+    h1: "Website Redesign & Modernization Services in India",
+    intro:
+      "Upgrade slow, outdated, or non-mobile-friendly websites into fast, accessible modern experiences for Indian customers—without losing existing search rankings, backlinks, or indexed URLs.",
+    problemsSolved: [
+      "Outdated visual design that reduces credibility compared to modern competitors.",
+      "Broken mobile layouts, tiny tap targets, and slow Core Web Vitals on 4G/5G phones.",
+      "Legacy codebases or bloated plugins that make content updates and SEO difficult.",
+    ],
+    benefits: [
+      "Clean, responsive mobile-first design aligned with your current brand identity.",
+      "SEO-safe migration preserving canonical URLs, 301 redirects, and structured headings.",
+      "Faster page loads, clearer calls to action, and modular code built for long-term growth.",
+    ],
+    capabilities: [
+      "UX, mobile responsiveness & Core Web Vitals performance audit",
+      "Complete visual refresh with modern light/dark design tokens",
+      "URL preservation, 301 redirect mapping & metadata cleanup",
+      "Migration from slow legacy templates to Next.js / React or clean custom stacks",
+      "Updated WhatsApp, email, and validated contact brief conversion funnels",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Motion",
+      "GSAP",
+    ],
+    workflow: [
+      {
+        step: "01",
+        title: "Existing Site & SEO Audit",
+        detail:
+          "Inventory existing URLs, search metadata, mobile UX bottlenecks, and conversion leaks.",
+      },
+      {
+        step: "02",
+        title: "Redesign Architecture & UI",
+        detail:
+          "Craft refreshed layouts, clearer service messaging, and responsive component systems.",
+      },
+      {
+        step: "03",
+        title: "Modern Build & Redirect Map",
+        detail:
+          "Engineer clean semantic pages, optimized images, and 301 redirects for changed paths.",
+      },
+      {
+        step: "04",
+        title: "QA, Sitemap & Launch",
+        detail:
+          "Verify mobile/desktop viewports, XML sitemap, canonicals, and post-launch speed.",
+      },
+    ],
+    integrations: [
+      "301 redirect & Search Console sitemap updates",
+      "GA4 / GTM analytics & conversion tracking",
+      "WhatsApp, email & CRM lead routing",
+    ],
+    startingPriceSummary:
+      "Website redesign projects start from ₹4,999 using a ready-made studio edition or ₹4,000 (4 base pages, ₹500 per extra page) for custom modular redesigns.",
+    faqs: [
+      {
+        question: "Will redesigning our website hurt our existing Google rankings?",
+        answer:
+          "No, when handled carefully. We preserve existing high-value URLs wherever possible, map 301 redirects for any renamed routes, and retain clean metadata, headings, and XML sitemaps.",
+      },
+      {
+        question: "Can you revamp an existing site just to make it mobile-friendly and faster?",
+        answer:
+          "Yes. Many businesses keep their core content while upgrading layout responsiveness, Core Web Vitals speed, visual polish, and contact CTAs.",
+      },
+      {
+        question: "How much does a website redesign cost in India?",
+        answer:
+          "Costs depend on page count and new features—starting at ₹4,999 for adapting a ready-made edition or ₹4,000 base (4 pages, ₹500/extra page) for custom modular rebuilds.",
+      },
+    ],
+    relatedServiceSlugs: [
+      "website-design",
+      "business-websites",
+      "ecommerce",
+      "maintenance",
+    ],
+    relatedBlogSlugs: [
+      "website-development-cost-in-india",
+      "react-vs-nextjs-for-business-websites",
+    ],
+    relatedWebsiteCategorySlugs: ["portfolio", "ecommerce", "saas"],
   },
   {
     slug: "3d-interactive-websites",
@@ -868,31 +1095,27 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
   },
   {
     slug: "maintenance",
-    seoTitle: "Website Maintenance Services & Support Plans in India",
+    seoTitle: "Website Maintenance Services & Packages in India",
     metaDescription:
-      "Affordable website maintenance plans in India starting ₹999/month or ₹9,999/year. Bug fixing, security updates, backups, speed optimization & cloud monitoring.",
-    primaryKeyword: "Website maintenance services",
+      "Website maintenance services in India starting ₹999/month or ₹9,999/year. Website support and maintenance, security patching, backups, performance optimization, and bug fixing.",
+    primaryKeyword: "Website maintenance services India",
     secondaryKeywords: [
       "Website maintenance company",
-      "Website support services",
-      "Website maintenance plans",
+      "Website support and maintenance",
+      "Website maintenance packages",
       "Website security maintenance",
       "Website performance optimization",
-      "Website backup services",
-      "Website bug fixing",
-      "Website speed optimization",
-      "Website technical support",
-      "Cloud monitoring services",
-      "Website SEO maintenance",
+      "Website bug fixing services",
+      "Website maintenance plans",
     ],
     longTailKeywords: [
       "Monthly website maintenance packages in India starting ₹999",
       "Annual website maintenance and security care plans ₹9999",
-      "Priority technical support and Core Web Vitals optimization",
+      "Website bug fixing and Core Web Vitals performance optimization",
     ],
     searchIntent: "commercial",
     heroEyebrow: "Ongoing Engineering Care",
-    h1: "Website Maintenance Plans & Long-Term Technical Support",
+    h1: "Website Maintenance, Security & Performance Support Plans",
     intro:
       "Keep your website fast, patched, backed up, and reliable after launch with transparent monthly, annual, or custom SLA maintenance plans — complete with defined support hours and response times.",
     problemsSolved: [
@@ -966,15 +1189,451 @@ export const SERVICE_SEO_DETAILS: ServiceSeoDetail[] = [
       },
     ],
     relatedServiceSlugs: [
-      "website-development",
-      "api-integration",
+      "website-redesign",
       "business-websites",
+      "web-applications",
+      "api-integration",
     ],
     relatedBlogSlugs: [
       "website-maintenance-complete-business-guide",
       "how-to-choose-the-right-website-development-company",
     ],
     relatedWebsiteCategorySlugs: ["corporate", "business", "saas"],
+  },
+  {
+    slug: "clothing-fashion-websites",
+    seoTitle: "Website Development for Clothing & Fashion Brands in India",
+    metaDescription:
+      "Website development for clothing and fashion businesses in India by TechPartners. Lookbooks, size/color variants, Razorpay/UPI checkout, and mobile-first online stores.",
+    primaryKeyword: "Clothing website development India",
+    secondaryKeywords: [
+      "Fashion website development company",
+      "Apparel ecommerce website development",
+      "Clothing brand website design India",
+      "Online clothing store development",
+      "Fashion ecommerce website India",
+    ],
+    longTailKeywords: [
+      "Website development for clothing and fashion businesses in India",
+      "Custom online clothing store with size variants and Razorpay UPI checkout",
+      "Mobile-first fashion brand lookbook and catalog website",
+    ],
+    searchIntent: "commercial",
+    heroEyebrow: "Apparel & Fashion Commerce",
+    h1: "Website Development for Clothing & Fashion Businesses",
+    intro:
+      "TechPartners builds fast, mobile-first websites and online stores for clothing labels, streetwear brands, ethnic wear houses, and fashion startups across India—combining clean editorial lookbooks with size/color variant catalogs, WhatsApp ordering, and Razorpay, Stripe, or UPI checkout.",
+    problemsSolved: [
+      "Relying only on Instagram DMs where buyers cannot browse sizes, prices, or collections cleanly.",
+      "Slow, cluttered fashion templates that compress product photography poorly on mobile data.",
+      "Manual order and stock tracking across multiple apparel variants and seasonal drops.",
+    ],
+    benefits: [
+      "Sharp, editorial product grids optimized for lookbooks and mobile browsing.",
+      "Structured size, color, fabric, and collection filtering with variant-level stock controls.",
+      "Direct Razorpay, Stripe, or UPI payments alongside WhatsApp and email order confirmations.",
+    ],
+    capabilities: [
+      "Lookbook galleries, collection pages & brand storytelling",
+      "Size, color & SKU variant catalog management",
+      "Multi-facet search & filter by category, collection, or style",
+      "Shopping cart, server-verified Razorpay/UPI checkout & order tracking",
+      "Inventory management with low-stock alerts & admin catalog portal",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "PostgreSQL",
+      "Cloud Storage",
+    ],
+    workflow: [
+      {
+        step: "01",
+        title: "Catalog & Collection Structure",
+        detail:
+          "Organize apparel categories, sizing tables, variants, and brand visual hierarchy.",
+      },
+      {
+        step: "02",
+        title: "Lookbook & Storefront UI",
+        detail:
+          "Design high-contrast product cards, quick-view drawers, and mobile navigation.",
+      },
+      {
+        step: "03",
+        title: "Checkout, Inventory & Orders",
+        detail:
+          "Connect database-backed stock, cart workflows, and verified payment webhooks.",
+      },
+      {
+        step: "04",
+        title: "Speed, SEO & Launch",
+        detail:
+          "Optimize AVIF/WebP imagery, product metadata, and mobile checkout usability.",
+      },
+    ],
+    integrations: [
+      "Razorpay, Stripe & UPI payment gateways",
+      "WhatsApp & transactional email order updates",
+      "Cloud image storage & admin catalog management",
+    ],
+    startingPriceSummary:
+      "Ready-made brand customization starts at ₹4,999; custom 4-page brand websites start at ₹4,000 (+₹500/extra page); full e-commerce online stores start at ₹30,000 (Basic), ₹65,000 (Professional), and ₹1,50,000 (Premium).",
+    faqs: [
+      {
+        question: "Can customers filter clothing products by size, category, or collection?",
+        answer:
+          "Yes. We build multi-facet catalog filtering, variant selectors (such as size and color), and clean product detail galleries tailored to apparel browsing.",
+      },
+      {
+        question: "Can we start with a WhatsApp-enabled catalog before adding full online payments?",
+        answer:
+          "Yes. Many fashion brands launch with a catalog and structured WhatsApp order inquiry flow first (from ₹12,000–₹30,000) and add Razorpay/UPI checkout as order volume grows.",
+      },
+      {
+        question: "Do you handle mobile optimization for Instagram traffic?",
+        answer:
+          "Yes. Layouts are engineered mobile-first with fast AVIF/WebP image loading so visitors coming from Instagram links or Google search browse smoothly.",
+      },
+    ],
+    relatedServiceSlugs: [
+      "boutique-websites",
+      "ecommerce",
+      "website-design",
+      "maintenance",
+    ],
+    relatedBlogSlugs: [
+      "how-much-does-an-ecommerce-website-cost",
+      "how-payment-gateway-integration-works",
+    ],
+    relatedWebsiteCategorySlugs: ["ecommerce"],
+  },
+  {
+    slug: "boutique-websites",
+    seoTitle: "Website Development for Boutiques & Designer Studios in India",
+    metaDescription:
+      "Boutique website design and development in India by TechPartners. Showcase curated collections, custom tailoring bookings, WhatsApp enquiries, and online ordering.",
+    primaryKeyword: "Website development for boutiques",
+    secondaryKeywords: [
+      "Boutique website design India",
+      "Fashion boutique website development",
+      "Custom boutique ecommerce website",
+      "Designer studio website development",
+      "Bridal boutique website India",
+    ],
+    longTailKeywords: [
+      "Website development for boutiques and designer studios in India",
+      "Boutique website with WhatsApp inquiry and appointment booking",
+      "Affordable boutique website design starting ₹4999 in India",
+    ],
+    searchIntent: "commercial",
+    heroEyebrow: "Boutiques & Curated Retail",
+    h1: "Website Development for Boutiques & Designer Studios",
+    intro:
+      "Present curated collections, bespoke tailoring, and signature craftsmanship online with a responsive boutique website—whether you need an editorial showcase with WhatsApp studio appointments or a full online storefront.",
+    problemsSolved: [
+      "Generic multi-vendor templates that dilute your boutique's bespoke brand identity.",
+      "Shoppers unable to book custom-fit appointments or view full collections outside social feeds.",
+      "Losing local and nationwide search enquiries for curated ethnic, bridal, or designer wear.",
+    ],
+    benefits: [
+      "Editorial visual hierarchy tailored to curated, limited-edition, or custom-made collections.",
+      "Built-in appointment / custom-measurement enquiry routing via WhatsApp and email.",
+      "Flexible growth from showcase + catalog to full cart and Razorpay/UPI checkout.",
+    ],
+    capabilities: [
+      "Curated collection lookbooks & signature piece detail pages",
+      "Custom-fit consultation & studio visit booking forms",
+      "WhatsApp catalog inquiry links & Google Maps store locator",
+      "Optional e-commerce cart, Razorpay/UPI checkout & order tracking",
+      "Light/dark brand theme styling with fast responsive galleries",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "PostgreSQL",
+    ],
+    workflow: [
+      {
+        step: "01",
+        title: "Brand & Collection Curation",
+        detail:
+          "Structure signature collections, custom-order workflows, and studio contact channels.",
+      },
+      {
+        step: "02",
+        title: "Editorial UI & Typography",
+        detail:
+          "Craft refined layouts highlighting photography, fabric details, and clear CTAs.",
+      },
+      {
+        step: "03",
+        title: "Enquiry, Booking or Checkout",
+        detail:
+          "Wire WhatsApp consultations, appointment forms, or full e-commerce payments.",
+      },
+      {
+        step: "04",
+        title: "SEO & Production Launch",
+        detail:
+          "Configure clean metadata, sitemap indexing, and mobile performance.",
+      },
+    ],
+    integrations: [
+      "WhatsApp direct studio & custom-order links",
+      "Google Maps boutique location integration",
+      "Optional Razorpay, Stripe & UPI checkout",
+    ],
+    startingPriceSummary:
+      "Ready-made boutique customization starts at ₹4,999; custom 4-page showcase sites start at ₹4,000 (+₹500/extra page); Business/Portfolio packages start at ₹8,000–₹12,000; full E-commerce stores start at ₹30,000.",
+    faqs: [
+      {
+        question: "Do I need a full e-commerce checkout for a boutique website?",
+        answer:
+          "Not necessarily. Many custom-fit and bridal boutiques choose an editorial showcase with collection galleries, WhatsApp styling enquiries, and appointment booking (starting ₹4,999–₹12,000), while ready-to-ship boutiques can enable full cart and Razorpay/UPI checkout.",
+      },
+      {
+        question: "Can we update seasonal collections and products ourselves?",
+        answer:
+          "Yes. Adding our Content Management System (CMS, ₹2,500) or Product Catalog Management (₹2,500) lets your team update collections, photos, and pricing easily.",
+      },
+    ],
+    relatedServiceSlugs: [
+      "clothing-fashion-websites",
+      "ecommerce",
+      "website-design",
+      "business-websites",
+    ],
+    relatedBlogSlugs: [
+      "why-every-small-business-needs-a-website",
+      "custom-website-vs-ready-made-website",
+    ],
+    relatedWebsiteCategorySlugs: ["ecommerce", "portfolio"],
+  },
+  {
+    slug: "affordable-small-business-websites",
+    seoTitle: "Affordable Websites for Small Businesses in India (From ₹4,000)",
+    metaDescription:
+      "Affordable small business website development in India by TechPartners. Custom 4-page websites from ₹4,000, ready-made editions from ₹4,999, and maintenance from ₹999/mo.",
+    primaryKeyword: "Affordable websites for small businesses in India",
+    secondaryKeywords: [
+      "Low cost website development India",
+      "Small business website packages India",
+      "Affordable business website design",
+      "Small business website cost India",
+      "Budget friendly website developers India",
+    ],
+    longTailKeywords: [
+      "Affordable website development for small businesses starting ₹4000 in India",
+      "Transparent small business website pricing with WhatsApp integration",
+      "Ready-made vs custom affordable website for small business India",
+    ],
+    searchIntent: "commercial",
+    heroEyebrow: "Transparent Small Business Pricing",
+    h1: "Affordable Websites Built for Small Businesses in India",
+    intro:
+      "TechPartners gives small businesses, local service firms, clinics, shops, and independent professionals an honest, transparent path online—without bloated agency markups or fragile page-builder lock-in.",
+    problemsSolved: [
+      "Opaque agency quotes with unclear page limits and surprise post-launch fees.",
+      "Heavy, slow websites that lose mobile visitors on everyday cellular connections.",
+      "Missing search visibility when potential local customers search Google or Bing.",
+    ],
+    benefits: [
+      "Modular pricing starting at ₹4,000 for 4 custom pages (+₹500 per extra page) or ₹4,999 for ready-made customization.",
+      "You own your domain, cloud hosting account, and source code—never locked into proprietary subscriptions.",
+      "Direct WhatsApp, email, and validated contact forms built in so enquiries reach you immediately.",
+    ],
+    capabilities: [
+      "Custom 4-page base architecture (Home, Services, About, Contact — ₹4,000)",
+      "Ready-made studio edition branding & domain launch (from ₹4,999)",
+      "Landing Page & Personal flagship packages (Basic ₹5,000 · Professional ₹12,000)",
+      "Business packages (Basic ₹12,000 · Professional ₹25,000)",
+      "Optional add-ons: WhatsApp (₹1,500), Email alerts (₹750), Google Maps (₹1,000), Starter Care (₹999/mo)",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "PostgreSQL",
+    ],
+    workflow: [
+      {
+        step: "01",
+        title: "Choose Your Starting Scope",
+        detail:
+          "Pick a ready-made edition (₹4,999) or custom 4-page base (₹4,000) and add only what you need.",
+      },
+      {
+        step: "02",
+        title: "Content & Brand Setup",
+        detail:
+          "Align logo, brand colors, service descriptions, and contact details (copywriting optional at ₹500/page).",
+      },
+      {
+        step: "03",
+        title: "Build & Mobile QA",
+        detail:
+          "Engineer fast responsive pages verified across mobile phones and desktop screens.",
+      },
+      {
+        step: "04",
+        title: "Launch & Optional Care",
+        detail:
+          "Deploy with clean SEO metadata, XML sitemap, and optional ₹999/month Starter maintenance.",
+      },
+    ],
+    integrations: [
+      "WhatsApp direct enquiry links",
+      "Email notifications & Google Maps location",
+      "Optional online payments (Razorpay / Stripe / UPI)",
+    ],
+    startingPriceSummary:
+      "Custom 4-page websites start at ₹4,000 (₹500 per extra page); ready-made editions start at ₹4,999; Business Basic starts at ₹12,000. Domain and hosting renewals remain separate and client-owned.",
+    faqs: [
+      {
+        question: "What is included in the ₹4,000 custom website base?",
+        answer:
+          "It covers a clean, responsive 4-page custom website foundation (such as Home, About, Services, and Contact) with technical SEO basics. Additional pages are ₹500 each, and optional integrations like WhatsApp, CMS, or payments are itemized clearly.",
+      },
+      {
+        question: "Are there any hidden recurring fees?",
+        answer:
+          "No. Development is a one-time cost. Domain registration and cloud hosting accounts stay in your name and are billed directly by your provider. Ongoing maintenance plans (from ₹999/month) are completely optional.",
+      },
+      {
+        question: "Can an affordable small business website be upgraded later?",
+        answer:
+          "Yes. Because we build modular TypeScript and Next.js codebases, you can add e-commerce, booking systems, or admin dashboards anytime without rebuilding from scratch.",
+      },
+    ],
+    relatedServiceSlugs: [
+      "business-websites",
+      "website-design",
+      "website-redesign",
+      "maintenance",
+    ],
+    relatedBlogSlugs: [
+      "website-development-cost-in-india",
+      "why-every-small-business-needs-a-website",
+      "custom-website-vs-ready-made-website",
+    ],
+    relatedWebsiteCategorySlugs: ["portfolio", "saas", "ecommerce"],
+  },
+  {
+    slug: "startup-websites",
+    seoTitle: "Website Development for Startups in India — MVP & Launch Sites",
+    metaDescription:
+      "Startup website development in India by TechPartners. Launch websites, waitlist funnels, investor pages, SaaS portals, and scalable Next.js/React/Python engineering from ₹12,000.",
+    primaryKeyword: "Website development for startups in India",
+    secondaryKeywords: [
+      "Startup website development company",
+      "MVP web development India",
+      "SaaS startup website design",
+      "Tech startup landing page development",
+      "Startup web application development India",
+    ],
+    longTailKeywords: [
+      "Website and MVP development services for startups in India",
+      "Startup launch website with waitlist and investor info starting ₹12000",
+      "Scalable Next.js and Python web development for Indian startups",
+    ],
+    searchIntent: "commercial",
+    heroEyebrow: "Startups, MVPs & Product Launches",
+    h1: "Website & Product Development for Startups in India",
+    intro:
+      "Launch faster with clarity and clean engineering. TechPartners partners with early-stage founders and growing startups across India to build product websites, waitlist funnels, investor-ready narratives, and scalable web/mobile MVPs.",
+    problemsSolved: [
+      "Unclear product positioning that confuses early adopters and potential investors.",
+      "Throwaway no-code prototypes that have to be rewritten from zero once traction grows.",
+      "Slow iteration when adding authentication, billing, or backend APIs.",
+    ],
+    benefits: [
+      "Clear product, pricing, and waitlist architecture built to validate demand fast.",
+      "Requirement-driven stacks (Next.js, React, Node.js, Python, Go, Flutter, PostgreSQL) chosen for your roadmap.",
+      "Clean modular codebase ready to evolve from launch site into full SaaS or mobile product.",
+    ],
+    capabilities: [
+      "Product showcase, pricing & investor information pages",
+      "Early-access waitlist & CRM/email onboarding integrations",
+      "Authentication, Role-Based Access Control (RBAC) & user onboarding portals",
+      "API integrations, Python AI/ML workflows & analytics dashboards",
+      "Companion mobile apps (Flutter, React Native, Android, iOS) sharing one backend",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Python",
+      "Go",
+      "Flutter",
+      "PostgreSQL",
+    ],
+    workflow: [
+      {
+        step: "01",
+        title: "MVP Scope & Stack Selection",
+        detail:
+          "Separate day-one launch essentials from post-traction features and choose the right stack.",
+      },
+      {
+        step: "02",
+        title: "Product Narrative & UI",
+        detail:
+          "Design clear product storytelling, pricing clarity, waitlist flows, and dark/light UI.",
+      },
+      {
+        step: "03",
+        title: "Full-Stack & API Build",
+        detail:
+          "Implement waitlist persistence, auth/RBAC, analytics events, or AI workflows.",
+      },
+      {
+        step: "04",
+        title: "Deploy, Measure & Iterate",
+        detail:
+          "Ship to Vercel or cloud infrastructure with clean SEO, Open Graph sharing, and support.",
+      },
+    ],
+    integrations: [
+      "Waitlist database, CRM & transactional email APIs",
+      "GA4 / GTM conversion & funnel events",
+      "Razorpay / Stripe payments & Python AI/LLM workflows",
+    ],
+    startingPriceSummary:
+      "Landing Page launches start at ₹5,000; Startup packages are ₹12,000 (Basic), ₹30,000 (Professional), and ₹65,000 (Premium); SaaS & custom web application builds start from ₹30,000.",
+    faqs: [
+      {
+        question: "Can we launch a simple product & waitlist site first and add SaaS dashboards later?",
+        answer:
+          "Yes. Many founders start with a focused Landing Page (from ₹5,000) or Startup Basic site (₹12,000) and expand into authenticated dashboards, APIs, and payments using the same codebase.",
+      },
+      {
+        question: "Do you support Python AI/ML backends alongside Next.js or React?",
+        answer:
+          "Yes. We build Next.js or React frontends connected cleanly to Node.js, Python, Go, or Java APIs, relational databases, and rate-limited LLM integrations.",
+      },
+    ],
+    relatedServiceSlugs: [
+      "web-applications",
+      "mobile-app-development",
+      "landing-pages",
+      "api-integration",
+    ],
+    relatedBlogSlugs: [
+      "benefits-of-custom-web-application-development",
+      "how-ai-integration-can-improve-business-applications",
+      "react-vs-nextjs-for-business-websites",
+    ],
+    relatedWebsiteCategorySlugs: ["saas", "ecommerce"],
   },
 ];
 

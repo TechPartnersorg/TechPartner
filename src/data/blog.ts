@@ -68,7 +68,8 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedServiceSlugs: [
       "website-development",
-      "business-websites",
+      "affordable-small-business-websites",
+      "startup-websites",
       "maintenance",
     ],
     relatedWebsiteSlugs: ["advocates-management-application", "pj-essence"],
@@ -134,6 +135,7 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedServiceSlugs: [
       "website-development",
       "website-design",
+      "website-redesign",
       "maintenance",
     ],
     relatedWebsiteSlugs: ["advocates-management-application", "pj-essence"],
@@ -364,6 +366,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedServiceSlugs: [
       "web-applications",
+      "mobile-app-development",
       "api-integration",
       "website-development",
     ],

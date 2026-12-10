@@ -148,7 +148,7 @@ export default function ServicesPage() {
         <GsapGlowLine className="relative z-10" />
       </section>
 
-      {/* 9 Service Categories */}
+      {/* Service Categories */}
       <section className="studio-container studio-section-y">
         <GsapStaggerGrid className="grid gap-4 sm:gap-5 sm:grid-cols-2 xl:grid-cols-3" stagger={0.055}>
           {STUDIO_SERVICES.map((service, idx) => (
@@ -169,7 +169,7 @@ export default function ServicesPage() {
                     <CategoryIcon name={service.iconName} className="h-4 w-4" />
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
 

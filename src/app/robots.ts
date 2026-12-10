@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: DISALLOWED_PATHS,
       },
       {
-        userAgent: ["Googlebot", "Bingbot"],
+        userAgent: ["Googlebot", "Bingbot", "OAI-SearchBot"],
         allow: "/",
         disallow: DISALLOWED_PATHS,
       },
